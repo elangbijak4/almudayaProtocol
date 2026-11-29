@@ -1,0 +1,10 @@
+[package]
+name = "dact-intelligence-rule"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dact-intelligence = { path = "../dact-intelligence" }
+
+[dev-dependencies]

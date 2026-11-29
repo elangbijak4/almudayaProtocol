@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1",
+  "topology_id": "topology-example-01",
+  "topology_version": 1,
+  "epoch": 1,
+  "intent_class": "high",
+  "members": [
+    {"agent_id": "agent-a", "role": "endpoint"},
+    {"agent_id": "agent-b", "role": "relay"},
+    {"agent_id": "agent-c", "role": "endpoint"}
+  ],
+  "edges": [
+    {"from": "agent-a", "to": "agent-b", "adapter": "secure-overlay"},
+    {"from": "agent-b", "to": "agent-c", "adapter": "secure-overlay"}
+  ],
+  "constraints": {
+    "overlay_only": true,
+    "require_authenticated_members": true,
+    "max_hops": 2
+  },
+  "policy_ref": "policy-example-high",
+  "validity_seconds": 300,
+  "manifest_hash": "REPLACE_WITH_CANONICAL_HASH"
+}

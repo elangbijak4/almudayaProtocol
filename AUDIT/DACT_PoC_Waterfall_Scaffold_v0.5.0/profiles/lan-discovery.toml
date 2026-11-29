@@ -1,0 +1,16 @@
+[discovery]
+enabled = true
+transport = "udp_multicast"
+interface = "REPLACE_WITH_AUTHORIZED_INTERFACE"
+multicast_group = "239.192.0.42"
+port = 41000
+beacon_interval_ms = 5000
+beacon_jitter_percent = 20
+lease_seconds = 200
+max_datagram_bytes = 1200
+rate_limit_per_minute = 12
+scope = "authorized_lan_only"
+
+[security]
+require_authenticated_handshake = true
+allow_unverified_payload = false

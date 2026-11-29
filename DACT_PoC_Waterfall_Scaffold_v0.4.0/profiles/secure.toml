@@ -1,0 +1,26 @@
+# Illustrative secure profile. Final settings require Phase 3 threat-model review.
+[agent]
+id = "dact-agent-secure-example"
+role = "rx_tx"
+
+[runtime]
+mode = "daemon"
+
+[intelligence]
+provider = "rule"
+
+[communication]
+transport = "tcp_tls"
+jit_mode = "profile_composition"
+ephemeral = true
+fingerprint = true
+
+[security]
+peer_authentication = "required"
+reject_downgrade = true
+max_message_bytes = 1048576
+
+[mcp]
+enabled = true
+tool_policy = "strict_allowlist"
+mutations_enabled = false

@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "capability_id": "dact.communication.streaming",
+  "name": "Streaming Transfer",
+  "version": "0.1.0",
+  "category": "streaming",
+  "instructions": {
+    "entrypoint": "CAPABILITY.md",
+    "workflow": "WORKFLOW.md",
+    "policy": "POLICY.md"
+  },
+  "runtime": {
+    "adapter": "NOT_IMPLEMENTED",
+    "execution_mode": "proposal_only"
+  },
+  "dependencies": [
+    "dact.protocol"
+  ],
+  "permissions": [
+    "stream.open",
+    "stream.transfer"
+  ],
+  "risk_level": "medium",
+  "provenance": {
+    "publisher": "local-development",
+    "signature": "NOT_SIGNED_IN_SCAFFOLD"
+  },
+  "validation": {
+    "status": "experimental",
+    "test_suite": "TODO"
+  }
+}

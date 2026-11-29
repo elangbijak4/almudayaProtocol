@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DACT Capability Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "capability_id",
+    "name",
+    "version",
+    "instructions",
+    "runtime",
+    "dependencies",
+    "permissions",
+    "risk_level",
+    "provenance",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9.-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "object",
+      "required": [
+        "entrypoint"
+      ],
+      "properties": {
+        "entrypoint": {
+          "type": "string"
+        },
+        "workflow": {
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "adapter",
+        "execution_mode"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string"
+        },
+        "execution_mode": {
+          "enum": [
+            "proposal_only",
+            "validated_adapter",
+            "sandboxed_module"
+          ]
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_level": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "publisher"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        },
+        "content_digest": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "experimental",
+            "pending",
+            "validated",
+            "rejected",
+            "revoked"
+          ]
+        },
+        "test_suite": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

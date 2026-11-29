@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2",
+  "feature_id": "dact.network.firewall-proposal",
+  "version": "0.1.0",
+  "display_name": "Firewall Proposal",
+  "knowledge_entrypoint": "FITUR.md",
+  "legacy_entrypoint": "CAPABILITY.md",
+  "workflow": "WORKFLOW.md",
+  "policy": "POLICY.md",
+  "execution_mode": "documentation_only",
+  "runtime_binding": null,
+  "dependencies": [
+    "dact.mcp",
+    "dact.policy"
+  ],
+  "requested_permissions": [
+    "firewall.read",
+    "firewall.propose"
+  ],
+  "risk_class": "unspecified",
+  "publisher": "Almudaya Research Institute / DACT R&D",
+  "signature_status": "unsigned_example",
+  "activation_status": "not_executable"
+}

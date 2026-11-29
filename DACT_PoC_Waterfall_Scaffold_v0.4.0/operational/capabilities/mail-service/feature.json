@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.2",
+  "feature_id": "mail-service",
+  "version": "0.1.0",
+  "display_name": "Mail Service Feature",
+  "knowledge_entrypoint": "FITUR.md",
+  "workflow": "WORKFLOW.md",
+  "policy": "POLICY.md",
+  "protocol_family": "SMTP/IMAP/POP3",
+  "execution_mode": "documentation_only",
+  "runtime_binding": null,
+  "dependencies": [],
+  "requested_permissions": [
+    "service.listen (requires explicit authorization)"
+  ],
+  "risk_class": "high",
+  "publisher": "Almudaya Research Institute / DACT R&D",
+  "signature_status": "unsigned_example",
+  "activation_status": "not_executable"
+}

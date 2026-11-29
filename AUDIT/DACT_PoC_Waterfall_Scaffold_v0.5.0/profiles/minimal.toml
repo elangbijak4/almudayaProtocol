@@ -1,0 +1,18 @@
+[agent]
+id = "dact-agent-minimal"
+role = "rx_tx"
+
+[runtime]
+mode = "daemon"
+
+[intelligence]
+provider = "rule"
+
+[communication]
+transport = "tcp_tls"
+jit_mode = "disabled"
+ephemeral = false
+fingerprint = true
+
+[mcp]
+enabled = false

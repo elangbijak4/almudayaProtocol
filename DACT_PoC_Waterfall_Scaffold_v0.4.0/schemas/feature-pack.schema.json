@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DACT Feature Pack Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "feature_id",
+    "version",
+    "knowledge_entrypoint",
+    "execution_mode",
+    "activation_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "feature_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "knowledge_entrypoint": {
+      "const": "FITUR.md"
+    },
+    "workflow": {
+      "type": "string"
+    },
+    "policy": {
+      "type": "string"
+    },
+    "execution_mode": {
+      "enum": [
+        "documentation_only",
+        "registered_adapter",
+        "sandboxed_module",
+        "external_binding"
+      ]
+    },
+    "runtime_binding": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requested_permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_class": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "signature_status": {
+      "enum": [
+        "unsigned_example",
+        "verified",
+        "invalid",
+        "revoked",
+        "unknown"
+      ]
+    },
+    "activation_status": {
+      "enum": [
+        "not_executable",
+        "discovered",
+        "staged",
+        "validated",
+        "authorization_pending",
+        "approved",
+        "active",
+        "suspended",
+        "revoked"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

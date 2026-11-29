@@ -1,0 +1,19 @@
+[agent]
+id = "dact-agent-example"
+role = "rx_tx"
+
+[runtime]
+mode = "daemon"
+
+[intelligence]
+provider = "rule"
+
+[communication]
+transport = "tcp_tls"
+jit_mode = "profile_composition"
+ephemeral = true
+fingerprint = true
+
+[mcp]
+enabled = false
+tool_policy = "allowlist"

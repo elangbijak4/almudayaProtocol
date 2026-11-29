@@ -1,0 +1,10 @@
+# Streaming Transfer Policy
+
+Risk level: medium
+
+Required permissions: stream.open, stream.transfer
+
+Dependencies: dact.protocol
+
+No permission is granted by this document. Local Harness policy and operator authorization
+are authoritative. This scaffold pack is experimental and has no verified signature.

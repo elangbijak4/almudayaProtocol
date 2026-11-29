@@ -1,0 +1,10 @@
+[package]
+name = "dact-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dact-core = { path = "../dact-core" }
+
+[dev-dependencies]

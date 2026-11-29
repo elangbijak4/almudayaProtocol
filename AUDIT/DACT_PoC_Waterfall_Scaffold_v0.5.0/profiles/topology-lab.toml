@@ -1,0 +1,13 @@
+[topology]
+mode = "overlay_only"
+default_template = "direct_mesh"
+consensus_mode = "controlled_lab_quorum"
+require_operator_approval = true
+epoch_monotonic = true
+dtf_enabled = true
+morphing_enabled = false
+
+[policy]
+allow_physical_network_mutation = false
+allow_arbitrary_code = false
+require_graph_validation = true
