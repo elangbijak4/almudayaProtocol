@@ -24,6 +24,62 @@ Rather than relying solely on static network configuration or routing every pack
 
 ---
 
+## The Big Picture: What DACT Aims to Build
+
+Modern computer networking is often caught between two extremes:
+
+1. **Rigid, Siloed Traditional Stacks:** Protocols such as TCP/IP, TLS, HTTP, SMTP, VPNs, and proxies are mature and fast, yet static. Hosts typically run separate, single-purpose daemons with fixed client/server identities, while adapting to changing network conditions relies on static configurations or manual operator intervention.
+2. **Naive "AI Networking":** Placing a Large Language Model (LLM) directly in the packet path or granting AI agents unchecked execution privileges introduces prohibitive inference latency, token overhead, non-determinism, vendor lock-in, and severe security risks such as prompt injection.
+
+**DACT is positioned squarely in the architectural gap between those two extremes.** Rather than replacing TCP/IP, UDP, TLS 1.3, or QUIC—and without putting an LLM on every packet—DACT proposes a **governed Agentic Network Operating Layer**: a single, lightweight, role-symmetric Rust **Agent Harness** ("universal communication and service chassis") sitting above established transports that enables each participating node to:
+
+- **Operate Symmetrically and Many-to-Many:** Every conforming Harness can initiate outbound sessions ($M$) and accept inbound sessions ($N$) concurrently without locking nodes into permanent client-only or server-only roles, while maintaining strict per-session isolation.
+- **Negotiate Communication Profiles from Intent & Context:** Instead of relying solely on fixed parameters, endpoints perform scoped discovery, authenticate over established secure channels, exchange capability contracts and intent, and deterministically compose session profiles executed on a native Rust data plane with zero LLM inference in packet hot paths.
+- **Shape and Morph Overlay Topologies Collectively:** Participating Harnesses can evaluate network observations and message criticality to select, coordinate, and incrementally morph logical overlay structures ($G = (V, E, A)$) with pre-verification and rollback safety—without mutating underlying physical routers or host firewalls in the baseline.
+- **Acquire and Compose Capabilities Without Modifying Core:** Rather than hard-coding web, mail, proxy, or load-balancing servers inside DACT Core, the Harness progressively loads declarative operational knowledge ([`OPERASI.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/operational/OPERASI.md) and `FITUR.md` Feature Packs), resolves validated runtime bindings through the generic **DACT Service Runtime (DSR)**, and composes multi-feature workflows (**DFC**).
+- **Treat AI as an Optional, Constrained Advisor:** Intelligence backends (cloud APIs, model routers, local small models, multimodal models, or deterministic rule engines) are pluggable co-pilots. Core communication continues deterministically if AI services are unavailable, and every security-sensitive decision remains enforced by an authoritative deterministic **Policy Engine**.
+- **Remain Ephemeral Yet Reproducible:** Temporary session modules and sensitive runtime states are cleaned up after session termination, while non-secret **Communication Fingerprints (`CF`)** and **Dynamic Topology Fingerprints (`DTF`)** preserve provenance and configuration recipes for audited, revalidation-gated reconstruction.
+
+---
+
+## Key Architectural & Research Innovations
+
+The following six areas summarize the core architectural innovations and research directions proposed in the DACT v0.5 specification (pending implementation and empirical validation):
+
+1. **Tripartite Knowledge–Execution–Governance Separation (`OPERASI.md` / `FITUR.md` + AOCS + DSR + `ADR-020`)**  
+   Many agent frameworks blend prompts, tool schemas, and execution authority, creating context bloat and prompt-injection risks. DACT separates **Knowledge** (hierarchical, progressively loaded Markdown in `OPERASI.md` and `FITUR.md`), **Execution** (pre-registered or explicitly approved adapters supervised by DSR), and **Governance** (authoritative Policy Engine checks). Markdown documents can guide reasoning but can never execute code or grant themselves privileges, and high-risk approvals are designed to bind cryptographically to immutable pack/adapter digests, scopes, and expiry.
+
+2. **Episodic Network Memory via Secret-Free Dual Fingerprinting (`CF` + `DTF`)**  
+   DACT pairs session-level **Communication Fingerprints (`CF`)** with graph-level **Dynamic Topology Fingerprints (`DTF`)** to record validated profiles, dependency provenance, and observed performance metrics without ever storing private keys, session keys, tokens, or sensitive payloads. By treating fingerprints as revalidation-gated reconstruction hints rather than implicit credentials, DACT explores how ephemeral sessions can remain reproducible and auditable across changing environments.
+
+3. **Intelligence-Optional Tiered Reasoning & Self-Amortizing Adaptation**  
+   Instead of invoking an expensive cloud model for every event, DACT's architecture supports tiered decision routing:
+   - *Tier 0 (Data Plane):* 100% native Rust framing, transport, and payload transfer (zero inference).
+   - *Tier 1 (Routine Control Plane):* Deterministic rule engines and historical `CF`/`DTF` context matching (zero inference cost, offline-capable).
+   - *Tier 2 (Local Anomaly Analysis):* Optional on-endpoint small models preserving local privacy.
+   - *Tier 3 (Complex Planning):* Optional cloud or multimodal models for multi-objective intent interpretation, strictly bounded by schema validation and deterministic policy checks.  
+   Once an AI-assisted profile or topology succeeds and passes validation, recording it as a `CF`/`DTF` allows future recurring conditions to be handled deterministically without repeated LLM calls.
+
+4. **Constraint-First Intent-to-Topology Compilation (`TSE` + `TCE` + `TMR`)**  
+   Topology selection separates hard security/privacy policy filtering from multi-objective performance scoring so high throughput or low latency scores can never override mandatory security constraints. Approved overlay transitions (*direct mesh*, *hub-and-spoke*, *multi-hop relay*, *multipath*) are executed via staged deployment (`PREPARE` → `VALIDATE` → `STAGE` → `ACTIVATE` → `VERIFY` → `COMMIT`) with make-before-break preference and idempotent rollback to preserve management reachability.
+
+5. **Role-Symmetric Universal Node & Zero-Privilege-Union Feature Composition (`DFC`)**  
+   Targeting constrained edge, isolated LAN, and research-lab environments where maintaining separate server stacks is costly, one modular-monolith Rust Harness can act contextually as endpoint, relay, or composite service provider via operator-installed Feature Packs. Under **Dynamic Feature Composition (`DFC`)**, multi-feature dependencies are modeled as versioned directed graphs whose edges and resource budgets are explicitly bounded—preventing constituent features from silently merging or escalating each other's privileges.
+
+6. **Verifiable, Threat-Driven Waterfall Research Engineering**  
+   Rather than making premature claims of production security or performance superiority, the repository enforces strict claim boundaries, Waterfall phase gates, explicit threat-driven scope deferrals (such as keeping remote pack distribution and untrusted dynamic execution disabled until isolation is proven), and empirical evaluation against clear baselines (*Static* vs. *Rule-only* vs. *Hybrid LLM*).
+
+---
+
+## Phased Validation Path (Vertical-Slice PoC Strategy)
+
+To keep implementation tractable and empirically testable across DACT's broad design space, validation is structured around an incremental vertical-slice Proof of Concept path:
+
+- **Slice 1 — Core Proof:** Two role-symmetric Rust Harnesses on an isolated, operator-controlled LAN performing scoped UDP multicast discovery, mutual TLS 1.3 authentication, deterministic handshake/profile negotiation, native payload transfer with zero LLM inference on the data path, graceful session close, and secret-free `CF` archival/reconstruction.
+- **Slice 2 — DACT Differentiators:** Progressive operational loading via AOCS (`OPERASI.md` + `FITUR.md`), comparative evaluation across *Rule* vs. *Local/Cloud LLM* advisory backends, controlled multi-node overlay topology coordination and staged morphing with rollback, and inert/registered DSR service lifecycle tests under quantitative resource and security bounds.
+
+---
+
 ## Ringkasan Proyek (Bahasa Indonesia)
 
 Repositori ini berisi makalah konseptual **DACT (Dynamic Agent Communication Transport) v0.5** beserta kerangka kerja (*scaffold*) implementasi PoC berbasis **Rust** yang disusun menggunakan metodologi **Waterfall** secara bertahap dan teraudit.
