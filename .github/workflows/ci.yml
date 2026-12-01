@@ -1,0 +1,30 @@
+name: DACT CI
+on:
+  push:
+  pull_request:
+jobs:
+  rust-checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - name: Verify committed lockfile
+        shell: bash
+        run: test -s Cargo.lock
+      - name: Verify locked dependency graph
+        run: cargo metadata --locked --format-version 1
+      - name: Verify formatting
+        run: cargo fmt --all -- --check
+      - name: Check workspace
+        run: cargo check --workspace --all-targets --locked
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Unit and doc tests
+        run: cargo test --workspace --locked

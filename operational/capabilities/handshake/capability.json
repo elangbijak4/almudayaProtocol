@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "capability_id": "dact.communication.handshake",
+  "name": "Authenticated Handshake",
+  "version": "0.1.0",
+  "category": "handshake",
+  "instructions": {
+    "entrypoint": "CAPABILITY.md",
+    "workflow": "WORKFLOW.md",
+    "policy": "POLICY.md"
+  },
+  "runtime": {
+    "adapter": "NOT_IMPLEMENTED",
+    "execution_mode": "proposal_only"
+  },
+  "dependencies": [
+    "dact.security"
+  ],
+  "permissions": [
+    "identity.read",
+    "session.establish"
+  ],
+  "risk_level": "high",
+  "provenance": {
+    "publisher": "local-development",
+    "signature": "NOT_SIGNED_IN_SCAFFOLD"
+  },
+  "validation": {
+    "status": "experimental",
+    "test_suite": "TODO"
+  }
+}

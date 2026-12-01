@@ -1,0 +1,13 @@
+[package]
+name = "dact-security"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+
+[dev-dependencies]
+rcgen.workspace = true
+rustls.workspace = true

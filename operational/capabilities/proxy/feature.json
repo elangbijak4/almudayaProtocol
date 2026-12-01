@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.5.1",
+  "feature_id": "dact.network.proxy",
+  "version": "0.1.0",
+  "display_name": "Proxy",
+  "knowledge_entrypoint": "FITUR.md",
+  "legacy_entrypoint": "CAPABILITY.md",
+  "workflow": "WORKFLOW.md",
+  "policy": "POLICY.md",
+  "execution_mode": "documentation_only",
+  "runtime_binding": null,
+  "dependencies": [
+    "dact.network",
+    "dact.policy"
+  ],
+  "requested_permissions": [
+    "proxy.configure.propose"
+  ],
+  "risk_class": "unspecified",
+  "publisher": "Almudaya Research Institute / DACT R&D",
+  "signature_status": "unsigned_example",
+  "activation_status": "not_executable",
+  "feature_version": "0.1.0",
+  "description": "Proxy",
+  "entrypoint": "FITUR.md",
+  "capabilities_requested": [
+    "proxy.configure.propose"
+  ],
+  "runtime_bindings": [],
+  "compatibility": {
+    "level": "not_applicable",
+    "evidence": []
+  },
+  "provenance": {
+    "source_type": "local_operator_installed",
+    "publisher": "Almudaya Research Institute / DACT R&D",
+    "operator_installed": true
+  },
+  "integrity": {
+    "digest_scope": "pack_content_excluding_manifest",
+    "verification_state": "local_static_validation_only"
+  },
+  "resource_profile": {
+    "cpu_class": "bounded-unspecified",
+    "memory_limit_mb": 64,
+    "concurrency_limit": 1
+  }
+}

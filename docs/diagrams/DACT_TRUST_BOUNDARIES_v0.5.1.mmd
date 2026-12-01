@@ -1,0 +1,23 @@
+flowchart LR
+  LAN["Untrusted LAN / Discovery Beacons"]
+  PeerDir["Peer Directory
+UNVERIFIED candidate"]
+  TLS["TLS 1.3 Identity Validation"]
+  HS["Handshake + Negotiation"]
+  Policy["Authoritative Policy"]
+  Session["Established Isolated Session"]
+  Payload["Protected Payload / Service Dispatch"]
+  Pack["Local Feature Pack"]
+  AOCS["AOCS Validation"]
+  Registry["Deployment Adapter Registry"]
+  DSR["DSR Lifecycle"]
+  Model["Optional Model / MCP Output"]
+  subgraph Trust["Harness Trust Boundary"]
+    PeerDir --> TLS --> HS --> Policy --> Session --> Payload
+    Pack --> AOCS --> Registry --> DSR
+    Model --> Policy
+  end
+  LAN --> PeerDir
+  Model -. "untrusted advisory data" .-> Policy
+  AOCS -. "cannot grant privilege" .-> Policy
+  Registry -. "registration != authorization" .-> Policy

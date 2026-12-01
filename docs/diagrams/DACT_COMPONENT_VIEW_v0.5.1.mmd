@@ -1,0 +1,51 @@
+flowchart TB
+  subgraph Operator["Operator / Deployment"]
+    CLI["dact-cli"]
+    Daemon["dact-daemon"]
+    Config["Config + Trust Anchors"]
+  end
+  subgraph Harness["Agent Harness — Modular Monolith"]
+    Orchestrator["dact-harness"]
+    subgraph Control["Control Plane"]
+      Discovery["Discovery"]
+      Peer["Peer Directory"]
+      Security["Identity / Trust"]
+      Handshake["Handshake + Negotiation"]
+      Policy["Policy Engine"]
+      Sessions["Session Manager"]
+      AOCS["AOCS / Feature Registry"]
+      DSR["DSR / Adapter Supervisor"]
+      Topology["TCE / TSE / TMR / DTF"]
+      Audit["Audit + Storage"]
+    end
+    subgraph Data["Data Plane"]
+      Transport["TCP + TLS 1.3 Adapter"]
+      Protocol["Envelope / Codec"]
+      Streams["Session / Stream Dispatch"]
+      Overlay["Logical Overlay"]
+    end
+    Intelligence["Optional Intelligence Backend"]
+    MCP["MCP Gateway"]
+  end
+  CLI --> Orchestrator
+  Daemon --> Orchestrator
+  Config --> Security
+  Orchestrator --> Discovery
+  Discovery --> Peer
+  Peer --> Handshake
+  Security --> Handshake
+  Handshake --> Policy
+  Handshake --> Sessions
+  Sessions --> Transport
+  Transport --> Protocol
+  Protocol --> Streams
+  Streams --> Overlay
+  Streams --> DSR
+  AOCS --> DSR
+  Policy --> DSR
+  Policy --> Topology
+  Topology --> Overlay
+  Intelligence -. advisory only .-> Orchestrator
+  MCP --> Policy
+  Control --> Audit
+  Data --> Audit

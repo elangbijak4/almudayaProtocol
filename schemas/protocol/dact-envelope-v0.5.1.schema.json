@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://almudaya.example/dact/schemas/envelope-v0.5.1.json",
+  "title": "DACT v0.5.1 Protocol Envelope",
+  "description": "Candidate strict envelope schema. The 4-byte big-endian frame prefix is outside this JSON body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "message_id",
+    "message_type",
+    "sent_at",
+    "payload"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "dact/0.5"
+    },
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "maxLength": 36
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "maxLength": 36
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "HELLO",
+        "HELLO_ACK",
+        "AUTH_RESULT",
+        "CAPABILITY_OFFER",
+        "CAPABILITY_ACCEPT",
+        "POLICY_RESULT",
+        "NEGOTIATION_COMMIT",
+        "SESSION_READY",
+        "ERROR",
+        "CLOSE",
+        "CLOSE_ACK"
+      ]
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

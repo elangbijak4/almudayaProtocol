@@ -1,0 +1,1 @@
+Profiles are examples only. Replace interface/group/trust configuration for an authorized lab. Do not expose discovery to public networks. `topology-lab.toml` keeps morphing disabled until its phase is approved and implemented.

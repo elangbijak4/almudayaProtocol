@@ -1,0 +1,24 @@
+sequenceDiagram
+  participant A as Harness A
+  participant D as Discovery / Peer Directory
+  participant B as Harness B
+  participant T as TLS 1.3
+  participant H as Handshake + Policy
+  A->>D: Scoped discovery query/beacon
+  D-->>A: Unverified candidate
+  A->>B: TCP connect
+  A->>T: TLS ClientHello
+  B-->>T: TLS ServerHello + certificate
+  T-->>A: Authenticated secure channel
+  A->>H: HELLO(identity, nonce, versions)
+  B->>H: HELLO(identity, nonce, versions)
+  H->>H: Validate transcript + negotiate profile
+  H->>H: Evaluate authorization + quotas
+  alt all gates pass
+    H-->>A: ESTABLISHED(session_id)
+    H-->>B: ESTABLISHED(session_id)
+    A->>B: Protected framed payload
+  else any gate fails
+    H-->>A: ABORT(reason)
+    H-->>B: ABORT(reason)
+  end

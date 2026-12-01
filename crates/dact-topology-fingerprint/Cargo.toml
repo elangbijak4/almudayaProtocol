@@ -1,0 +1,8 @@
+[package]
+name = "dact-topology-fingerprint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]

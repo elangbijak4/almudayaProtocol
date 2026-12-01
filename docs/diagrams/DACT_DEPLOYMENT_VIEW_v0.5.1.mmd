@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph HostA["Host A — Harness A"]
+    HA["DACT Daemon / Harness"]
+    CA["Connector Runtime"]
+    LA["Listener Runtime"]
+    SA["Local Trust Store + Audit"]
+    HA --> CA
+    HA --> LA
+    HA --> SA
+  end
+  subgraph LAN["Operator-controlled LAN"]
+    DISC["UDP Multicast Discovery
+configured scope only"]
+    TLS["TCP + TLS 1.3 Unicast"]
+  end
+  subgraph HostB["Host B — Harness B"]
+    HB["DACT Daemon / Harness"]
+    CB["Connector Runtime"]
+    LB["Listener Runtime"]
+    SB["Local Trust Store + Audit"]
+    HB --> CB
+    HB --> LB
+    HB --> SB
+  end
+  CA <--> DISC
+  CB <--> DISC
+  CA <--> TLS
+  LB <--> TLS
+  CB <--> TLS
+  LA <--> TLS

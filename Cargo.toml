@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dact-core",
+    "crates/dact-harness",
+    "crates/dact-intelligence",
+    "crates/dact-intelligence-rule",
+    "crates/dact-mcp",
+    "crates/dact-network",
+    "crates/dact-negotiation",
+    "crates/dact-protocol",
+    "crates/dact-security",
+    "crates/dact-jit",
+    "crates/dact-ecr",
+    "crates/dact-fingerprint",
+    "crates/dact-storage",
+    "crates/dact-cli",
+    "crates/dact-daemon",
+    "crates/dact-discovery",
+    "crates/dact-peer-directory",
+    "crates/dact-handshake",
+    "crates/dact-topology-model",
+    "crates/dact-topology-consensus",
+    "crates/dact-topology-selection",
+    "crates/dact-topology-runtime",
+    "crates/dact-topology-fingerprint",
+    "crates/dact-overlay",
+    "crates/dact-policy",
+    "crates/dact-aocs",
+    "crates/dact-session-manager",
+    "crates/dact-service-runtime",
+]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.88"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Phase 4 approved TLS stack. Exact versions are pinned; commit the Cargo-generated Cargo.lock.
+rustls = { version = "=0.23.46", default-features = false, features = ["std", "aws_lc_rs"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["aws_lc_rs"] }
+rcgen = { version = "=0.14.10", default-features = false, features = ["aws_lc_rs", "pem"] }

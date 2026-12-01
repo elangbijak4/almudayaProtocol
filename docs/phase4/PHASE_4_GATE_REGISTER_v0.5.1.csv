@@ -1,0 +1,7 @@
+gate_id,gate,owner,status,evidence_required,blocks_networking
+G4-01,Rust toolchain and target matrix,Build/Release,PARTIAL,rust-toolchain.toml plus Ubuntu/Windows CI passing,true
+G4-02,TLS dependency and lockfile,Build/Security,PARTIAL,exact Cargo.lock committed; cargo check and audit passing,true
+G4-03,Trust store and identity mapping,Security,DESIGN_READY,URI SAN/EKU/chain/revocation tests passing,true
+G4-04,Certificate lifecycle,Security/Operations,DESIGN_READY,CSR issuance renewal rotation revocation expiry and emergency termination tests,true
+G4-05,Payload schema and parser hardening,Protocol,DESIGN_READY,"strict envelope schema, payload catalogue, parser boundary tests, fuzz corpus and CI fuzz evidence passing",true
+G4-06,CI and reproducible build,Build/Release,PARTIAL,pinned-toolchain locked builds on Ubuntu and Windows,true

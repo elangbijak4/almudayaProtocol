@@ -1,0 +1,14 @@
+{
+  "protocol_id": "dact",
+  "protocol_version": "0.2",
+  "message_type": "ANNOUNCE",
+  "sender_agent_id": "agent-example-01",
+  "message_id": "example-message-id",
+  "sequence": 17,
+  "issued_at": "2026-11-28T12:00:00Z",
+  "ttl_seconds": 30,
+  "endpoint_candidates": [
+    {"transport": "udp", "address": "192.0.2.10", "port": 41000, "scope": "lan"}
+  ],
+  "capability_summary": ["dact-handshake-v1", "secure-channel-tls13"]
+}

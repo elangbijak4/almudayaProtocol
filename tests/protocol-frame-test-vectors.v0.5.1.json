@@ -1,0 +1,64 @@
+{
+  "profile": "dact/0.5",
+  "frame_prefix": "uint32_be_body_length",
+  "max_body_bytes": 1048576,
+  "max_depth": 32,
+  "cases": [
+    {
+      "id": "FR-001",
+      "class": "framing_valid_schema_invalid",
+      "prefix_hex": "00000002",
+      "body_hex": "7b7d",
+      "expected": "accept frame length and UTF-8 JSON syntax; reject envelope schema because required fields are missing"
+    },
+    {
+      "id": "FR-002",
+      "class": "invalid",
+      "prefix_hex": "00000000",
+      "body_hex": "",
+      "expected": "reject zero-length frame before allocation"
+    },
+    {
+      "id": "FR-003",
+      "class": "invalid",
+      "prefix_hex": "00100001",
+      "body_hex": "",
+      "expected": "reject declared length above 1 MiB before allocation"
+    },
+    {
+      "id": "FR-004",
+      "class": "invalid",
+      "prefix_hex": "00000005",
+      "body_hex": "7b7d",
+      "expected": "reject truncated body"
+    },
+    {
+      "id": "FR-005",
+      "class": "invalid",
+      "prefix_hex": "0000000d",
+      "body_hex": "7b2261223a312c2261223a327d",
+      "expected": "reject duplicate JSON key"
+    },
+    {
+      "id": "FR-006",
+      "class": "invalid",
+      "prefix_hex": "00000004",
+      "body_hex": "7b7d7b7d",
+      "expected": "reject trailing second JSON value"
+    },
+    {
+      "id": "FR-007",
+      "class": "invalid",
+      "prefix_hex": "00000002",
+      "body_hex": "c328",
+      "expected": "reject invalid UTF-8"
+    },
+    {
+      "id": "FR-008",
+      "class": "framing_valid_schema_invalid",
+      "prefix_hex": "00000002",
+      "body_hex": "7b7d",
+      "expected": "accept frame length and UTF-8 JSON syntax; reject envelope schema"
+    }
+  ]
+}

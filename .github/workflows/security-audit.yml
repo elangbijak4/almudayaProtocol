@@ -1,0 +1,20 @@
+name: Dependency Audit
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - name: Verify committed lockfile
+        run: test -s Cargo.lock
+      - name: Verify locked dependency graph
+        run: cargo metadata --locked --format-version 1 > /dev/null
+      - run: cargo install cargo-audit --locked
+      - run: cargo audit --file Cargo.lock

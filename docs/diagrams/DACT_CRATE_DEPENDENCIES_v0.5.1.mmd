@@ -1,0 +1,17 @@
+flowchart TB
+  Entrypoints["dact-cli / dact-daemon"]
+  Composition["dact-harness"]
+  Adapters["dact-network / dact-overlay / dact-storage / dact-intelligence-rule"]
+  Runtime["dact-topology-consensus / selection / runtime / fingerprint / dact-jit / dact-ecr / dact-mcp / dact-intelligence"]
+  Services["dact-discovery / dact-peer-directory / dact-handshake / dact-session-manager / dact-aocs / dact-service-runtime"]
+  Domain["dact-protocol / dact-policy / dact-negotiation / dact-topology-model / dact-fingerprint"]
+  Core["dact-core"]
+  Entrypoints --> Composition
+  Composition --> Adapters
+  Composition --> Runtime
+  Composition --> Services
+  Runtime --> Services
+  Runtime --> Domain
+  Adapters --> Domain
+  Services --> Domain
+  Domain --> Core
