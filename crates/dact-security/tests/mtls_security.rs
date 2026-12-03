@@ -87,6 +87,10 @@ async fn valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed() {
         .expect("valid mTLS handshake must succeed");
     assert_eq!(c_alpn.as_slice(), ALPN_PROTOCOL);
     assert_eq!(s_alpn.as_slice(), ALPN_PROTOCOL);
+    println!(
+        "[SEC CASE 1/6] PASS: Valid TLS 1.3 mTLS handshake negotiated ALPN={}",
+        String::from_utf8_lossy(&c_alpn)
+    );
 
     // 2. Wrong expected peer identity must fail closed
     let wrong_expected = build_client_config(
@@ -96,9 +100,9 @@ async fn valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed() {
         Some(HarnessId::new()),
     )
     .unwrap();
-    assert!(attempt_mtls_handshake(srv_cfg.clone(), wrong_expected)
-        .await
-        .is_err());
+    let res_wrong = attempt_mtls_handshake(srv_cfg.clone(), wrong_expected).await;
+    assert!(res_wrong.is_err());
+    println!("[SEC CASE 2/6] PASS (rejected): Wrong expected server URI SAN rejected");
 
     // 3. CRL-revoked client cert must fail closed
     let revoked_crl = ca.issue_fresh_crl(&[cli.serial]);
@@ -109,13 +113,15 @@ async fn valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed() {
         srv.key_der.clone_key(),
     )
     .unwrap();
-    assert!(attempt_mtls_handshake(srv_revoked, cli_cfg.clone())
-        .await
-        .is_err());
+    let res_crl = attempt_mtls_handshake(srv_revoked, cli_cfg.clone()).await;
+    assert!(res_crl.is_err());
+    println!("[SEC CASE 3/6] PASS (rejected): Signed CRL-revoked certificate rejected");
 
     // 4. Emergency revocation must fail closed immediately even before next CRL
     trust.revoke_peer_emergency(cli_id);
-    assert!(attempt_mtls_handshake(srv_cfg, cli_cfg).await.is_err());
+    let res_emerg = attempt_mtls_handshake(srv_cfg, cli_cfg).await;
+    assert!(res_emerg.is_err());
+    println!("[SEC CASE 4/6] PASS (rejected): Immediate emergency revocation rejected (TLS session tickets disabled)");
 
     // 5. Untrusted CA must fail closed
     let mut rogue_ca = TestCa::new("Rogue-CA");
@@ -134,9 +140,9 @@ async fn valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed() {
         None,
     )
     .unwrap();
-    assert!(attempt_mtls_handshake(srv_fresh.clone(), rogue_cli_cfg)
-        .await
-        .is_err());
+    let res_rogue = attempt_mtls_handshake(srv_fresh.clone(), rogue_cli_cfg).await;
+    assert!(res_rogue.is_err());
+    println!("[SEC CASE 5/6] PASS (rejected): Untrusted Rogue CA certificate rejected");
 
     // 6. Expired cert must fail closed
     let now = OffsetDateTime::now_utc();
@@ -157,7 +163,7 @@ async fn valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed() {
         None,
     )
     .unwrap();
-    assert!(attempt_mtls_handshake(srv_fresh, expired_cfg)
-        .await
-        .is_err());
+    let res_exp = attempt_mtls_handshake(srv_fresh, expired_cfg).await;
+    assert!(res_exp.is_err());
+    println!("[SEC CASE 6/6] PASS (rejected): Expired certificate rejected");
 }

@@ -94,6 +94,11 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
 
     assert_eq!(harness_a.tls_handshake_count(), 2);
     assert_eq!(harness_a.protocol_handshake_count(), 2);
+    println!(
+        "[E2E STEP 1/10] 3 Harnesses started (A={id_a}, B={id_b}, C={id_c}), mTLS 1.3 + ALPN dact/0.5 OK | tls_handshakes={}, protocol_handshakes={}",
+        harness_a.tls_handshake_count(),
+        harness_a.protocol_handshake_count()
+    );
 
     // 2. Bidirectional DATA exchange without any LLM
     harness_b
@@ -117,6 +122,7 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         harness_b.pop_inbound_data(sid_ba).await.unwrap(),
         b"hello-from-a"
     );
+    println!("[E2E STEP 2/10] Bidirectional DATA exchange B<->A verified with zero LLM calls");
 
     // 3. Consensus Round 1 (coordinator = id_a, N = 3 -> quorum = 2; B approves, C silent)
     let members: BTreeSet<HarnessId> = all_ids.iter().copied().collect();
@@ -183,6 +189,10 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
     assert_eq!(harness_c.active_topology_epoch().await, 1);
     let ack_rx_c1 = harness_a.receive_and_dispatch(sid_ac).await.unwrap();
     assert_eq!(ack_rx_c1.message_type, MessageType::TopologyAdopted);
+    println!(
+        "[E2E STEP 3/10] Consensus Round 1 committed epoch=1 (2/3 majority A+B, C silent in vote) | hash={} | B & C TOPOLOGY_ADOPTED",
+        &commit1.manifest_hash[..16]
+    );
 
     // 4. Consensus Round 2 -> epoch 2 WITHOUT repeating TLS or protocol handshake
     let (_adv2, prop2) = harness_a
@@ -240,6 +250,12 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
     // Verify no repeated TLS or protocol handshakes occurred across two consensus rounds!
     assert_eq!(harness_a.tls_handshake_count(), 2);
     assert_eq!(harness_a.protocol_handshake_count(), 2);
+    println!(
+        "[E2E STEP 4/10] Consensus Round 2 committed epoch=2 (2/3 majority A+C) | hash={} | tls_handshakes={}, protocol_handshakes={} (no re-handshake)",
+        &commit2.manifest_hash[..16],
+        harness_a.tls_handshake_count(),
+        harness_a.protocol_handshake_count()
+    );
 
     // 5. Authorized Emergency Local Action leaves shared epoch (2) and contract hash unchanged
     let hash_before = harness_a.baseline_contract_hash().await;
@@ -249,6 +265,11 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         .unwrap();
     assert_eq!(harness_a.active_topology_epoch().await, 2);
     assert_eq!(harness_a.baseline_contract_hash().await, hash_before);
+    println!(
+        "[E2E STEP 5/10] Emergency Local Action PrioritizeTransferQueue executed | epoch unchanged={}, contract_hash unchanged={}",
+        harness_a.active_topology_epoch().await,
+        &hash_before[..16]
+    );
 
     // 6. Emergency Shared Topology Change requires quorum and moves epoch 2 -> 3
     let (_adv3, prop3) = harness_a
@@ -275,6 +296,7 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         .commit_consensus_and_activate(now + 55)
         .await
         .is_err());
+    println!("[E2E STEP 6/10] Emergency Shared Change 1/3 approvals rejected (QuorumNotReached, epoch retained=2)");
 
     harness_b
         .send_vote(
@@ -295,6 +317,7 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         .await
         .unwrap();
     assert_eq!(commit3.new_epoch, 3);
+    println!("[E2E STEP 7/10] Emergency Shared Change reached 2/3 majority -> committed epoch=3");
 
     // 7. Timeout when peer fails to respond preserves epoch 3
     let (_adv4, prop4) = harness_a
@@ -314,6 +337,10 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
     let aborted = harness_a.abort_if_timed_out(now + 120).await;
     assert_eq!(aborted, Some(ProposalId(prop4.proposal_id.0)));
     assert_eq!(harness_a.active_topology_epoch().await, 3);
+    println!(
+        "[E2E STEP 8/10] Non-responsive timeout aborted proposal={} and preserved epoch=3",
+        prop4.proposal_id
+    );
 
     // 8. Non-adopting peer transitions to ResyncRequired
     let adopt_state = harness_a
@@ -324,6 +351,7 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         adopt_state,
         dact_topology_consensus::AdoptionState::ResyncRequired
     );
+    println!("[E2E STEP 9/10] Non-adopting Peer C marked ResyncRequired & removed from active set");
 
     // 9. Emergency peer revocation terminates active session cleanly
     let closed_ids = harness_a.emergency_revoke_peer(id_c).await;
@@ -340,6 +368,11 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
     assert!(events
         .iter()
         .any(|e| e.event_type == "EMERGENCY_PEER_REVOCATION"));
+    println!(
+        "[E2E STEP 10/10] Emergency revocation terminated session={} | structured audit trail events={}",
+        sid_ac,
+        events.len()
+    );
 
     let _ = harness_a.shutdown().await;
     let _ = harness_b.shutdown().await;
