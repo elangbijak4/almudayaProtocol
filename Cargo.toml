@@ -32,15 +32,24 @@ members = [
 ]
 
 [workspace.package]
-version = "0.5.0"
+version = "0.6.0-poc"
 edition = "2021"
 license = "Apache-2.0"
 rust-version = "1.88"
 
 [workspace.dependencies]
+base64 = "0.22"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-# Phase 4 approved TLS stack. Exact versions are pinned; commit the Cargo-generated Cargo.lock.
+sha2 = "0.10"
+thiserror = "2"
+time = "0.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time", "sync", "io-util"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+# Phase 4 approved TLS stack. Exact versions are pinned and locked in Cargo.lock.
 rustls = { version = "=0.23.46", default-features = false, features = ["std", "aws_lc_rs"] }
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["aws_lc_rs"] }
+rustls-pki-types = "1.16"
+rustls-webpki = { version = "=0.103.17", default-features = false, features = ["alloc", "aws-lc-rs"] }
+x509-parser = "0.18"
 rcgen = { version = "=0.14.10", default-features = false, features = ["aws_lc_rs", "pem"] }

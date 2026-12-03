@@ -6,9 +6,9 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-
-
-
-[dev-dependencies]
+dact-core = { path = "../dact-core" }
+dact-protocol = { path = "../dact-protocol" }
+dact-security = { path = "../dact-security" }
 rustls.workspace = true
+tokio.workspace = true
 tokio-rustls.workspace = true

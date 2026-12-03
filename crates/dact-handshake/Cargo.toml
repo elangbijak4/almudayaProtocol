@@ -6,3 +6,8 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+dact-core = { path = "../dact-core" }
+dact-protocol = { path = "../dact-protocol" }
+serde.workspace = true
+sha2.workspace = true
+uuid.workspace = true
