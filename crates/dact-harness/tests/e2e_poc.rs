@@ -175,6 +175,15 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
     let ack_rx = harness_a.receive_and_dispatch(sid_ab).await.unwrap();
     assert_eq!(ack_rx.message_type, MessageType::TopologyAdopted);
 
+    harness_a
+        .send_commit(sid_ac, &commit1, &manifest1)
+        .await
+        .unwrap();
+    harness_c.receive_and_dispatch(sid_ca).await.unwrap();
+    assert_eq!(harness_c.active_topology_epoch().await, 1);
+    let ack_rx_c1 = harness_a.receive_and_dispatch(sid_ac).await.unwrap();
+    assert_eq!(ack_rx_c1.message_type, MessageType::TopologyAdopted);
+
     // 4. Consensus Round 2 -> epoch 2 WITHOUT repeating TLS or protocol handshake
     let (_adv2, prop2) = harness_a
         .plan_and_open_proposal(ProposalUrgency::Normal, now + 30, now + 10_030, now + 5_030)
@@ -216,6 +225,17 @@ async fn three_peer_one_handshake_multi_consensus_and_emergency_paths() {
         .unwrap();
     harness_c.receive_and_dispatch(sid_ca).await.unwrap();
     assert_eq!(harness_c.active_topology_epoch().await, 2);
+    let ack_rx_c2 = harness_a.receive_and_dispatch(sid_ac).await.unwrap();
+    assert_eq!(ack_rx_c2.message_type, MessageType::TopologyAdopted);
+
+    harness_a
+        .send_commit(sid_ab, &commit2, &manifest2)
+        .await
+        .unwrap();
+    harness_b.receive_and_dispatch(sid_ba).await.unwrap();
+    assert_eq!(harness_b.active_topology_epoch().await, 2);
+    let ack_rx_b2 = harness_a.receive_and_dispatch(sid_ab).await.unwrap();
+    assert_eq!(ack_rx_b2.message_type, MessageType::TopologyAdopted);
 
     // Verify no repeated TLS or protocol handshakes occurred across two consensus rounds!
     assert_eq!(harness_a.tls_handshake_count(), 2);
