@@ -346,6 +346,7 @@ dependencies = [
  "dact-core",
  "dact-topology-model",
  "serde",
+ "serde_json",
  "uuid",
 ]
 
