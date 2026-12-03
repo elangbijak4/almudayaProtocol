@@ -13,14 +13,14 @@ use rustls::{
 use rustls_pki_types::{
     CertificateDer, CertificateRevocationListDer, PrivateKeyDer, ServerName, TrustAnchor, UnixTime,
 };
-use rustls_webpki::{
+use sha2::{Digest, Sha256};
+use std::collections::BTreeSet;
+use std::sync::{Arc, RwLock};
+use webpki::{
     anchor_from_trusted_cert, BorrowedCertRevocationList, CertRevocationList, EndEntityCert,
     ExpirationPolicy, KeyUsage, RevocationCheckDepth, RevocationOptionsBuilder,
     UnknownStatusPolicy,
 };
-use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
-use std::sync::{Arc, RwLock};
 use x509_parser::extensions::{GeneralName, ParsedExtension};
 use x509_parser::prelude::{CertificateRevocationList as ParsedCrl, FromDer, X509Certificate};
 
