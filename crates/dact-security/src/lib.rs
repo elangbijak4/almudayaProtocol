@@ -424,6 +424,10 @@ pub fn build_server_config(
         .with_client_cert_verifier(client_verifier)
         .with_single_cert(cert_chain, private_key)
         .map_err(|e| DactError::InvalidConfig(format!("server cert/key mismatch: {e}")))?;
+    // Enforce full X.509/CRL/emergency-revocation verification on every connection.
+    cfg.session_storage = Arc::new(rustls::server::NoServerSessionStorage {});
+    cfg.send_tls13_tickets = 0;
+    cfg.max_tls13_tickets = 0;
     cfg.alpn_protocols = vec![ALPN_PROTOCOL.to_vec()];
     Ok(Arc::new(cfg))
 }
@@ -444,6 +448,7 @@ pub fn build_client_config(
         .with_custom_certificate_verifier(server_verifier)
         .with_client_auth_cert(cert_chain, private_key)
         .map_err(|e| DactError::InvalidConfig(format!("client cert/key mismatch: {e}")))?;
+    cfg.resumption = rustls::client::Resumption::disabled();
     cfg.alpn_protocols = vec![ALPN_PROTOCOL.to_vec()];
     Ok(Arc::new(cfg))
 }
