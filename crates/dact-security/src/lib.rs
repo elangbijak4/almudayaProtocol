@@ -3,15 +3,15 @@
 
 use dact_core::{DactError, HarnessId, ALPN_PROTOCOL};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
-use rustls::crypto::{verify_tls12_signature, verify_tls13_signature, CryptoProvider};
-use rustls::pki_types::{
-    CertificateDer, CertificateRevocationListDer, PrivateKeyDer, ServerName, TrustAnchor, UnixTime,
-};
+use rustls::crypto::{verify_tls13_signature, CryptoProvider};
 use rustls::server::danger::{ClientCertVerified, ClientCertVerifier};
 use rustls::server::WebPkiClientVerifier;
 use rustls::{
     ClientConfig, DigitallySignedStruct, DistinguishedName, Error as TlsError, RootCertStore,
     ServerConfig, SignatureScheme,
+};
+use rustls_pki_types::{
+    CertificateDer, CertificateRevocationListDer, PrivateKeyDer, ServerName, TrustAnchor, UnixTime,
 };
 use rustls_webpki::{
     anchor_from_trusted_cert, BorrowedCertRevocationList, CertRevocationList, EndEntityCert,
@@ -386,7 +386,6 @@ impl ServerCertVerifier for DactServerCertVerifier {
         dss: &DigitallySignedStruct,
     ) -> Result<HandshakeSignatureValid, TlsError> {
         let _ = (message, cert, dss);
-        let _ = verify_tls12_signature;
         Err(TlsError::General("TLS 1.2 disabled by ADR-026".into()))
     }
 

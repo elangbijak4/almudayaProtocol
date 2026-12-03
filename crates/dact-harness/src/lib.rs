@@ -24,11 +24,11 @@ use dact_security::TrustBundle;
 use dact_session_manager::SessionManager;
 use dact_topology_consensus::{
     AdoptionState, ConsensusEngine, CounterProposal, ProposalUrgency, TopologyCommit,
-    TopologyProposal, TopologyVote, VoteDecision,
+    TopologyProposal, TopologyVote,
 };
 use dact_topology_model::TopologyManifest;
 use dact_topology_runtime::{RuntimeHealth, TopologyRuntime};
-use rustls::pki_types::{CertificateDer, PrivateKeyDer, UnixTime};
+use rustls_pki_types::{CertificateDer, PrivateKeyDer, UnixTime};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::net::SocketAddr;
@@ -740,6 +740,11 @@ impl Harness {
             let engine = guard
                 .as_ref()
                 .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
+            if !engine.quorum_met() {
+                return Err(DactError::QuorumNotReached(
+                    "strict majority quorum not reached".into(),
+                ));
+            }
             engine
                 .active_proposal()
                 .ok_or_else(|| DactError::Validation("no active proposal".into()))?
