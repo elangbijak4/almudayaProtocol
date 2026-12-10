@@ -1,7 +1,7 @@
 gate_id,gate,owner,status,evidence_required,blocks_networking
 G4-01,Rust toolchain and target matrix,Build/Release,VERIFIED,rust-toolchain.toml (1.100.1) plus Ubuntu/Windows CI passing,false
 G4-02,TLS dependency and lockfile,Build/Security,VERIFIED,exact Cargo.lock committed; cargo metadata --locked and cargo audit passing (0 vulnerabilities),false
-G4-03,Trust store and identity mapping,Security,VERIFIED,URI SAN/EKU/chain/CRL/emergency-revocation tests passing in dact-security and mtls_security.rs,false
+G4-03,Trust store and identity mapping,Security,VERIFIED,"URI SAN/EKU/chain/CRL/emergency-revocation/isolation tests passing in dact-security, mtls_security.rs, and security_remediation.rs",false
 G4-04,Certificate lifecycle,Security/Operations,PARTIAL,expiry/CRL/emergency revocation tested; full CSR issuance/rotation operational tooling deferred beyond Pass 2 PoC,false
 G4-05,Payload schema and parser hardening,Protocol,PARTIAL,"strict envelope schema, 16 parser boundary tests, and dact-cli checks verified; continuous cargo-fuzz corpus/CI fuzzing deferred",false
-G4-06,CI and reproducible build,Build/Release,VERIFIED,pinned-toolchain locked builds on Ubuntu and Windows (Pass 1 verified; Pass 2 pending CI run after push),false
+G4-06,CI and reproducible build,Build/Release,VERIFIED,"Pass 1 and Pass 2 verified on main (e008c4d: DACT CI #48501514092 41/41 tests + 7 CLI steps on Ubuntu & Windows; Dependency Audit #48501514135 0 vulnerabilities)",false

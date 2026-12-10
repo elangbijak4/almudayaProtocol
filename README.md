@@ -1,8 +1,8 @@
 # Almudaya Protocol — DACT (Dynamic Agent Communication Transport)
 
-> **White Paper v0.6.0 · Active Workspace `v0.6.0-poc` (`feat/dact-v0.6-oneshot`) · Pass 1 CI Verified & Pass 2 Remediated**
+> **White Paper v0.6.0 · Active Workspace `v0.6.0-poc` (`main`) · Pass 1 & Pass 2 CI Verified (`41/41` Tests, `7` CLI Checks, `0` Vulnerabilities)**
 >
-> **Status:** `Phases 1–3 Approved · ADR-001..030 Approved · 15 Active PoC Crates Implemented (Pass 2 Awaiting CI) · 13 Scaffold Crates Deferred`
+> **Status:** `Phases 1–3 Approved · ADR-001..030 Approved · 15 Active PoC Crates Verified on main (ubuntu-latest & windows-latest) · 13 Scaffold Crates Deferred`
 
 ---
 
@@ -86,7 +86,7 @@ Repositori ini berisi makalah konseptual & **White Paper DACT (Dynamic Agent Com
 
 Proyek ini membangun **Agent Harness** yang simetris secara peran, mendukung komunikasi *many-to-many* terisolasi melalui TLS 1.3 mTLS, orkestrasi topologi *overlay* berbasis konsensus koordinator deterministik (*crash/omission model*, non-BFT), pemuatan pengetahuan operasional secara progresif melalui **AOCS** dan **`FITUR.md`**, serta runtime layanan generik (**DSR**) dengan pemisahan tegas antara **Pengetahuan (*Knowledge*)**, **Eksekusi (*Execution*)**, dan **Tata Kelola Kebijakan (*Governance*)**.
 
-Status saat ini pada branch `feat/dact-v0.6-oneshot`: **Fase 1–3 dan ADR-001..030 telah disetujui**; **15 crate inti PoC v0.6.0** telah diimplementasikan dan terverifikasi pada **Pass 1** di GitHub Actions CI (`ubuntu-latest` & `windows-latest`, 36/36 test + `cargo audit`), serta telah diperkuat dengan **remediasi Pass 2** (perbaikan *fail-closed* otorisasi, isolasi grup sesi, jembatan validasi `dact-cli` pada skrip penasihat, penyelarasan lisensi `Apache-2.0`, dan sinkronisasi dokumen yang menunggu verifikasi CI Pass 2). Sementara itu, **13 crate scaffold** lainnya (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, dll.) tetap ditangguhkan (*deferred*) di luar lingkup PoC awal.
+Status saat ini pada branch `main` (`e008c4d`): **Fase 1–3 dan ADR-001..030 telah disetujui**; **15 crate inti PoC v0.6.0** telah diimplementasikan, diperkuat dengan **remediasi keamanan & isolasi Pass 2** serta patch `serde_json 1.0.157` (`RUSTSEC-2026-0649/0650/0659`), dan terverifikasi penuh melalui PR #1 di GitHub Actions CI (`ubuntu-latest` & `windows-latest`: **41/41 test**, **7 langkah CLI**, dan `cargo audit` **0 kerentanan**). Sementara itu, **13 crate scaffold** lainnya (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, dll.) tetap ditangguhkan (*deferred*) di luar lingkup PoC awal.
 
 ---
 
@@ -117,7 +117,8 @@ almudayaProtocol/
 | [`DACT_White_Paper_English_Publication_Edition_v0.5.pdf`](DACT_White_Paper_English_Publication_Edition_v0.5.pdf) | Prior consolidated English publication edition (v0.1–v0.5). |
 | [`Cargo.toml`](Cargo.toml) & [`Cargo.lock`](Cargo.lock) | Active 28-crate Rust workspace (`0.6.0-poc`, 15 active PoC crates + 13 deferred scaffold crates). |
 | [`IMPLEMENTATION_REPORT.md`](IMPLEMENTATION_REPORT.md) | Pass 1 bounded vertical-slice implementation report mapped to `DACT-001`–`DACT-026` and `AC-01`–`AC-24`. |
-| [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) | Step-by-step Pass 1 cross-platform CI, `dact-cli`, E2E, `cargo audit`, and NVIDIA advisor evidence. |
+| [`docs/FINAL_PROJECT_STATUS_REPORT_VS_WHITEPAPER_AND_JOURNAL_v0.6.0.md`](docs/FINAL_PROJECT_STATUS_REPORT_VS_WHITEPAPER_AND_JOURNAL_v0.6.0.md) | Comprehensive final development status & gap analysis comparing merged `main` (`v0.6.0-poc`) against White Paper v0.6.0 and the journal manuscript. |
+| [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) | Complete step-by-step Pass 1 & Pass 2 CI verification (`41/41` tests, `7` CLI checks), `cargo audit`, and NVIDIA NIM advisor evidence. |
 | [`docs/SRS_v0.5.1.md`](docs/SRS_v0.5.1.md) & [`docs/SAD_v0.5.1.md`](docs/SAD_v0.5.1.md) | Active requirements baseline and software architecture description. |
 | [`docs/ADR/README.md`](docs/ADR/README.md) | Index of approved Architectural Decision Records (`ADR-021`–`ADR-030`). |
 
@@ -125,7 +126,7 @@ almudayaProtocol/
 
 ## Project Status, Phase Gates & Claim Boundaries
 
-- **Active Baseline & Phase Status:** **`v0.6.0-poc`** (`feat/dact-v0.6-oneshot`). Phases 1–3 and `ADR-001`–`ADR-030` are **Approved**. Pass 1 (15 active crates, 36/36 tests, `cargo audit` 0 vulnerabilities) passed cross-platform GitHub Actions CI; Pass 2 security, per-group isolation, CLI bridge, license, and governance remediations are applied locally and pending Pass 2 CI verification. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv`](docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv).
+- **Active Baseline & Phase Status:** **`v0.6.0-poc`** (`main` @ `e008c4d`, merged via [PR #1](https://github.com/elangbijak4/almudayaProtocol/pull/1)). Phases 1–3 and `ADR-001`–`ADR-030` are **Approved**. Both Pass 1 and Pass 2 security/isolation remediations plus the `serde_json 1.0.157` RustSec patch passed cross-platform GitHub Actions CI on `ubuntu-latest` & `windows-latest` (**41/41 tests** across 57 binaries/doctests, **7 CLI steps** in [`DACT CI #48501514092`](https://github.com/elangbijak4/almudayaProtocol/actions/runs/48501514092), and **0 vulnerabilities** in [`Dependency Audit #48501514135`](https://github.com/elangbijak4/almudayaProtocol/actions/runs/48501514135)). See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv`](docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv).
 - **Deferred Scope Boundary:** `13` of the `28` workspace crates (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, `dact-ecr`, `dact-fingerprint`, `dact-jit`, `dact-mcp`, `dact-negotiation`, `dact-overlay`, `dact-storage`, `dact-daemon`, `dact-topology-fingerprint`, `dact-topology-selection`) remain explicitly deferred architecture scaffolds with zero runtime claims.
 - **Fault Model & Security Limits:** The PoC implements a **crash/omission fault model** with a deterministic session coordinator (`ADR-030`). It **does NOT claim** Byzantine Fault Tolerance (BFT), production readiness, anonymity/Tor routing, continuous fuzzing completion (`G4-05` remains `PARTIAL`), or physical OS firewall/routing-table mutation.
 - **Non-Execution Limits for Feature Packs:** Sample Feature Packs (`FITUR.md` / `feature.json`) under [`operational/`](operational/OPERASI.md) remain unsigned, documentation-only examples. No remote pack installation or arbitrary native code execution is implemented.
@@ -135,10 +136,11 @@ almudayaProtocol/
 ## Recommended Reading Order
 
 1. [`reference/DACT_White_Paper_v0.6.0_English_Edition.pdf`](reference/DACT_White_Paper_v0.6.0_English_Edition.pdf) & [`docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`](docs/WP_v0.6.0_TO_CODE_CROSSWALK.md) — Understand the active v0.6.0 conceptual/technical architecture and its exact mapping to PoC wire schemas and crates.
-2. [`AGENTS.md`](AGENTS.md) & [`PROJECT_STATUS.md`](PROJECT_STATUS.md) — Review development constraints, security invariants, and current phase/gate status.
-3. [`docs/SRS_v0.5.1.md`](docs/SRS_v0.5.1.md), [`docs/SAD_v0.5.1.md`](docs/SAD_v0.5.1.md) & [`docs/ADR/README.md`](docs/ADR/README.md) — Review active requirements, crate architecture, and approved ADRs (`ADR-021`–`ADR-030`).
-4. [`IMPLEMENTATION_REPORT.md`](IMPLEMENTATION_REPORT.md) & [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) — Review Pass 1 implementation coverage and verified CI evidence.
-5. [`docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md`](docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md) & [`docs/ADAPTER_LIFECYCLE_CONTRACT.md`](docs/ADAPTER_LIFECYCLE_CONTRACT.md) — Understand the deferred adapter governance boundary.
+2. [`docs/FINAL_PROJECT_STATUS_REPORT_VS_WHITEPAPER_AND_JOURNAL_v0.6.0.md`](docs/FINAL_PROJECT_STATUS_REPORT_VS_WHITEPAPER_AND_JOURNAL_v0.6.0.md) — Read the final status & gap-analysis report comparing the merged codebase against White Paper v0.6.0 and the journal manuscript.
+3. [`AGENTS.md`](AGENTS.md) & [`PROJECT_STATUS.md`](PROJECT_STATUS.md) — Review development constraints, security invariants, and current phase/gate status.
+4. [`docs/SRS_v0.5.1.md`](docs/SRS_v0.5.1.md), [`docs/SAD_v0.5.1.md`](docs/SAD_v0.5.1.md) & [`docs/ADR/README.md`](docs/ADR/README.md) — Review active requirements, crate architecture, and approved ADRs (`ADR-021`–`ADR-030`).
+5. [`IMPLEMENTATION_REPORT.md`](IMPLEMENTATION_REPORT.md) & [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) — Review implementation coverage and verified CI evidence (`41/41` tests, `7` CLI checks, `0` vulnerabilities).
+6. [`docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md`](docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md) & [`docs/ADAPTER_LIFECYCLE_CONTRACT.md`](docs/ADAPTER_LIFECYCLE_CONTRACT.md) — Understand the deferred adapter governance boundary.
 
 ---
 

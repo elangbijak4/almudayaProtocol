@@ -1,15 +1,15 @@
 # DACT v0.6.0 — Complete Step-by-Step Test Execution Report
 
-- **Branch:** `feat/dact-v0.6-oneshot` (`main` untouched at `f9826f8`)
-- **Verified Code + CLI + Test Commit:** `112f2b9c2bc8dc3ac786fc7dabda3b151d84e15a` (`112f2b9`)
-- **Date:** 2026-12-03
-- **GitHub Actions CI (`DACT CI`):** https://github.com/elangbijak4/almudayaProtocol/actions/runs/47078982581 (**4/4 jobs `success`**)
-  - `lint (ubuntu-latest)` (ID `144157595446`, 1m13s) — **PASS**
-  - `lint (windows-latest)` (ID `144157595291`, 1m55s) — **PASS**
-  - `test (ubuntu-latest)` (ID `144157595615`, 1m35s) — **PASS (`56 binaries/doctests, 36 passed, 0 failed`)**
-  - `test (windows-latest)` (ID `144157595062`, 2m59s) — **PASS (`56 binaries/doctests, 36 passed, 0 failed`)**
-- **GitHub Actions Dependency Audit (`Dependency Audit`):** https://github.com/elangbijak4/almudayaProtocol/actions/runs/47078982638 (job `144157594727`, 3m17s) — **PASS (`135 crate dependencies scanned, 0 vulnerabilities`)**
-- **Captured Verbatim CI Logs:**
+- **Branch:** `main` (merged via PR #1; Pass 1 baseline `112f2b9`, Pass 2 remediation `9cf9eb3`, RustSec `serde_json 1.0.157` patch `aa2595a`)
+- **Verified Code + CLI + Test Commit on `main`:** `e008c4d54a8e84064a1c3b54f0126877b3b764ed` (`e008c4d`)
+- **Date:** 2026-12-10 (Pass 1 executed 2026-12-03; Pass 2 + RustSec patch verified on `main` 2026-12-10)
+- **GitHub Actions CI on `main` (`DACT CI`):** https://github.com/elangbijak4/almudayaProtocol/actions/runs/48501514092 (**4/4 jobs `success`**)
+  - `lint (ubuntu-latest)` (ID `148996690123`, 38s) — **PASS**
+  - `lint (windows-latest)` (ID `148996690146`, 1m39s) — **PASS**
+  - `test (ubuntu-latest)` (ID `148996690076`, 1m33s) — **PASS (`57 binaries/doctests, 41 passed, 0 failed`, 7 CLI checks)**
+  - `test (windows-latest)` (ID `148996689571`, 2m45s) — **PASS (`57 binaries/doctests, 41 passed, 0 failed`, 7 CLI checks)**
+- **GitHub Actions Dependency Audit on `main` (`Dependency Audit`):** https://github.com/elangbijak4/almudayaProtocol/actions/runs/48501514135 (**`success`**, `0 vulnerabilities` after `serde_json 1.0.157` / `serde* 1.0.230`)
+- **Captured Verbatim Pass 1 CI Logs (`112f2b9`, `#47078982581` / `#47078982638`):**
   - [ci_transcript_ubuntu.txt](file:///d:/almudayaProtocol/docs/verification/ci_transcript_ubuntu.txt)
   - [ci_transcript_windows.txt](file:///d:/almudayaProtocol/docs/verification/ci_transcript_windows.txt)
   - [nvidia_advisor_results.json](file:///d:/almudayaProtocol/docs/verification/nvidia_advisor_results.json)
@@ -31,9 +31,9 @@
 
 ---
 
-## Step 2 — Step-by-Step CLI Verification (`dact-cli`)
+## Step 2 — Step-by-Step CLI Verification (`dact-cli` + Advisor Bridge)
 
-All 6 CLI steps executed identically on both `ubuntu-latest` and `windows-latest` CI runners:
+All 7 CLI verification steps executed identically on both `ubuntu-latest` and `windows-latest` CI runners (`#48501514092`):
 
 ### CLI Step 1 — Fail-Closed Defaults (`status`)
 - **Command:** `cargo run -p dact-cli --locked -- status`
@@ -99,11 +99,16 @@ All 6 CLI steps executed identically on both `ubuntu-latest` and `windows-latest
   ```
 - **Result:** `PASS` (rejected cleanly with `EXIT 1`).
 
+### CLI Step 7 — Python Advisor → Rust `dact-cli` Bridge (Offline `AI-3`)
+- **Command:** `python scripts/test_nvidia_advisor.py --output "${RUNNER_TEMP:-/tmp}/nvidia_advisor_ci_check.json"`
+- **Observed Behavior:** Runs offline deterministic planner mode (`AI-3`, zero LLM API calls) and invokes `cargo run -p dact-cli --locked -- validate-manifest` to validate the generated manifest JSON through the authoritative Rust validator.
+- **Result:** `PASS` (`EXIT 0` on both `ubuntu-latest` and `windows-latest` in `#48501514092`).
+
 ---
 
-## Step 3 — Unit & Boundary Test Suite Summary (`cargo test --workspace --locked`)
+## Step 3 — Unit, Security & Boundary Test Suite Summary (`cargo test --workspace --locked`)
 
-Across both `ubuntu-latest` (`0.4s` execution total after compile) and `windows-latest`, **36 / 36** tests passed (`0 failed`, `0 ignored` across `56` test binaries/doctests):
+Across both `ubuntu-latest` (`#48501514092`) and `windows-latest` (`#48501514092`), **41 / 41** tests passed (`0 failed`, `0 ignored` across `57` test binaries/doctests):
 
 - **`dact-core` (3/3 passed):**
   - `harness_uri_san_round_trip_and_validation`
@@ -134,6 +139,12 @@ Across both `ubuntu-latest` (`0.4s` execution total after compile) and `windows-
 - **`dact-intelligence-rule` (1/1 passed):** `planner_is_deterministic_and_requires_no_llm`
 - **`dact-cli` (1/1 passed):** `status_reports_safe_defaults_and_validates_envelope_and_manifest`
 - **`dact-harness` (`e2e_poc.rs`, 1/1 passed):** `three_peer_one_handshake_multi_consensus_and_emergency_paths`
+- **`dact-harness` (`security_remediation.rs`, Pass 2, 5/5 passed):**
+  - `emergency_shared_propose_fails_closed_when_denied_by_policy`
+  - `topology_commit_rejects_spoofed_coordinator_bad_hash_and_insufficient_quorum`
+  - `accept_rejects_mismatched_session_established_contract_hash`
+  - `per_group_topology_and_session_contract_isolation`
+  - `counter_proposal_wire_path_enforces_identity_deadline_and_non_blocking_commit`
 
 ---
 
@@ -159,14 +170,8 @@ test three_peer_one_handshake_multi_consensus_and_emergency_paths ... ok
 
 ## Step 5 — Dependency Security Audit (`cargo audit`)
 
-Observed output from `Dependency Audit` (`#47078982638`):
-```text
-    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
-      Loaded 1596 security advisories (from /home/runner/.cargo/advisory-db)
-    Updating crates.io index
-    Scanning Cargo.lock for vulnerabilities (135 crate dependencies)
-```
-Exit status: **`0`** (`0 vulnerabilities found`).
+- **Pass 1 (`112f2b9`, `Dependency Audit` [`#47078982638`](https://github.com/elangbijak4/almudayaProtocol/actions/runs/47078982638)):** Loaded `1596` RustSec advisories, scanned `135` crate dependencies -> **`0` vulnerabilities (`EXIT 0`)**.
+- **Pass 2 + RustSec Patch on `main` (`e008c4d`, `Dependency Audit` [`#48501514135`](https://github.com/elangbijak4/almudayaProtocol/actions/runs/48501514135)):** After `serde_json 1.0.154` triggered `2026-12-06` advisories (`RUSTSEC-2026-0649`, `RUSTSEC-2026-0650`, `RUSTSEC-2026-0659`) and `serde* 1.0.229` was yanked, commit `aa2595a` updated `Cargo.lock` to `serde_json 1.0.157` and `serde`/`serde_core`/`serde_derive` `1.0.230` (preserving `ADR-026` exact TLS pins). Authoritative run `#48501514135` on `main` completed with **`0` vulnerabilities (`EXIT 0`)**.
 
 ---
 
