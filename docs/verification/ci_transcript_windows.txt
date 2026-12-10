@@ -1,0 +1,1074 @@
+﻿2026-12-03T09:44:17.9133970Z Current runner version: '2.338.2'
+2026-12-03T09:44:17.9159365Z ##[group]Runner Image Provisioner
+2026-12-03T09:44:17.9160140Z Hosted Compute Agent
+2026-12-03T09:44:17.9160640Z Version: 20261111.635
+2026-12-03T09:44:17.9161208Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T09:44:17.9161847Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T09:44:17.9162467Z Worker ID: {3dfa8179-29d0-473a-a3b0-5a77891e4d90}
+2026-12-03T09:44:17.9163183Z Region: westus3
+2026-12-03T09:44:17.9163674Z Cloud: Azure
+2026-12-03T09:44:17.9164143Z ##[endgroup]
+2026-12-03T09:44:17.9165430Z ##[group]Operating System
+2026-12-03T09:44:17.9165994Z Microsoft Windows Server 2025
+2026-12-03T09:44:17.9166558Z 10.0.26100
+2026-12-03T09:44:17.9167033Z Datacenter
+2026-12-03T09:44:17.9167473Z ##[endgroup]
+2026-12-03T09:44:17.9168003Z ##[group]Runner Image
+2026-12-03T09:44:17.9168601Z Image: windows-2025-vs2026
+2026-12-03T09:44:17.9169137Z Version: 20261123.321.1
+2026-12-03T09:44:17.9170949Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T09:44:17.9173574Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T09:44:17.9174864Z ##[endgroup]
+2026-12-03T09:44:17.9176028Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T09:44:17.9178012Z Contents: read
+2026-12-03T09:44:17.9178563Z Metadata: read
+2026-12-03T09:44:17.9179055Z Packages: read
+2026-12-03T09:44:17.9179518Z ##[endgroup]
+2026-12-03T09:44:17.9181513Z Secret source: Actions
+2026-12-03T09:44:17.9182357Z Cache mode: write
+2026-12-03T09:44:17.9183004Z Prepare workflow directory
+2026-12-03T09:44:17.9544894Z Prepare all required actions
+2026-12-03T09:44:17.9596781Z Getting action download info
+2026-12-03T09:44:18.3360166Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T09:44:18.4530089Z Download action repository 'dtolnay/rust-toolchain@master' (SHA:df2a88e9fe4098bad09cb42c3dec7187f15861fc)
+2026-12-03T09:44:18.8451639Z Complete job name: test (windows-latest)
+2026-12-03T09:44:18.9829181Z ##[group]Run actions/checkout@v4
+2026-12-03T09:44:18.9830553Z with:
+2026-12-03T09:44:18.9831105Z   repository: elangbijak4/almudayaProtocol
+2026-12-03T09:44:18.9835442Z   token: ***
+2026-12-03T09:44:18.9835910Z   ssh-strict: true
+2026-12-03T09:44:18.9836343Z   ssh-user: git
+2026-12-03T09:44:18.9836787Z   persist-credentials: true
+2026-12-03T09:44:18.9837431Z   clean: true
+2026-12-03T09:44:18.9837949Z   sparse-checkout-cone-mode: true
+2026-12-03T09:44:18.9838491Z   fetch-depth: 1
+2026-12-03T09:44:18.9838918Z   fetch-tags: false
+2026-12-03T09:44:18.9839346Z   show-progress: true
+2026-12-03T09:44:18.9839795Z   lfs: false
+2026-12-03T09:44:18.9840197Z   submodules: false
+2026-12-03T09:44:18.9840645Z   set-safe-directory: true
+2026-12-03T09:44:18.9841137Z   allow-unsafe-pr-checkout: false
+2026-12-03T09:44:18.9841995Z ##[endgroup]
+2026-12-03T09:44:19.1426591Z Syncing repository: elangbijak4/almudayaProtocol
+2026-12-03T09:44:19.1429701Z ##[group]Getting Git version info
+2026-12-03T09:44:19.1430394Z Working directory is 'D:\a\almudayaProtocol\almudayaProtocol'
+2026-12-03T09:44:19.2305877Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T09:44:19.5387155Z git version 2.56.1.windows.1
+2026-12-03T09:44:19.5444560Z ##[endgroup]
+2026-12-03T09:44:19.5470377Z Temporarily overriding HOME='D:\a\_temp\a34a4e3b-9b2c-4d6a-b6d1-57c90596c954' before making global git config changes
+2026-12-03T09:44:19.5472883Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T09:44:19.5481242Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\almudayaProtocol\almudayaProtocol
+2026-12-03T09:44:19.6169280Z Deleting the contents of 'D:\a\almudayaProtocol\almudayaProtocol'
+2026-12-03T09:44:19.6175300Z ##[group]Initializing the repository
+2026-12-03T09:44:19.6184757Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\almudayaProtocol\almudayaProtocol
+2026-12-03T09:44:19.6968244Z Initialized empty Git repository in D:/a/almudayaProtocol/almudayaProtocol/.git/
+2026-12-03T09:44:19.7016220Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/elangbijak4/almudayaProtocol
+2026-12-03T09:44:19.7794096Z ##[endgroup]
+2026-12-03T09:44:19.7795635Z ##[group]Disabling automatic garbage collection
+2026-12-03T09:44:19.7803073Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T09:44:19.8172138Z ##[endgroup]
+2026-12-03T09:44:19.8173571Z ##[group]Setting up auth
+2026-12-03T09:44:19.8184240Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T09:44:19.8552377Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T09:44:21.4207348Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T09:44:21.4583667Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T09:44:22.0030799Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T09:44:22.0393086Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T09:44:22.5868974Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T09:44:22.6247756Z ##[endgroup]
+2026-12-03T09:44:22.6248349Z ##[group]Fetching the repository
+2026-12-03T09:44:22.6268506Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +112f2b9c2bc8dc3ac786fc7dabda3b151d84e15a:refs/remotes/origin/feat/dact-v0.6-oneshot
+2026-12-03T09:44:24.0140559Z From https://github.com/elangbijak4/almudayaProtocol
+2026-12-03T09:44:24.0141298Z  * [new ref]         112f2b9c2bc8dc3ac786fc7dabda3b151d84e15a -> origin/feat/dact-v0.6-oneshot
+2026-12-03T09:44:24.0183904Z ##[endgroup]
+2026-12-03T09:44:24.0184299Z ##[group]Determining the checkout info
+2026-12-03T09:44:24.0186492Z ##[endgroup]
+2026-12-03T09:44:24.0196625Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T09:44:24.0746098Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T09:44:24.1123904Z ##[group]Checking out the ref
+2026-12-03T09:44:24.1137873Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B feat/dact-v0.6-oneshot refs/remotes/origin/feat/dact-v0.6-oneshot
+2026-12-03T09:44:24.3319186Z Switched to a new branch 'feat/dact-v0.6-oneshot'
+2026-12-03T09:44:24.3380563Z branch 'feat/dact-v0.6-oneshot' set up to track 'origin/feat/dact-v0.6-oneshot'.
+2026-12-03T09:44:24.3427511Z ##[endgroup]
+2026-12-03T09:44:24.4057778Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T09:44:24.4399119Z 112f2b9c2bc8dc3ac786fc7dabda3b151d84e15a
+2026-12-03T09:44:24.4947011Z ##[group]Run dtolnay/rust-toolchain@master
+2026-12-03T09:44:24.4947367Z with:
+2026-12-03T09:44:24.4947546Z   toolchain: 1.100.1
+2026-12-03T09:44:24.4947752Z ##[endgroup]
+2026-12-03T09:44:24.5014061Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-03T09:44:24.5182764Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-03T09:44:24.5183222Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-03T09:44:24.5183850Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-03T09:44:24.5184506Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-03T09:44:24.5185638Z [36;1m  exit 1[0m
+2026-12-03T09:44:24.5186018Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-03T09:44:24.5186511Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-03T09:44:24.5187191Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:24.5187771Z [36;1m  else[0m
+2026-12-03T09:44:24.5188230Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:24.5188820Z [36;1m  fi[0m
+2026-12-03T09:44:24.5189285Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-03T09:44:24.5190091Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:24.5190535Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-03T09:44:24.5191046Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:24.5191494Z [36;1melse[0m
+2026-12-03T09:44:24.5191687Z [36;1m  delimiter=EOF[0m
+2026-12-03T09:44:24.5191979Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-03T09:44:24.5192482Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:24.5192870Z [36;1mfi[0m
+2026-12-03T09:44:24.5211137Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:24.5211533Z env:
+2026-12-03T09:44:24.5211711Z   toolchain: 1.100.1
+2026-12-03T09:44:24.5211905Z ##[endgroup]
+2026-12-03T09:44:24.7175363Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=216]
+2026-12-03T09:44:24.7179907Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-03T09:44:24.7329638Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-03T09:44:24.7330141Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-03T09:44:24.7343811Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:24.7344202Z ##[endgroup]
+2026-12-03T09:44:24.7733078Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=55]
+2026-12-03T09:44:24.7735454Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-03T09:44:24.7747319Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-03T09:44:24.7749634Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-03T09:44:24.7877595Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-03T09:44:24.7877975Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-03T09:44:24.7878697Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-03T09:44:24.7881456Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-03T09:44:24.7882119Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-03T09:44:24.7882395Z [36;1mfi[0m
+2026-12-03T09:44:24.7895895Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:24.7896260Z env:
+2026-12-03T09:44:24.7896460Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:24.7896708Z ##[endgroup]
+2026-12-03T09:44:24.8355771Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=60]
+2026-12-03T09:44:24.8373323Z ##[start-action display=rustup toolchain install 1.100.1;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-03T09:44:24.8498069Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-03T09:44:24.8498704Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-03T09:44:24.8499106Z [36;1mflags=()[0m
+2026-12-03T09:44:24.8499379Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-03T09:44:24.8499761Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-03T09:44:24.8500219Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-03T09:44:24.8501068Z [36;1mlog=$(mktemp)[0m
+2026-12-03T09:44:24.8501291Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-03T09:44:24.8501535Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-03T09:44:24.8502060Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-03T09:44:24.8502602Z [36;1m    break[0m
+2026-12-03T09:44:24.8502864Z [36;1m  else[0m
+2026-12-03T09:44:24.8503101Z [36;1m    status=$?[0m
+2026-12-03T09:44:24.8503295Z [36;1m  fi[0m
+2026-12-03T09:44:24.8503576Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-03T09:44:24.8504096Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-03T09:44:24.8504526Z [36;1m    exit "$status"[0m
+2026-12-03T09:44:24.8504745Z [36;1m  fi[0m
+2026-12-03T09:44:24.8505073Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-03T09:44:24.8505457Z [36;1m  sleep 30[0m
+2026-12-03T09:44:24.8505630Z [36;1mdone[0m
+2026-12-03T09:44:24.8518241Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:24.8518606Z env:
+2026-12-03T09:44:24.8518797Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:24.8519043Z   toolchain: 1.100.1
+2026-12-03T09:44:24.8519240Z   targets: 
+2026-12-03T09:44:24.8519404Z   components: 
+2026-12-03T09:44:24.8519591Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-03T09:44:24.8519799Z ##[endgroup]
+2026-12-03T09:44:25.7094643Z info: syncing channel updates for 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:26.3116243Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:26.3275324Z info: downloading 3 components
+2026-12-03T09:44:34.9539915Z 
+2026-12-03T09:44:34.9855319Z   1.100.1-x86_64-pc-windows-msvc installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:34.9855882Z 
+2026-12-03T09:44:35.0225207Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=10185]
+2026-12-03T09:44:35.0234520Z ##[start-action display=rustup default 1.100.1;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-03T09:44:35.0371129Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-03T09:44:35.0371512Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-03T09:44:35.0384528Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:35.0384885Z env:
+2026-12-03T09:44:35.0385075Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:35.0385317Z   toolchain: 1.100.1
+2026-12-03T09:44:35.0385501Z ##[endgroup]
+2026-12-03T09:44:35.1032226Z info: using existing install for 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:35.1086545Z info: default toolchain set to 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:35.1086904Z 
+2026-12-03T09:44:35.1290490Z   1.100.1-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:35.1291453Z info: note that the toolchain '1.100.1-x86_64-pc-windows-msvc' is currently in use (overridden by 'D:\a\almudayaProtocol\almudayaProtocol\rust-toolchain.toml')
+2026-12-03T09:44:35.1291990Z 
+2026-12-03T09:44:35.1370306Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=113]
+2026-12-03T09:44:35.1374464Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-03T09:44:35.1506829Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-03T09:44:35.1507640Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-03T09:44:35.1508268Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-03T09:44:35.1508732Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-03T09:44:35.1522560Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:35.1522962Z env:
+2026-12-03T09:44:35.1523151Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:35.1523388Z   toolchain: 1.100.1
+2026-12-03T09:44:35.1523566Z ##[endgroup]
+2026-12-03T09:44:36.0066232Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=869]
+2026-12-03T09:44:36.0069877Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-03T09:44:36.0197046Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-03T09:44:36.0197427Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-03T09:44:36.0197725Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-03T09:44:36.0197975Z [36;1mfi[0m
+2026-12-03T09:44:36.0210873Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.0211253Z env:
+2026-12-03T09:44:36.0211446Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.0211690Z ##[endgroup]
+2026-12-03T09:44:36.0609894Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=53]
+2026-12-03T09:44:36.0612711Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-03T09:44:36.0732944Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-03T09:44:36.0733294Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-03T09:44:36.0733607Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-03T09:44:36.0733881Z [36;1mfi[0m
+2026-12-03T09:44:36.0746508Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.0746886Z env:
+2026-12-03T09:44:36.0747085Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.0747343Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.0747541Z ##[endgroup]
+2026-12-03T09:44:36.1124383Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=51]
+2026-12-03T09:44:36.1128690Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-03T09:44:36.1245422Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-03T09:44:36.1245948Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-03T09:44:36.1246548Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-03T09:44:36.1247182Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-03T09:44:36.1247837Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-03T09:44:36.1248297Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-03T09:44:36.1248773Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-03T09:44:36.1249263Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-03T09:44:36.1249688Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-03T09:44:36.1250003Z [36;1m  fi[0m
+2026-12-03T09:44:36.1250187Z [36;1mfi[0m
+2026-12-03T09:44:36.1262687Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.1263050Z env:
+2026-12-03T09:44:36.1263255Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.1263501Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.1263704Z   CARGO_TERM_COLOR: always
+2026-12-03T09:44:36.1263922Z   toolchain: 1.100.1
+2026-12-03T09:44:36.1264112Z ##[endgroup]
+2026-12-03T09:44:36.3100041Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=197]
+2026-12-03T09:44:36.3103464Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-03T09:44:36.3230554Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-03T09:44:36.3231275Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-03T09:44:36.3231859Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-03T09:44:36.3232299Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-03T09:44:36.3232577Z [36;1mfi[0m
+2026-12-03T09:44:36.3246420Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.3246799Z env:
+2026-12-03T09:44:36.3247013Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.3247266Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.3247465Z   CARGO_TERM_COLOR: always
+2026-12-03T09:44:36.3247674Z   toolchain: 1.100.1
+2026-12-03T09:44:36.3247852Z ##[endgroup]
+2026-12-03T09:44:36.4360603Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=125]
+2026-12-03T09:44:36.4367488Z ##[start-action display=rustc +1.100.1 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-03T09:44:36.4485624Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-03T09:44:36.4485961Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-03T09:44:36.4498544Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.4498903Z env:
+2026-12-03T09:44:36.4499099Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.4499348Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.4499546Z   CARGO_TERM_COLOR: always
+2026-12-03T09:44:36.4499971Z   toolchain: 1.100.1
+2026-12-03T09:44:36.4500159Z ##[endgroup]
+2026-12-03T09:44:36.5279580Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:36.5280202Z binary: rustc
+2026-12-03T09:44:36.5281289Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-03T09:44:36.5281665Z commit-date: 2026-11-25
+2026-12-03T09:44:36.5281889Z host: x86_64-pc-windows-msvc
+2026-12-03T09:44:36.5282095Z release: 1.100.1
+2026-12-03T09:44:36.5282356Z LLVM version: 23.1.5
+2026-12-03T09:44:36.5404030Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=103]
+2026-12-03T09:44:36.5574744Z ##[group]Run test -s Cargo.lock
+2026-12-03T09:44:36.5575081Z [36;1mtest -s Cargo.lock[0m
+2026-12-03T09:44:36.5587405Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:44:36.5587771Z env:
+2026-12-03T09:44:36.5587962Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.5588202Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.5588401Z   CARGO_TERM_COLOR: always
+2026-12-03T09:44:36.5588590Z ##[endgroup]
+2026-12-03T09:44:36.6079964Z ##[group]Run cargo check --workspace --all-targets --locked
+2026-12-03T09:44:36.6080589Z [36;1mcargo check --workspace --all-targets --locked[0m
+2026-12-03T09:44:36.6723447Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T09:44:36.6723785Z env:
+2026-12-03T09:44:36.6723977Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:44:36.6724219Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:44:36.6724414Z   CARGO_TERM_COLOR: always
+2026-12-03T09:44:36.6724606Z ##[endgroup]
+2026-12-03T09:44:37.7096622Z info: syncing channel updates for 1.100.1-x86_64-pc-windows-msvc
+2026-12-03T09:44:38.3068772Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-03T09:44:38.3341694Z info: downloading 2 components
+2026-12-03T09:44:39.2739147Z [1m[92m    Updating[0m crates.io index
+2026-12-03T09:44:40.3055316Z [1m[92m Downloading[0m crates ...
+2026-12-03T09:44:40.4414397Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.16
+2026-12-03T09:44:40.4588453Z [1m[92m  Downloaded[0m asn1-rs-impl v0.2.0
+2026-12-03T09:44:40.4687339Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-03T09:44:40.4862141Z [1m[92m  Downloaded[0m asn1-rs-derive v0.6.0
+2026-12-03T09:44:40.4974481Z [1m[92m  Downloaded[0m powerfmt v0.2.1
+2026-12-03T09:44:40.5088591Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-03T09:44:40.5211483Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-03T09:44:40.5295101Z [1m[92m  Downloaded[0m dunce v1.0.5
+2026-12-03T09:44:40.5377133Z [1m[92m  Downloaded[0m num-conv v0.2.2
+2026-12-03T09:44:40.5452741Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-03T09:44:40.5611678Z [1m[92m  Downloaded[0m lazy_static v1.5.1
+2026-12-03T09:44:40.5767514Z [1m[92m  Downloaded[0m itoa v1.0.19
+2026-12-03T09:44:40.5884936Z [1m[92m  Downloaded[0m untrusted v0.7.1
+2026-12-03T09:44:40.6023621Z [1m[92m  Downloaded[0m untrusted v0.9.0
+2026-12-03T09:44:40.6165294Z [1m[92m  Downloaded[0m tokio-macros v2.7.2
+2026-12-03T09:44:40.6252307Z [1m[92m  Downloaded[0m time-core v0.1.9
+2026-12-03T09:44:40.6388792Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-03T09:44:40.6520715Z [1m[92m  Downloaded[0m rusticata-macros v4.1.0
+2026-12-03T09:44:40.6676630Z [1m[92m  Downloaded[0m autocfg v1.5.1
+2026-12-03T09:44:40.6883769Z [1m[92m  Downloaded[0m cfg-if v1.0.5
+2026-12-03T09:44:40.7000064Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-03T09:44:40.7328656Z [1m[92m  Downloaded[0m deranged v0.5.9
+2026-12-03T09:44:40.7443541Z [1m[92m  Downloaded[0m displaydoc v0.2.7
+2026-12-03T09:44:40.7633671Z [1m[92m  Downloaded[0m pem v4.0.0
+2026-12-03T09:44:40.7780846Z [1m[92m  Downloaded[0m data-encoding v2.11.1
+2026-12-03T09:44:40.7866107Z [1m[92m  Downloaded[0m cmake v0.1.58
+2026-12-03T09:44:40.7988831Z [1m[92m  Downloaded[0m quote v1.0.47
+2026-12-03T09:44:40.8277727Z [1m[92m  Downloaded[0m asn1-rs v0.7.2
+2026-12-03T09:44:40.8967506Z [1m[92m  Downloaded[0m windows-link v0.2.1
+2026-12-03T09:44:40.9036265Z [1m[92m  Downloaded[0m subtle v2.6.1
+2026-12-03T09:44:40.9124213Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-03T09:44:41.1013742Z [1m[92m  Downloaded[0m zmij v1.0.23
+2026-12-03T09:44:41.1177219Z [1m[92m  Downloaded[0m jobserver v0.1.35
+2026-12-03T09:44:41.1324070Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-03T09:44:41.1487059Z [1m[92m  Downloaded[0m synstructure v0.13.2
+2026-12-03T09:44:41.1560766Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-03T09:44:41.1725456Z [1m[92m  Downloaded[0m bit-vec v0.9.1
+2026-12-03T09:44:41.1873613Z [1m[92m  Downloaded[0m zeroize v1.9.2
+2026-12-03T09:44:41.2045750Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-03T09:44:41.2790672Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-03T09:44:41.3009115Z [1m[92m  Downloaded[0m pin-project-lite v0.2.19
+2026-12-03T09:44:41.3721689Z [1m[92m  Downloaded[0m num-integer v0.1.47
+2026-12-03T09:44:41.3881749Z [1m[92m  Downloaded[0m getrandom v0.2.17
+2026-12-03T09:44:41.4144259Z [1m[92m  Downloaded[0m oid-registry v0.8.1
+2026-12-03T09:44:41.4271351Z [1m[92m  Downloaded[0m time-macros v0.2.32
+2026-12-03T09:44:41.4479953Z [1m[92m  Downloaded[0m rustls-pki-types v1.16.0
+2026-12-03T09:44:41.4766428Z [1m[92m  Downloaded[0m yasna v0.6.0
+2026-12-03T09:44:41.4938013Z [1m[92m  Downloaded[0m fs_extra v1.3.0
+2026-12-03T09:44:41.5034405Z [1m[92m  Downloaded[0m tokio-rustls v0.26.6
+2026-12-03T09:44:41.5180561Z [1m[92m  Downloaded[0m getrandom v0.4.3
+2026-12-03T09:44:41.5523891Z [1m[92m  Downloaded[0m proc-macro2 v1.0.107
+2026-12-03T09:44:41.5757048Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-12-03T09:44:41.5988045Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-12-03T09:44:41.6273779Z [1m[92m  Downloaded[0m unicode-ident v1.0.27
+2026-12-03T09:44:41.6497524Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-12-03T09:44:41.6742010Z [1m[92m  Downloaded[0m rcgen v0.14.10
+2026-12-03T09:44:41.6921184Z [1m[92m  Downloaded[0m bytes v1.12.2
+2026-12-03T09:44:41.7264331Z [1m[92m  Downloaded[0m der-parser v10.0.0
+2026-12-03T09:44:41.7589219Z [1m[92m  Downloaded[0m uuid v1.29.3
+2026-12-03T09:44:41.7808232Z [1m[92m  Downloaded[0m minimal-lexical v0.2.1
+2026-12-03T09:44:41.8217905Z [1m[92m  Downloaded[0m socket2 v0.6.5
+2026-12-03T09:44:41.8356464Z [1m[92m  Downloaded[0m base64 v0.23.1
+2026-12-03T09:44:41.8618765Z [1m[92m  Downloaded[0m base64 v0.22.1
+2026-12-03T09:44:41.8918994Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-12-03T09:44:41.9196424Z [1m[92m  Downloaded[0m rustls-webpki v0.103.17
+2026-12-03T09:44:41.9492573Z [1m[92m  Downloaded[0m memchr v2.8.3
+2026-12-03T09:44:41.9909868Z [1m[92m  Downloaded[0m mio v1.2.5
+2026-12-03T09:44:42.0437590Z [1m[92m  Downloaded[0m x509-parser v0.18.1
+2026-12-03T09:44:42.0958336Z [1m[92m  Downloaded[0m num-bigint v0.4.8
+2026-12-03T09:44:42.1369051Z [1m[92m  Downloaded[0m nom v7.1.3
+2026-12-03T09:44:42.1769223Z [1m[92m  Downloaded[0m typenum v1.20.1
+2026-12-03T09:44:42.2032025Z [1m[92m  Downloaded[0m cc v1.12.0
+2026-12-03T09:44:42.2288115Z [1m[92m  Downloaded[0m serde_json v1.0.154
+2026-12-03T09:44:42.9344907Z [1m[92m  Downloaded[0m aws-lc-rs v1.19.0
+2026-12-03T09:44:43.4580641Z [1m[92m  Downloaded[0m time v0.3.55
+2026-12-03T09:44:44.2666521Z [1m[92m  Downloaded[0m syn v2.0.119
+2026-12-03T09:44:44.6229111Z [1m[92m  Downloaded[0m syn v3.0.10
+2026-12-03T09:44:44.9349282Z [1m[92m  Downloaded[0m rustls v0.23.46
+2026-12-03T09:44:45.0433749Z [1m[92m  Downloaded[0m tokio v1.54.1
+2026-12-03T09:44:45.9010612Z [1m[92m  Downloaded[0m ring v0.17.14
+2026-12-03T09:44:46.2476536Z [1m[92m  Downloaded[0m windows-sys v0.61.2
+2026-12-03T09:44:47.5246461Z [1m[92m  Downloaded[0m aws-lc-sys v0.47.0
+2026-12-03T09:44:50.1012347Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-12-03T09:44:50.1013098Z [1m[92m   Compiling[0m unicode-ident v1.0.27
+2026-12-03T09:44:50.1013636Z [1m[92m   Compiling[0m quote v1.0.47
+2026-12-03T09:44:50.1014111Z [1m[92m    Checking[0m memchr v2.8.3
+2026-12-03T09:44:50.2299501Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-03T09:44:50.5525149Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-03T09:44:52.3292995Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-03T09:44:52.3964274Z [1m[92m    Checking[0m cfg-if v1.0.5
+2026-12-03T09:44:52.4513983Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-03T09:44:52.6387900Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-03T09:44:52.9030400Z [1m[92m   Compiling[0m serde_json v1.0.154
+2026-12-03T09:44:53.4272132Z [1m[92m   Compiling[0m syn v3.0.10
+2026-12-03T09:44:53.5909244Z [1m[92m    Checking[0m itoa v1.0.19
+2026-12-03T09:44:53.6287186Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-03T09:44:53.7323466Z [1m[92m    Checking[0m typenum v1.20.1
+2026-12-03T09:44:54.0186514Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-03T09:44:54.6423098Z [1m[92m    Checking[0m cpufeatures v0.2.17
+2026-12-03T09:44:54.9362042Z [1m[92m   Compiling[0m jobserver v0.1.35
+2026-12-03T09:44:55.3243976Z [1m[92m    Checking[0m uuid v1.29.3
+2026-12-03T09:44:55.4203206Z [1m[92m    Checking[0m crypto-common v0.1.7
+2026-12-03T09:44:55.5450579Z [1m[92m    Checking[0m block-buffer v0.10.4
+2026-12-03T09:44:55.6550163Z [1m[92m    Checking[0m digest v0.10.7
+2026-12-03T09:44:55.7039918Z [1m[92m   Compiling[0m find-msvc-tools v0.1.16
+2026-12-03T09:44:55.8368958Z [1m[92m    Checking[0m sha2 v0.10.9
+2026-12-03T09:44:56.0470713Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-12-03T09:44:56.1366224Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-03T09:44:56.2495918Z [1m[92m   Compiling[0m cc v1.12.0
+2026-12-03T09:44:56.2945453Z [1m[92m   Compiling[0m fs_extra v1.3.0
+2026-12-03T09:44:56.6498606Z [1m[92m   Compiling[0m autocfg v1.5.1
+2026-12-03T09:44:56.8873621Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-03T09:44:57.1697720Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-03T09:44:57.1698547Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-03T09:44:57.3478302Z [1m[92m   Compiling[0m time-macros v0.2.32
+2026-12-03T09:44:57.5409950Z [1m[92m   Compiling[0m syn v2.0.119
+2026-12-03T09:44:58.9976157Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-03T09:44:59.0109804Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-03T09:44:59.3451793Z [1m[92m   Compiling[0m cmake v0.1.58
+2026-12-03T09:44:59.8410566Z [1m[92m   Compiling[0m aws-lc-sys v0.47.0
+2026-12-03T09:45:01.0949804Z [1m[92m    Checking[0m powerfmt v0.2.1
+2026-12-03T09:45:01.4871011Z [1m[92m   Compiling[0m aws-lc-rs v1.19.0
+2026-12-03T09:45:01.8022753Z [1m[92m    Checking[0m deranged v0.5.9
+2026-12-03T09:45:03.1032771Z [1m[92m    Checking[0m time v0.3.55
+2026-12-03T09:45:03.7207116Z [1m[92m    Checking[0m dact-core v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-core)
+2026-12-03T09:45:04.2248907Z [1m[92m    Checking[0m zeroize v1.9.2
+2026-12-03T09:45:04.3618547Z [1m[92m    Checking[0m minimal-lexical v0.2.1
+2026-12-03T09:45:04.5763248Z [1m[92m    Checking[0m nom v7.1.3
+2026-12-03T09:45:04.8076683Z [1m[92m    Checking[0m dact-topology-model v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-model)
+2026-12-03T09:45:05.0023644Z [1m[92m   Compiling[0m synstructure v0.13.2
+2026-12-03T09:45:05.1354373Z [1m[92m    Checking[0m base64 v0.22.1
+2026-12-03T09:45:05.3649792Z [1m[92m    Checking[0m rustls-pki-types v1.16.0
+2026-12-03T09:45:05.6646355Z [1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+2026-12-03T09:45:05.7717182Z [1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+2026-12-03T09:45:06.1292797Z [1m[92m   Compiling[0m displaydoc v0.2.7
+2026-12-03T09:45:06.2307383Z [1m[92m    Checking[0m rusticata-macros v4.1.0
+2026-12-03T09:45:06.3469036Z [1m[92m    Checking[0m windows-link v0.2.1
+2026-12-03T09:45:06.3920648Z [1m[92m    Checking[0m windows-sys v0.61.2
+2026-12-03T09:45:06.7946661Z [1m[92m    Checking[0m dact-protocol v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-protocol)
+2026-12-03T09:45:07.0960341Z [1m[92m    Checking[0m num-integer v0.1.47
+2026-12-03T09:45:07.1519652Z [1m[92m    Checking[0m asn1-rs v0.7.2
+2026-12-03T09:45:07.3704386Z [1m[92m   Compiling[0m oid-registry v0.8.1
+2026-12-03T09:45:07.8115174Z [1m[92m   Compiling[0m rustls v0.23.46
+2026-12-03T09:45:07.9737914Z [1m[92m    Checking[0m untrusted v0.9.0
+2026-12-03T09:45:08.1010663Z [1m[92m    Checking[0m num-bigint v0.4.8
+2026-12-03T09:45:08.3766219Z [1m[92m    Checking[0m once_cell v1.21.4
+2026-12-03T09:45:08.5498517Z [1m[92m    Checking[0m base64 v0.23.1
+2026-12-03T09:45:08.8397751Z [1m[92m    Checking[0m subtle v2.6.1
+2026-12-03T09:45:08.9604144Z [1m[92m    Checking[0m pem v4.0.0
+2026-12-03T09:45:09.3804659Z [1m[92m    Checking[0m der-parser v10.0.0
+2026-12-03T09:45:09.3959436Z [1m[92m    Checking[0m yasna v0.6.0
+2026-12-03T09:45:09.5279497Z [1m[92m    Checking[0m mio v1.2.5
+2026-12-03T09:45:09.8734910Z [1m[92m    Checking[0m socket2 v0.6.5
+2026-12-03T09:45:09.9054371Z [1m[92m   Compiling[0m tokio-macros v2.7.2
+2026-12-03T09:45:09.9867938Z [1m[92m    Checking[0m pin-project-lite v0.2.19
+2026-12-03T09:45:10.0598848Z [1m[92m    Checking[0m lazy_static v1.5.1
+2026-12-03T09:45:10.1312186Z [1m[92m    Checking[0m bytes v1.12.2
+2026-12-03T09:45:10.1717489Z [1m[92m    Checking[0m data-encoding v2.11.1
+2026-12-03T09:45:10.5059957Z [1m[92m    Checking[0m x509-parser v0.18.1
+2026-12-03T09:45:10.7449969Z [1m[92m    Checking[0m dact-intelligence v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-intelligence)
+2026-12-03T09:45:10.7603021Z [1m[92m    Checking[0m tokio v1.54.1
+2026-12-03T09:45:10.9066929Z [1m[92m    Checking[0m dact-policy v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-policy)
+2026-12-03T09:45:11.0537299Z [1m[92m    Checking[0m dact-topology-runtime v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-runtime)
+2026-12-03T09:45:11.1969617Z [1m[92m    Checking[0m dact-intelligence-rule v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-intelligence-rule)
+2026-12-03T09:45:11.2916365Z [1m[92m    Checking[0m dact-handshake v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-handshake)
+2026-12-03T09:45:11.5059996Z [1m[92m    Checking[0m dact-session-manager v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-session-manager)
+2026-12-03T09:45:11.5906986Z [1m[92m    Checking[0m dact-topology-consensus v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-consensus)
+2026-12-03T09:45:11.6076327Z [1m[92m    Checking[0m dact-peer-directory v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-peer-directory)
+2026-12-03T09:45:12.0866432Z [1m[92m    Checking[0m dact-cli v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-cli)
+2026-12-03T09:45:13.0003088Z [1m[92m    Checking[0m dact-ecr v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-ecr)
+2026-12-03T09:45:13.1041819Z [1m[92m    Checking[0m dact-topology-fingerprint v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-fingerprint)
+2026-12-03T09:45:13.1559073Z [1m[92m    Checking[0m dact-overlay v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-overlay)
+2026-12-03T09:45:13.2089936Z [1m[92m    Checking[0m dact-aocs v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-aocs)
+2026-12-03T09:45:13.3529346Z [1m[92m    Checking[0m dact-negotiation v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-negotiation)
+2026-12-03T09:45:13.4473222Z [1m[92m    Checking[0m dact-daemon v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-daemon)
+2026-12-03T09:45:13.4650652Z [1m[92m    Checking[0m dact-mcp v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-mcp)
+2026-12-03T09:45:13.5101695Z [1m[92m    Checking[0m dact-service-runtime v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-service-runtime)
+2026-12-03T09:45:13.5609803Z [1m[92m    Checking[0m dact-fingerprint v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-fingerprint)
+2026-12-03T09:45:13.6116800Z [1m[92m    Checking[0m dact-topology-selection v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-selection)
+2026-12-03T09:45:13.6424995Z [1m[92m    Checking[0m dact-jit v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-jit)
+2026-12-03T09:45:13.6753783Z [1m[92m    Checking[0m dact-discovery v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-discovery)
+2026-12-03T09:45:13.6897573Z [1m[92m    Checking[0m dact-storage v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-storage)
+2026-12-03T09:45:49.4981859Z [1m[92m    Checking[0m rustls-webpki v0.103.17
+2026-12-03T09:45:49.4982294Z [1m[92m    Checking[0m rcgen v0.14.10
+2026-12-03T09:45:51.9366227Z [1m[92m    Checking[0m tokio-rustls v0.26.6
+2026-12-03T09:45:51.9368008Z [1m[92m    Checking[0m dact-security v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-security)
+2026-12-03T09:45:52.1434037Z [1m[92m    Checking[0m dact-network v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-network)
+2026-12-03T09:45:52.3828743Z [1m[92m    Checking[0m dact-harness v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-harness)
+2026-12-03T09:45:53.0147441Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 1m 13s
+2026-12-03T09:45:53.1718881Z ##[group]Run cargo test --workspace --locked -- --nocapture
+2026-12-03T09:45:53.1719609Z [36;1mcargo test --workspace --locked -- --nocapture[0m
+2026-12-03T09:45:53.1785384Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T09:45:53.1785725Z env:
+2026-12-03T09:45:53.1785934Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:45:53.1786198Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:45:53.1786409Z   CARGO_TERM_COLOR: always
+2026-12-03T09:45:53.1786618Z ##[endgroup]
+2026-12-03T09:45:53.6334351Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-12-03T09:45:53.6337254Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-12-03T09:45:53.6344200Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-03T09:45:53.6345103Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-03T09:45:53.7318488Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-12-03T09:45:53.7319190Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-03T09:45:53.8727784Z [1m[92m   Compiling[0m itoa v1.0.19
+2026-12-03T09:45:54.0891192Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-12-03T09:45:54.1303910Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-12-03T09:45:54.3804819Z [1m[92m   Compiling[0m jobserver v0.1.35
+2026-12-03T09:45:54.7947439Z [1m[92m   Compiling[0m cc v1.12.0
+2026-12-03T09:45:54.8125917Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-03T09:45:54.9866824Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-03T09:45:55.1128106Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-03T09:45:55.2309494Z [1m[92m   Compiling[0m time-macros v0.2.32
+2026-12-03T09:45:55.9494094Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-12-03T09:45:56.0772739Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-12-03T09:45:56.1788150Z [1m[92m   Compiling[0m digest v0.10.7
+2026-12-03T09:45:56.3884106Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-12-03T09:45:56.8491787Z [1m[92m   Compiling[0m serde_json v1.0.154
+2026-12-03T09:45:57.0091683Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-03T09:45:57.1592381Z [1m[92m   Compiling[0m uuid v1.29.3
+2026-12-03T09:45:57.5541504Z [1m[92m   Compiling[0m cmake v0.1.58
+2026-12-03T09:45:57.8559811Z [1m[92m   Compiling[0m powerfmt v0.2.1
+2026-12-03T09:45:57.8656790Z [1m[92m   Compiling[0m deranged v0.5.9
+2026-12-03T09:45:58.0350239Z [1m[92m   Compiling[0m dact-core v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-core)
+2026-12-03T09:45:58.0499030Z [1m[92m   Compiling[0m aws-lc-sys v0.47.0
+2026-12-03T09:45:58.8898878Z [1m[92m   Compiling[0m dact-topology-model v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-model)
+2026-12-03T09:45:58.9728266Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-03T09:45:59.4137268Z [1m[92m   Compiling[0m time v0.3.55
+2026-12-03T09:46:00.0458279Z [1m[92m   Compiling[0m zeroize v1.9.2
+2026-12-03T09:46:00.2020074Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-03T09:46:00.2787664Z [1m[92m   Compiling[0m base64 v0.22.1
+2026-12-03T09:46:00.5365787Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-03T09:46:00.7856036Z [1m[92m   Compiling[0m dact-protocol v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-protocol)
+2026-12-03T09:46:01.9615293Z [1m[92m   Compiling[0m rustls-pki-types v1.16.0
+2026-12-03T09:46:02.7540202Z [1m[92m   Compiling[0m rusticata-macros v4.1.0
+2026-12-03T09:46:02.8712586Z [1m[92m   Compiling[0m windows-link v0.2.1
+2026-12-03T09:46:02.9234186Z [1m[92m   Compiling[0m windows-sys v0.61.2
+2026-12-03T09:46:03.0297992Z [1m[92m   Compiling[0m asn1-rs v0.7.2
+2026-12-03T09:46:03.0874742Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-12-03T09:46:03.6319385Z [1m[92m   Compiling[0m untrusted v0.9.0
+2026-12-03T09:46:03.7431684Z [1m[92m   Compiling[0m num-bigint v0.4.8
+2026-12-03T09:46:05.5365561Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-12-03T09:46:05.6828215Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-12-03T09:46:05.9212603Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-12-03T09:46:06.0979945Z [1m[92m   Compiling[0m der-parser v10.0.0
+2026-12-03T09:46:06.4571350Z [1m[92m   Compiling[0m pem v4.0.0
+2026-12-03T09:46:07.0342282Z [1m[92m   Compiling[0m mio v1.2.5
+2026-12-03T09:46:07.1157299Z [1m[92m   Compiling[0m socket2 v0.6.5
+2026-12-03T09:46:07.2290676Z [1m[92m   Compiling[0m oid-registry v0.8.1
+2026-12-03T09:46:07.7999810Z [1m[92m   Compiling[0m yasna v0.6.0
+2026-12-03T09:46:07.8493528Z [1m[92m   Compiling[0m pin-project-lite v0.2.19
+2026-12-03T09:46:07.9306587Z [1m[92m   Compiling[0m lazy_static v1.5.1
+2026-12-03T09:46:08.0460532Z [1m[92m   Compiling[0m data-encoding v2.11.1
+2026-12-03T09:46:08.4845787Z [1m[92m   Compiling[0m bytes v1.12.2
+2026-12-03T09:46:09.0160716Z [1m[92m   Compiling[0m x509-parser v0.18.1
+2026-12-03T09:46:09.5765880Z [1m[92m   Compiling[0m tokio v1.54.1
+2026-12-03T09:46:09.7862933Z [1m[92m   Compiling[0m dact-intelligence v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-intelligence)
+2026-12-03T09:46:09.9683090Z [1m[92m   Compiling[0m dact-policy v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-policy)
+2026-12-03T09:46:10.7208544Z [1m[92m   Compiling[0m dact-topology-runtime v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-runtime)
+2026-12-03T09:46:10.9351400Z [1m[92m   Compiling[0m dact-intelligence-rule v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-intelligence-rule)
+2026-12-03T09:46:11.4495653Z [1m[92m   Compiling[0m dact-handshake v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-handshake)
+2026-12-03T09:46:12.2465344Z [1m[92m   Compiling[0m dact-session-manager v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-session-manager)
+2026-12-03T09:46:12.6503544Z [1m[92m   Compiling[0m dact-topology-consensus v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-consensus)
+2026-12-03T09:46:13.7400464Z [1m[92m   Compiling[0m dact-peer-directory v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-peer-directory)
+2026-12-03T09:46:13.8593830Z [1m[92m   Compiling[0m dact-fingerprint v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-fingerprint)
+2026-12-03T09:46:13.9146800Z [1m[92m   Compiling[0m dact-negotiation v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-negotiation)
+2026-12-03T09:46:13.9518983Z [1m[92m   Compiling[0m dact-mcp v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-mcp)
+2026-12-03T09:46:13.9703353Z [1m[92m   Compiling[0m dact-topology-fingerprint v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-fingerprint)
+2026-12-03T09:46:14.0190352Z [1m[92m   Compiling[0m dact-topology-selection v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-selection)
+2026-12-03T09:46:14.0509878Z [1m[92m   Compiling[0m dact-overlay v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-overlay)
+2026-12-03T09:46:14.0883809Z [1m[92m   Compiling[0m dact-ecr v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-ecr)
+2026-12-03T09:46:14.1083327Z [1m[92m   Compiling[0m dact-service-runtime v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-service-runtime)
+2026-12-03T09:46:14.1441547Z [1m[92m   Compiling[0m dact-storage v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-storage)
+2026-12-03T09:46:14.1672415Z [1m[92m   Compiling[0m dact-jit v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-jit)
+2026-12-03T09:46:14.1989560Z [1m[92m   Compiling[0m dact-aocs v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-aocs)
+2026-12-03T09:46:14.2220192Z [1m[92m   Compiling[0m dact-discovery v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-discovery)
+2026-12-03T09:46:15.6821294Z [1m[92m   Compiling[0m dact-cli v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-cli)
+2026-12-03T09:46:20.2397556Z [1m[92m   Compiling[0m dact-daemon v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-daemon)
+2026-12-03T09:46:50.5407612Z [1m[92m   Compiling[0m aws-lc-rs v1.19.0
+2026-12-03T09:46:50.5515575Z [1m[92m   Compiling[0m rustls v0.23.46
+2026-12-03T09:46:52.0064954Z [1m[92m   Compiling[0m rustls-webpki v0.103.17
+2026-12-03T09:46:52.0066505Z [1m[92m   Compiling[0m rcgen v0.14.10
+2026-12-03T09:46:55.7186266Z [1m[92m   Compiling[0m tokio-rustls v0.26.6
+2026-12-03T09:46:55.7187679Z [1m[92m   Compiling[0m dact-security v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-security)
+2026-12-03T09:46:56.3484338Z [1m[92m   Compiling[0m dact-network v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-network)
+2026-12-03T09:46:56.9855759Z [1m[92m   Compiling[0m dact-harness v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-harness)
+2026-12-03T09:47:03.0769560Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 09s
+2026-12-03T09:47:03.0876169Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-aocs/9e255eeb4490806e\out\dact_aocs-9e255eeb4490806e.exe)
+2026-12-03T09:47:03.0975507Z 
+2026-12-03T09:47:03.0975895Z running 0 tests
+2026-12-03T09:47:03.0976157Z 
+2026-12-03T09:47:03.0976589Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.0977110Z 
+2026-12-03T09:47:03.0993738Z [1m[92m     Running[0m unittests src\main.rs (target\debug\build\dact-cli/7aa377e2f2f49217\out\dact_cli-7aa377e2f2f49217.exe)
+2026-12-03T09:47:03.1088246Z 
+2026-12-03T09:47:03.1088539Z running 1 test
+2026-12-03T09:47:03.1108568Z test tests::status_reports_safe_defaults_and_validates_envelope_and_manifest ... ok
+2026-12-03T09:47:03.1109377Z 
+2026-12-03T09:47:03.1109931Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1110336Z 
+2026-12-03T09:47:03.1121488Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-core/4489480197305da1\out\dact_core-4489480197305da1.exe)
+2026-12-03T09:47:03.1212924Z 
+2026-12-03T09:47:03.1213228Z running 3 tests
+2026-12-03T09:47:03.1219522Z test tests::config_rejects_disabled_default_deny_or_missing_bind_address ... ok
+2026-12-03T09:47:03.1220085Z test tests::harness_uri_san_round_trip_and_validation ... ok
+2026-12-03T09:47:03.1220423Z test tests::audit_log_redacts_secrets ... ok
+2026-12-03T09:47:03.1220617Z 
+2026-12-03T09:47:03.1220842Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1221155Z 
+2026-12-03T09:47:03.1236249Z [1m[92m     Running[0m unittests src\main.rs (target\debug\build\dact-daemon/be8c86e947ab1ae8\out\dact_daemon-be8c86e947ab1ae8.exe)
+2026-12-03T09:47:03.1327564Z 
+2026-12-03T09:47:03.1327828Z running 0 tests
+2026-12-03T09:47:03.1328057Z 
+2026-12-03T09:47:03.1328443Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1328960Z 
+2026-12-03T09:47:03.1345735Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-discovery/50f50e89a7e485a2\out\dact_discovery-50f50e89a7e485a2.exe)
+2026-12-03T09:47:03.1437558Z 
+2026-12-03T09:47:03.1437816Z running 0 tests
+2026-12-03T09:47:03.1438251Z 
+2026-12-03T09:47:03.1438534Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1438858Z 
+2026-12-03T09:47:03.1454448Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-ecr/e82046227640910c\out\dact_ecr-e82046227640910c.exe)
+2026-12-03T09:47:03.1544990Z 
+2026-12-03T09:47:03.1545329Z running 0 tests
+2026-12-03T09:47:03.1545553Z 
+2026-12-03T09:47:03.1545883Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1546199Z 
+2026-12-03T09:47:03.1562039Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-fingerprint/e011535e40cd17ba\out\dact_fingerprint-e011535e40cd17ba.exe)
+2026-12-03T09:47:03.1654690Z 
+2026-12-03T09:47:03.1654959Z running 0 tests
+2026-12-03T09:47:03.1655415Z 
+2026-12-03T09:47:03.1655844Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1656398Z 
+2026-12-03T09:47:03.1671820Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-handshake/49dc41dfbc1ab7cf\out\dact_handshake-49dc41dfbc1ab7cf.exe)
+2026-12-03T09:47:03.1763776Z 
+2026-12-03T09:47:03.1764032Z running 1 test
+2026-12-03T09:47:03.1769157Z test tests::capability_intersection_and_contract_hash_are_deterministic ... ok
+2026-12-03T09:47:03.1769477Z 
+2026-12-03T09:47:03.1769713Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1770020Z 
+2026-12-03T09:47:03.1785335Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-harness/9257a887c8cab827\out\dact_harness-9257a887c8cab827.exe)
+2026-12-03T09:47:03.1874296Z 
+2026-12-03T09:47:03.1874549Z running 0 tests
+2026-12-03T09:47:03.1874811Z 
+2026-12-03T09:47:03.1875186Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.1876055Z 
+2026-12-03T09:47:03.1890722Z [1m[92m     Running[0m tests\e2e_poc.rs (target\debug\build\dact-harness/a43606141483afc0\out\e2e_poc-a43606141483afc0.exe)
+2026-12-03T09:47:03.1986819Z 
+2026-12-03T09:47:03.1987203Z running 1 test
+2026-12-03T09:47:03.2567770Z [E2E STEP 1/10] 3 Harnesses started (A=00000000-0000-0000-0000-00000000000a, B=00000000-0000-0000-0000-000000000014, C=00000000-0000-0000-0000-00000000001e), mTLS 1.3 + ALPN dact/0.5 OK | tls_handshakes=2, protocol_handshakes=2
+2026-12-03T09:47:03.2571883Z [E2E STEP 2/10] Bidirectional DATA exchange B<->A verified with zero LLM calls
+2026-12-03T09:47:03.2598523Z [E2E STEP 3/10] Consensus Round 1 committed epoch=1 (2/3 majority A+B, C silent in vote) | hash=3ee05e6477371ba6 | B & C TOPOLOGY_ADOPTED
+2026-12-03T09:47:03.2617409Z [E2E STEP 4/10] Consensus Round 2 committed epoch=2 (2/3 majority A+C) | hash=9f145d711e6e75e1 | tls_handshakes=2, protocol_handshakes=2 (no re-handshake)
+2026-12-03T09:47:03.2618336Z [E2E STEP 5/10] Emergency Local Action PrioritizeTransferQueue executed | epoch unchanged=2, contract_hash unchanged=1e12137792548e71
+2026-12-03T09:47:03.2619965Z [E2E STEP 6/10] Emergency Shared Change 1/3 approvals rejected (QuorumNotReached, epoch retained=2)
+2026-12-03T09:47:03.2623312Z [E2E STEP 7/10] Emergency Shared Change reached 2/3 majority -> committed epoch=3
+2026-12-03T09:47:03.2625773Z [E2E STEP 8/10] Non-responsive timeout aborted proposal=42b3cadc-542a-4a6f-9506-d7ea91796b47 and preserved epoch=3
+2026-12-03T09:47:03.2626382Z [E2E STEP 9/10] Non-adopting Peer C marked ResyncRequired & removed from active set
+2026-12-03T09:47:03.2627903Z [E2E STEP 10/10] Emergency revocation terminated session=045086f0-b461-4893-a4bc-e9a218ad2609 | structured audit trail events=17
+2026-12-03T09:47:03.2636183Z test three_peer_one_handshake_multi_consensus_and_emergency_paths ... ok
+2026-12-03T09:47:03.2636644Z 
+2026-12-03T09:47:03.2636900Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-12-03T09:47:03.2637208Z 
+2026-12-03T09:47:03.2666146Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-intelligence/185905b0a974abd4\out\dact_intelligence-185905b0a974abd4.exe)
+2026-12-03T09:47:03.2763611Z 
+2026-12-03T09:47:03.2763866Z running 0 tests
+2026-12-03T09:47:03.2764077Z 
+2026-12-03T09:47:03.2764463Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.2765002Z 
+2026-12-03T09:47:03.2780737Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-intelligence-rule/0d73034e67c93c3b\out\dact_intelligence_rule-0d73034e67c93c3b.exe)
+2026-12-03T09:47:03.2875338Z 
+2026-12-03T09:47:03.2875567Z running 1 test
+2026-12-03T09:47:03.2882683Z test tests::planner_is_deterministic_and_requires_no_llm ... ok
+2026-12-03T09:47:03.2883306Z 
+2026-12-03T09:47:03.2883551Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.2884214Z 
+2026-12-03T09:47:03.2899212Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-jit/b21215150bd4cd7b\out\dact_jit-b21215150bd4cd7b.exe)
+2026-12-03T09:47:03.2989069Z 
+2026-12-03T09:47:03.2989319Z running 0 tests
+2026-12-03T09:47:03.2989538Z 
+2026-12-03T09:47:03.2989923Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.2990232Z 
+2026-12-03T09:47:03.3005695Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-mcp/d81467e9c961b783\out\dact_mcp-d81467e9c961b783.exe)
+2026-12-03T09:47:03.3094220Z 
+2026-12-03T09:47:03.3094487Z running 0 tests
+2026-12-03T09:47:03.3094703Z 
+2026-12-03T09:47:03.3095087Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3095634Z 
+2026-12-03T09:47:03.3111124Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-negotiation/fed7791ef71c9d58\out\dact_negotiation-fed7791ef71c9d58.exe)
+2026-12-03T09:47:03.3203566Z 
+2026-12-03T09:47:03.3203788Z running 0 tests
+2026-12-03T09:47:03.3203999Z 
+2026-12-03T09:47:03.3204378Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3204919Z 
+2026-12-03T09:47:03.3221647Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-network/0be57f39a8b5c021\out\dact_network-0be57f39a8b5c021.exe)
+2026-12-03T09:47:03.3313180Z 
+2026-12-03T09:47:03.3313426Z running 1 test
+2026-12-03T09:47:03.3319666Z test tests::tokio_rustls_client_connector_uses_explicit_tls13_aws_lc_provider ... ok
+2026-12-03T09:47:03.3320426Z 
+2026-12-03T09:47:03.3320779Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3321277Z 
+2026-12-03T09:47:03.3337328Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-overlay/b5bf62405e135948\out\dact_overlay-b5bf62405e135948.exe)
+2026-12-03T09:47:03.3448546Z 
+2026-12-03T09:47:03.3448758Z running 0 tests
+2026-12-03T09:47:03.3448992Z 
+2026-12-03T09:47:03.3449352Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3449893Z 
+2026-12-03T09:47:03.3466117Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-peer-directory/d00282a11b5ec8d0\out\dact_peer_directory-d00282a11b5ec8d0.exe)
+2026-12-03T09:47:03.3560224Z 
+2026-12-03T09:47:03.3560849Z running 1 test
+2026-12-03T09:47:03.3564528Z test tests::rejects_expired_or_revoked_peers ... ok
+2026-12-03T09:47:03.3564838Z 
+2026-12-03T09:47:03.3565067Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3565382Z 
+2026-12-03T09:47:03.3581500Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-policy/0b5abb9018a66959\out\dact_policy-0b5abb9018a66959.exe)
+2026-12-03T09:47:03.3670471Z 
+2026-12-03T09:47:03.3670708Z running 2 tests
+2026-12-03T09:47:03.3676140Z test tests::local_action_requires_preauthorization ... ok
+2026-12-03T09:47:03.3676647Z test tests::default_deny_blocks_unknown_and_revoked_peers ... ok
+2026-12-03T09:47:03.3676904Z 
+2026-12-03T09:47:03.3677126Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.3677444Z 
+2026-12-03T09:47:03.3693409Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-protocol/d77fdfadc960c2c7\out\dact_protocol-d77fdfadc960c2c7.exe)
+2026-12-03T09:47:03.3789703Z 
+2026-12-03T09:47:03.3789978Z running 16 tests
+2026-12-03T09:47:03.3799980Z test tests::accepts_nesting_at_exactly_32_containers ... ok
+2026-12-03T09:47:03.3801623Z test tests::decodes_valid_json_frame ... ok
+2026-12-03T09:47:03.3802596Z test tests::encode_rejects_malformed_json ... ok
+2026-12-03T09:47:03.3806434Z test tests::encode_round_trip ... ok
+2026-12-03T09:47:03.3807439Z test tests::rejects_duplicate_object_keys_and_preserves_exact_key ... ok
+2026-12-03T09:47:03.3808440Z test tests::rejects_empty_containers_at_33_nesting ... ok
+2026-12-03T09:47:03.3810339Z test tests::rejects_invalid_utf8 ... ok
+2026-12-03T09:47:03.3810963Z test tests::envelope_round_trip_and_schema_rejection ... ok
+2026-12-03T09:47:03.3812207Z test tests::rejects_missing_prefix ... ok
+2026-12-03T09:47:03.3813300Z test tests::rejects_oversized_before_body_read ... ok
+2026-12-03T09:47:03.3815619Z test tests::rejects_trailing_bytes ... ok
+2026-12-03T09:47:03.3817446Z test tests::rejects_nesting_at_33_containers ... ok
+2026-12-03T09:47:03.3818059Z test tests::rejects_trailing_json_value ... ok
+2026-12-03T09:47:03.3818550Z test tests::rejects_truncated_body ... ok
+2026-12-03T09:47:03.3819417Z test tests::rejects_zero_length ... ok
+2026-12-03T09:47:03.3967042Z test tests::accepts_frame_body_at_exactly_one_mib ... ok
+2026-12-03T09:47:03.3967389Z 
+2026-12-03T09:47:03.3967663Z test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-03T09:47:03.3968021Z 
+2026-12-03T09:47:03.3987707Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-security/8825fc1deafd5751\out\dact_security-8825fc1deafd5751.exe)
+2026-12-03T09:47:03.4084560Z 
+2026-12-03T09:47:03.4084880Z running 3 tests
+2026-12-03T09:47:03.4090297Z test tests::aws_lc_provider_is_available ... ok
+2026-12-03T09:47:03.4518522Z test tests::crl_freshness_fails_closed_when_stale ... ok
+2026-12-03T09:47:03.4524772Z test tests::rejects_missing_or_multiple_uri_san_and_missing_eku ... ok
+2026-12-03T09:47:03.4525471Z 
+2026-12-03T09:47:03.4525908Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2026-12-03T09:47:03.4526530Z 
+2026-12-03T09:47:03.4548064Z [1m[92m     Running[0m tests\mtls_security.rs (target\debug\build\dact-security/85eb77c261bbea0d\out\mtls_security-85eb77c261bbea0d.exe)
+2026-12-03T09:47:03.4650127Z 
+2026-12-03T09:47:03.4650374Z running 1 test
+2026-12-03T09:47:03.5155396Z [SEC CASE 1/6] PASS: Valid TLS 1.3 mTLS handshake negotiated ALPN=dact/0.5
+2026-12-03T09:47:03.5192384Z [SEC CASE 2/6] PASS (rejected): Wrong expected server URI SAN rejected
+2026-12-03T09:47:03.5239496Z [SEC CASE 3/6] PASS (rejected): Signed CRL-revoked certificate rejected
+2026-12-03T09:47:03.5284234Z [SEC CASE 4/6] PASS (rejected): Immediate emergency revocation rejected (TLS session tickets disabled)
+2026-12-03T09:47:03.5329603Z [SEC CASE 5/6] PASS (rejected): Untrusted Rogue CA certificate rejected
+2026-12-03T09:47:03.5374340Z [SEC CASE 6/6] PASS (rejected): Expired certificate rejected
+2026-12-03T09:47:03.5377625Z test valid_mtls_and_alpn_succeeds_while_invalid_cases_fail_closed ... ok
+2026-12-03T09:47:03.5377925Z 
+2026-12-03T09:47:03.5378172Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-03T09:47:03.5378531Z 
+2026-12-03T09:47:03.5405190Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-service-runtime/c48476f17947b6e5\out\dact_service_runtime-c48476f17947b6e5.exe)
+2026-12-03T09:47:03.5500913Z 
+2026-12-03T09:47:03.5501225Z running 0 tests
+2026-12-03T09:47:03.5501509Z 
+2026-12-03T09:47:03.5503034Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.5503755Z 
+2026-12-03T09:47:03.5521223Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-session-manager/8506c84fb70ac97d\out\dact_session_manager-8506c84fb70ac97d.exe)
+2026-12-03T09:47:03.5614611Z 
+2026-12-03T09:47:03.5615097Z running 1 test
+2026-12-03T09:47:03.5619650Z test tests::enforces_independent_inbound_outbound_caps_backpressure_and_revocation ... ok
+2026-12-03T09:47:03.5620746Z 
+2026-12-03T09:47:03.5621208Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.5621783Z 
+2026-12-03T09:47:03.5636673Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-storage/6ad810f766d3c88f\out\dact_storage-6ad810f766d3c88f.exe)
+2026-12-03T09:47:03.5726875Z 
+2026-12-03T09:47:03.5727236Z running 0 tests
+2026-12-03T09:47:03.5727662Z 
+2026-12-03T09:47:03.5728360Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.5728736Z 
+2026-12-03T09:47:03.5744093Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-topology-consensus/b9955cbc2f2c28be\out\dact_topology_consensus-b9955cbc2f2c28be.exe)
+2026-12-03T09:47:03.5837581Z 
+2026-12-03T09:47:03.5837831Z running 2 tests
+2026-12-03T09:47:03.5841802Z test tests::quorum_table_n1_through_n8 ... ok
+2026-12-03T09:47:03.5848727Z test tests::snapshot_freezes_membership_votes_counter_deadline_and_timeout ... ok
+2026-12-03T09:47:03.5849065Z 
+2026-12-03T09:47:03.5849337Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.5849651Z 
+2026-12-03T09:47:03.5865296Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-topology-fingerprint/7ca785e7661fcea9\out\dact_topology_fingerprint-7ca785e7661fcea9.exe)
+2026-12-03T09:47:03.5959528Z 
+2026-12-03T09:47:03.5959828Z running 0 tests
+2026-12-03T09:47:03.5960175Z 
+2026-12-03T09:47:03.5960802Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.5961339Z 
+2026-12-03T09:47:03.5977462Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-topology-model/81c34b9dfb7d7746\out\dact_topology_model-81c34b9dfb7d7746.exe)
+2026-12-03T09:47:03.6072488Z 
+2026-12-03T09:47:03.6072811Z running 1 test
+2026-12-03T09:47:03.6080435Z test tests::canonical_manifest_validates_and_rejects_tampering_or_self_edges ... ok
+2026-12-03T09:47:03.6080806Z 
+2026-12-03T09:47:03.6081041Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.6081391Z 
+2026-12-03T09:47:03.6096775Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-topology-runtime/9f3aac6c727f9756\out\dact_topology_runtime-9f3aac6c727f9756.exe)
+2026-12-03T09:47:03.6188855Z 
+2026-12-03T09:47:03.6189246Z running 1 test
+2026-12-03T09:47:03.6198880Z test tests::staged_morph_commits_or_rolls_back_preserving_epoch_and_local_invariants ... ok
+2026-12-03T09:47:03.6199468Z 
+2026-12-03T09:47:03.6199786Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.6200219Z 
+2026-12-03T09:47:03.6214818Z [1m[92m     Running[0m unittests src\lib.rs (target\debug\build\dact-topology-selection/ee248dcd66b80880\out\dact_topology_selection-ee248dcd66b80880.exe)
+2026-12-03T09:47:03.6308030Z 
+2026-12-03T09:47:03.6308403Z running 0 tests
+2026-12-03T09:47:03.6308835Z 
+2026-12-03T09:47:03.6309533Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.6310648Z 
+2026-12-03T09:47:03.6324730Z [1m[92m   Doc-tests[0m dact_aocs
+2026-12-03T09:47:03.6733261Z 
+2026-12-03T09:47:03.6734305Z running 0 tests
+2026-12-03T09:47:03.6734610Z 
+2026-12-03T09:47:03.6735229Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.6735565Z 
+2026-12-03T09:47:03.6811665Z [1m[92m   Doc-tests[0m dact_core
+2026-12-03T09:47:03.7760220Z 
+2026-12-03T09:47:03.7761267Z running 0 tests
+2026-12-03T09:47:03.7761511Z 
+2026-12-03T09:47:03.7762236Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.7762605Z 
+2026-12-03T09:47:03.7847229Z [1m[92m   Doc-tests[0m dact_discovery
+2026-12-03T09:47:03.8139298Z 
+2026-12-03T09:47:03.8139844Z running 0 tests
+2026-12-03T09:47:03.8140093Z 
+2026-12-03T09:47:03.8140457Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.8140796Z 
+2026-12-03T09:47:03.8207533Z [1m[92m   Doc-tests[0m dact_ecr
+2026-12-03T09:47:03.8486673Z 
+2026-12-03T09:47:03.8487872Z running 0 tests
+2026-12-03T09:47:03.8488071Z 
+2026-12-03T09:47:03.8488326Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.8488690Z 
+2026-12-03T09:47:03.8551790Z [1m[92m   Doc-tests[0m dact_fingerprint
+2026-12-03T09:47:03.8827489Z 
+2026-12-03T09:47:03.8827988Z running 0 tests
+2026-12-03T09:47:03.8828158Z 
+2026-12-03T09:47:03.8828454Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.8828803Z 
+2026-12-03T09:47:03.8892907Z [1m[92m   Doc-tests[0m dact_handshake
+2026-12-03T09:47:03.9462919Z 
+2026-12-03T09:47:03.9463411Z running 0 tests
+2026-12-03T09:47:03.9463714Z 
+2026-12-03T09:47:03.9464115Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:03.9464670Z 
+2026-12-03T09:47:03.9544878Z [1m[92m   Doc-tests[0m dact_harness
+2026-12-03T09:47:04.0385162Z 
+2026-12-03T09:47:04.0385741Z running 0 tests
+2026-12-03T09:47:04.0386069Z 
+2026-12-03T09:47:04.0386465Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.0387015Z 
+2026-12-03T09:47:04.0476134Z [1m[92m   Doc-tests[0m dact_intelligence
+2026-12-03T09:47:04.0977397Z 
+2026-12-03T09:47:04.0978068Z running 0 tests
+2026-12-03T09:47:04.0978378Z 
+2026-12-03T09:47:04.0978646Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.0979013Z 
+2026-12-03T09:47:04.1067380Z [1m[92m   Doc-tests[0m dact_intelligence_rule
+2026-12-03T09:47:04.1497660Z 
+2026-12-03T09:47:04.1498158Z running 0 tests
+2026-12-03T09:47:04.1498504Z 
+2026-12-03T09:47:04.1498937Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.1499529Z 
+2026-12-03T09:47:04.1574640Z [1m[92m   Doc-tests[0m dact_jit
+2026-12-03T09:47:04.1858460Z 
+2026-12-03T09:47:04.1859134Z running 0 tests
+2026-12-03T09:47:04.1860151Z 
+2026-12-03T09:47:04.1860781Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.1861410Z 
+2026-12-03T09:47:04.1927885Z [1m[92m   Doc-tests[0m dact_mcp
+2026-12-03T09:47:04.2209957Z 
+2026-12-03T09:47:04.2210370Z running 0 tests
+2026-12-03T09:47:04.2210657Z 
+2026-12-03T09:47:04.2211066Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.2211438Z 
+2026-12-03T09:47:04.2279285Z [1m[92m   Doc-tests[0m dact_negotiation
+2026-12-03T09:47:04.2561011Z 
+2026-12-03T09:47:04.2561490Z running 0 tests
+2026-12-03T09:47:04.2561745Z 
+2026-12-03T09:47:04.2562229Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.2562807Z 
+2026-12-03T09:47:04.2630002Z [1m[92m   Doc-tests[0m dact_network
+2026-12-03T09:47:04.3188372Z 
+2026-12-03T09:47:04.3188973Z running 0 tests
+2026-12-03T09:47:04.3189283Z 
+2026-12-03T09:47:04.3189658Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.3190209Z 
+2026-12-03T09:47:04.3268457Z [1m[92m   Doc-tests[0m dact_overlay
+2026-12-03T09:47:04.3555453Z 
+2026-12-03T09:47:04.3556170Z running 0 tests
+2026-12-03T09:47:04.3556478Z 
+2026-12-03T09:47:04.3556933Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.3557496Z 
+2026-12-03T09:47:04.3624282Z [1m[92m   Doc-tests[0m dact_peer_directory
+2026-12-03T09:47:04.4010604Z 
+2026-12-03T09:47:04.4011096Z running 0 tests
+2026-12-03T09:47:04.4011396Z 
+2026-12-03T09:47:04.4011686Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.4012048Z 
+2026-12-03T09:47:04.4102468Z [1m[92m   Doc-tests[0m dact_policy
+2026-12-03T09:47:04.4583687Z 
+2026-12-03T09:47:04.4584222Z running 0 tests
+2026-12-03T09:47:04.4584780Z 
+2026-12-03T09:47:04.4585235Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.4585742Z 
+2026-12-03T09:47:04.4659253Z [1m[92m   Doc-tests[0m dact_protocol
+2026-12-03T09:47:04.5288339Z 
+2026-12-03T09:47:04.5289097Z running 0 tests
+2026-12-03T09:47:04.5289411Z 
+2026-12-03T09:47:04.5289900Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.5290542Z 
+2026-12-03T09:47:04.5372706Z [1m[92m   Doc-tests[0m dact_security
+2026-12-03T09:47:04.5998670Z 
+2026-12-03T09:47:04.5999549Z running 0 tests
+2026-12-03T09:47:04.5999874Z 
+2026-12-03T09:47:04.6000334Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.6000879Z 
+2026-12-03T09:47:04.6081157Z [1m[92m   Doc-tests[0m dact_service_runtime
+2026-12-03T09:47:04.6376618Z 
+2026-12-03T09:47:04.6377128Z running 0 tests
+2026-12-03T09:47:04.6447134Z [1m[92m   Doc-tests[0m dact_session_manager
+2026-12-03T09:47:04.6447445Z 
+2026-12-03T09:47:04.6447684Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.6448016Z 
+2026-12-03T09:47:04.6848518Z 
+2026-12-03T09:47:04.6849031Z running 0 tests
+2026-12-03T09:47:04.6849242Z 
+2026-12-03T09:47:04.6849537Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.6849862Z 
+2026-12-03T09:47:04.6928397Z [1m[92m   Doc-tests[0m dact_storage
+2026-12-03T09:47:04.7217451Z 
+2026-12-03T09:47:04.7218132Z running 0 tests
+2026-12-03T09:47:04.7218457Z 
+2026-12-03T09:47:04.7218887Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.7219274Z 
+2026-12-03T09:47:04.7289652Z [1m[92m   Doc-tests[0m dact_topology_consensus
+2026-12-03T09:47:04.8097383Z 
+2026-12-03T09:47:04.8097933Z running 0 tests
+2026-12-03T09:47:04.8098204Z 
+2026-12-03T09:47:04.8098646Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.8099178Z 
+2026-12-03T09:47:04.8183494Z [1m[92m   Doc-tests[0m dact_topology_fingerprint
+2026-12-03T09:47:04.8476065Z 
+2026-12-03T09:47:04.8476544Z running 0 tests
+2026-12-03T09:47:04.8476840Z 
+2026-12-03T09:47:04.8477271Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.8477866Z 
+2026-12-03T09:47:04.8549118Z [1m[92m   Doc-tests[0m dact_topology_model
+2026-12-03T09:47:04.9134770Z 
+2026-12-03T09:47:04.9135772Z running 0 tests
+2026-12-03T09:47:04.9136063Z 
+2026-12-03T09:47:04.9136367Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.9136721Z 
+2026-12-03T09:47:04.9219237Z [1m[92m   Doc-tests[0m dact_topology_runtime
+2026-12-03T09:47:04.9745828Z 
+2026-12-03T09:47:04.9746528Z running 0 tests
+2026-12-03T09:47:04.9746825Z 
+2026-12-03T09:47:04.9747159Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:04.9747526Z 
+2026-12-03T09:47:04.9829805Z [1m[92m   Doc-tests[0m dact_topology_selection
+2026-12-03T09:47:05.0121996Z 
+2026-12-03T09:47:05.0122484Z running 0 tests
+2026-12-03T09:47:05.0122799Z 
+2026-12-03T09:47:05.0123237Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-03T09:47:05.0123819Z 
+2026-12-03T09:47:05.1381784Z ##[group]Run echo "=== CLI STEP 1: status ==="
+2026-12-03T09:47:05.1382268Z [36;1mecho "=== CLI STEP 1: status ==="[0m
+2026-12-03T09:47:05.1382574Z [36;1mcargo run -p dact-cli --locked -- status[0m
+2026-12-03T09:47:05.1382852Z [36;1m[0m
+2026-12-03T09:47:05.1383106Z [36;1mecho "=== CLI STEP 2: validate-envelope (valid PING) ==="[0m
+2026-12-03T09:47:05.1383952Z [36;1mcargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'[0m
+2026-12-03T09:47:05.1384901Z [36;1m[0m
+2026-12-03T09:47:05.1385293Z [36;1mecho "=== CLI STEP 3: validate-envelope negative (duplicate key must fail) ==="[0m
+2026-12-03T09:47:05.1386882Z [36;1mif cargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'; then[0m
+2026-12-03T09:47:05.1387825Z [36;1m  echo "ERROR: duplicate key was unexpectedly accepted"[0m
+2026-12-03T09:47:05.1388146Z [36;1m  exit 1[0m
+2026-12-03T09:47:05.1388343Z [36;1mfi[0m
+2026-12-03T09:47:05.1388533Z [36;1mecho "PASS (rejected as expected)"[0m
+2026-12-03T09:47:05.1388781Z [36;1m[0m
+2026-12-03T09:47:05.1389090Z [36;1mecho "=== CLI STEP 4: validate-envelope negative (unknown field must fail) ==="[0m
+2026-12-03T09:47:05.1390017Z [36;1mif cargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{},"extra":1}'; then[0m
+2026-12-03T09:47:05.1390892Z [36;1m  echo "ERROR: unknown field was unexpectedly accepted"[0m
+2026-12-03T09:47:05.1391194Z [36;1m  exit 1[0m
+2026-12-03T09:47:05.1391380Z [36;1mfi[0m
+2026-12-03T09:47:05.1391580Z [36;1mecho "PASS (rejected as expected)"[0m
+2026-12-03T09:47:05.1391912Z [36;1m[0m
+2026-12-03T09:47:05.1393187Z [36;1mecho "=== CLI STEP 5: demo-manifest + validate-manifest (valid) ==="[0m
+2026-12-03T09:47:05.1393917Z [36;1mMANIFEST=$(cargo run -q -p dact-cli --locked -- demo-manifest)[0m
+2026-12-03T09:47:05.1394408Z [36;1mecho "$MANIFEST"[0m
+2026-12-03T09:47:05.1394712Z [36;1mcargo run -p dact-cli --locked -- validate-manifest "$MANIFEST"[0m
+2026-12-03T09:47:05.1395051Z [36;1m[0m
+2026-12-03T09:47:05.1395365Z [36;1mecho "=== CLI STEP 6: validate-manifest negative (tampered epoch must fail) ==="[0m
+2026-12-03T09:47:05.1395820Z [36;1mTAMPERED="${MANIFEST/\"epoch\":1/\"epoch\":99}"[0m
+2026-12-03T09:47:05.1396219Z [36;1mif cargo run -p dact-cli --locked -- validate-manifest "$TAMPERED"; then[0m
+2026-12-03T09:47:05.1396664Z [36;1m  echo "ERROR: tampered manifest was unexpectedly accepted"[0m
+2026-12-03T09:47:05.1396994Z [36;1m  exit 1[0m
+2026-12-03T09:47:05.1397170Z [36;1mfi[0m
+2026-12-03T09:47:05.1397418Z [36;1mecho "PASS (tampered manifest rejected as expected)"[0m
+2026-12-03T09:47:05.1410314Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T09:47:05.1410684Z env:
+2026-12-03T09:47:05.1410886Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-03T09:47:05.1411136Z   CARGO_INCREMENTAL: 0
+2026-12-03T09:47:05.1411326Z   CARGO_TERM_COLOR: always
+2026-12-03T09:47:05.1411527Z ##[endgroup]
+2026-12-03T09:47:05.1758791Z === CLI STEP 1: status ===
+2026-12-03T09:47:05.3235212Z [1m[92m   Compiling[0m syn v3.0.10
+2026-12-03T09:47:07.0359911Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-03T09:47:07.0361317Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-03T09:47:08.0243082Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-03T09:47:09.3066572Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-03T09:47:09.7426670Z [1m[92m   Compiling[0m dact-core v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-core)
+2026-12-03T09:47:10.0717722Z [1m[92m   Compiling[0m dact-topology-model v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-topology-model)
+2026-12-03T09:47:10.0721554Z [1m[92m   Compiling[0m dact-protocol v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-protocol)
+2026-12-03T09:47:10.8410094Z [1m[92m   Compiling[0m dact-cli v0.6.0-poc (D:\a\almudayaProtocol\almudayaProtocol\crates\dact-cli)
+2026-12-03T09:47:11.2246543Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 5.98s
+2026-12-03T09:47:11.2278221Z [1m[92m     Running[0m `target\debug\dact-cli.exe status`
+2026-12-03T09:47:11.2371543Z DACT CLI v0.6.0-poc | protocol=0.5 | default_deny=true | discovery=false | listener=false
+2026-12-03T09:47:11.2462977Z === CLI STEP 2: validate-envelope (valid PING) ===
+2026-12-03T09:47:11.3813511Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+2026-12-03T09:47:11.3843236Z [1m[92m     Running[0m `target\debug\dact-cli.exe validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'`
+2026-12-03T09:47:11.3899100Z VALID_ENVELOPE type=Ping
+2026-12-03T09:47:11.3995138Z === CLI STEP 3: validate-envelope negative (duplicate key must fail) ===
+2026-12-03T09:47:11.5328906Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+2026-12-03T09:47:11.5355768Z [1m[92m     Running[0m `target\debug\dact-cli.exe validate-envelope '{"protocol_version":"0.5","protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'`
+2026-12-03T09:47:11.5410942Z error: invalid protocol input: DuplicateKey("protocol_version")
+2026-12-03T09:47:11.5419745Z 
+2026-12-03T09:47:11.5425420Z [1m[91merror[0m: process didn't exit successfully: `target\debug\dact-cli.exe validate-envelope '{"protocol_version":"0.5","protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'` (exit code: 1)
+2026-12-03T09:47:11.5491137Z PASS (rejected as expected)
+2026-12-03T09:47:11.5491728Z === CLI STEP 4: validate-envelope negative (unknown field must fail) ===
+2026-12-03T09:47:11.8088152Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+2026-12-03T09:47:11.8123269Z [1m[92m     Running[0m `target\debug\dact-cli.exe validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{},"extra":1}'`
+2026-12-03T09:47:11.8194606Z error: invalid protocol input: envelope schema error: unknown field `extra`, expected one of `protocol_version`, `message_id`, `message_type`, `sent_at_unix_ms`, `session_id`, `correlation_id`, `payload`
+2026-12-03T09:47:11.8221128Z 
+2026-12-03T09:47:11.8253852Z [1m[91merror[0m: process didn't exit successfully: `target\debug\dact-cli.exe validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{},"extra":1}'` (exit code: 1)
+2026-12-03T09:47:11.8422621Z PASS (rejected as expected)
+2026-12-03T09:47:11.8429456Z === CLI STEP 5: demo-manifest + validate-manifest (valid) ===
+2026-12-03T09:47:12.1415604Z {"topology_id":"00000000-0000-0000-0000-0000dacc0001","schema_version":"0.6","epoch":1,"session_id":"00000000-0000-0000-0000-00005e550001","membership_version":1,"members":[{"harness_id":"00000000-0000-0000-0000-00000000000a","role":"coordinator"},{"harness_id":"00000000-0000-0000-0000-000000000014","role":"peer"},{"harness_id":"00000000-0000-0000-0000-00000000001e","role":"peer"}],"edges":[{"from":"00000000-0000-0000-0000-00000000000a","to":"00000000-0000-0000-0000-000000000014","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-000000000014","to":"00000000-0000-0000-0000-00000000001e","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-00000000001e","to":"00000000-0000-0000-0000-00000000000a","transport_profile":"tcp-tls"}],"policy_refs":["policy/default"],"provenance":{"llm_used":false,"planner":"deterministic-rule-v1"},"manifest_hash":"1f4882e66e139349b911d76bb4ca63b73d23623444fb0ad944e84db63eefee2e"}
+2026-12-03T09:47:12.3159927Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+2026-12-03T09:47:12.3191884Z [1m[92m     Running[0m `target\debug\dact-cli.exe validate-manifest '{"topology_id":"00000000-0000-0000-0000-0000dacc0001","schema_version":"0.6","epoch":1,"session_id":"00000000-0000-0000-0000-00005e550001","membership_version":1,"members":[{"harness_id":"00000000-0000-0000-0000-00000000000a","role":"coordinator"},{"harness_id":"00000000-0000-0000-0000-000000000014","role":"peer"},{"harness_id":"00000000-0000-0000-0000-00000000001e","role":"peer"}],"edges":[{"from":"00000000-0000-0000-0000-00000000000a","to":"00000000-0000-0000-0000-000000000014","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-000000000014","to":"00000000-0000-0000-0000-00000000001e","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-00000000001e","to":"00000000-0000-0000-0000-00000000000a","transport_profile":"tcp-tls"}],"policy_refs":["policy/default"],"provenance":{"llm_used":false,"planner":"deterministic-rule-v1"},"manifest_hash":"1f4882e66e139349b911d76bb4ca63b73d23623444fb0ad944e84db63eefee2e"}'`
+2026-12-03T09:47:12.3254769Z VALID_MANIFEST epoch=1 members=3 edges=3 hash=1f4882e66e139349b911d76bb4ca63b73d23623444fb0ad944e84db63eefee2e
+2026-12-03T09:47:12.3353358Z === CLI STEP 6: validate-manifest negative (tampered epoch must fail) ===
+2026-12-03T09:47:12.4706749Z [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+2026-12-03T09:47:12.4736243Z [1m[92m     Running[0m `target\debug\dact-cli.exe validate-manifest '{"topology_id":"00000000-0000-0000-0000-0000dacc0001","schema_version":"0.6","epoch":99,"session_id":"00000000-0000-0000-0000-00005e550001","membership_version":1,"members":[{"harness_id":"00000000-0000-0000-0000-00000000000a","role":"coordinator"},{"harness_id":"00000000-0000-0000-0000-000000000014","role":"peer"},{"harness_id":"00000000-0000-0000-0000-00000000001e","role":"peer"}],"edges":[{"from":"00000000-0000-0000-0000-00000000000a","to":"00000000-0000-0000-0000-000000000014","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-000000000014","to":"00000000-0000-0000-0000-00000000001e","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-00000000001e","to":"00000000-0000-0000-0000-00000000000a","transport_profile":"tcp-tls"}],"policy_refs":["policy/default"],"provenance":{"llm_used":false,"planner":"deterministic-rule-v1"},"manifest_hash":"1f4882e66e139349b911d76bb4ca63b73d23623444fb0ad944e84db63eefee2e"}'`
+2026-12-03T09:47:12.4789908Z error: validation failure: manifest_hash verification failed
+2026-12-03T09:47:12.4799652Z 
+2026-12-03T09:47:12.4808064Z [1m[91merror[0m: process didn't exit successfully: `target\debug\dact-cli.exe validate-manifest '{"topology_id":"00000000-0000-0000-0000-0000dacc0001","schema_version":"0.6","epoch":99,"session_id":"00000000-0000-0000-0000-00005e550001","membership_version":1,"members":[{"harness_id":"00000000-0000-0000-0000-00000000000a","role":"coordinator"},{"harness_id":"00000000-0000-0000-0000-000000000014","role":"peer"},{"harness_id":"00000000-0000-0000-0000-00000000001e","role":"peer"}],"edges":[{"from":"00000000-0000-0000-0000-00000000000a","to":"00000000-0000-0000-0000-000000000014","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-000000000014","to":"00000000-0000-0000-0000-00000000001e","transport_profile":"tcp-tls"},{"from":"00000000-0000-0000-0000-00000000001e","to":"00000000-0000-0000-0000-00000000000a","transport_profile":"tcp-tls"}],"policy_refs":["policy/default"],"provenance":{"llm_used":false,"planner":"deterministic-rule-v1"},"manifest_hash":"1f4882e66e139349b911d76bb4ca63b73d23623444fb0ad944e84db63eefee2e"}'` (exit code: 1)
+2026-12-03T09:47:12.4873438Z PASS (tampered manifest rejected as expected)
+2026-12-03T09:47:12.5150076Z Post job cleanup.
+2026-12-03T09:47:12.6927776Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T09:47:12.7323140Z git version 2.56.1.windows.1
+2026-12-03T09:47:12.7407072Z Temporarily overriding HOME='D:\a\_temp\9b4a612e-c46a-414f-af19-3776b564ab2c' before making global git config changes
+2026-12-03T09:47:12.7408343Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T09:47:12.7420229Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\almudayaProtocol\almudayaProtocol
+2026-12-03T09:47:12.7931306Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T09:47:12.8354336Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T09:47:13.4273643Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T09:47:13.4609790Z http.https://github.com/.extraheader
+2026-12-03T09:47:13.4658687Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T09:47:13.5031890Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T09:47:14.0533988Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T09:47:14.0909828Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T09:47:14.6851352Z Cleaning up orphan processes
+2026-12-03T09:47:14.7179579Z Terminate orphan process: pid (9856) (vctip)
+2026-12-03T09:47:14.7642924Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

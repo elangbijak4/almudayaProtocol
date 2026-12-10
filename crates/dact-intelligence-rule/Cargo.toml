@@ -6,4 +6,10 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+dact-core = { path = "../dact-core" }
+dact-intelligence = { path = "../dact-intelligence" }
+dact-topology-model = { path = "../dact-topology-model" }
+serde_json.workspace = true
 
+[dev-dependencies]
+uuid.workspace = true

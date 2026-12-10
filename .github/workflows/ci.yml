@@ -3,7 +3,7 @@ on:
   push:
   pull_request:
 jobs:
-  rust-checks:
+  lint:
     strategy:
       fail-fast: false
       matrix:
@@ -19,12 +19,71 @@ jobs:
         shell: bash
         run: test -s Cargo.lock
       - name: Verify locked dependency graph
-        run: cargo metadata --locked --format-version 1
+        shell: bash
+        run: cargo metadata --locked --format-version 1 > /dev/null
       - name: Verify formatting
         run: cargo fmt --all -- --check
-      - name: Check workspace
-        run: cargo check --workspace --all-targets --locked
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - name: Unit and doc tests
-        run: cargo test --workspace --locked
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - name: Verify committed lockfile
+        shell: bash
+        run: test -s Cargo.lock
+      - name: Check workspace
+        run: cargo check --workspace --all-targets --locked
+      - name: Unit and integration tests
+        run: cargo test --workspace --locked -- --nocapture
+      - name: CLI Step-by-Step Verification
+        shell: bash
+        run: |
+          echo "=== CLI STEP 1: status ==="
+          cargo run -p dact-cli --locked -- status
+
+          echo "=== CLI STEP 2: validate-envelope (valid PING) ==="
+          cargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'
+
+          echo "=== CLI STEP 3: validate-envelope negative (duplicate key must fail) ==="
+          if cargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{}}'; then
+            echo "ERROR: duplicate key was unexpectedly accepted"
+            exit 1
+          fi
+          echo "PASS (rejected as expected)"
+
+          echo "=== CLI STEP 4: validate-envelope negative (unknown field must fail) ==="
+          if cargo run -p dact-cli --locked -- validate-envelope '{"protocol_version":"0.5","message_id":"11111111-1111-4111-8111-111111111111","message_type":"PING","sent_at_unix_ms":1,"session_id":null,"payload":{},"extra":1}'; then
+            echo "ERROR: unknown field was unexpectedly accepted"
+            exit 1
+          fi
+          echo "PASS (rejected as expected)"
+
+          echo "=== CLI STEP 5: demo-manifest + validate-manifest (valid) ==="
+          MANIFEST=$(cargo run -q -p dact-cli --locked -- demo-manifest)
+          echo "$MANIFEST"
+          cargo run -p dact-cli --locked -- validate-manifest "$MANIFEST"
+
+          echo "=== CLI STEP 6: validate-manifest negative (tampered epoch must fail) ==="
+          TAMPERED="${MANIFEST/\"epoch\":1/\"epoch\":99}"
+          if cargo run -p dact-cli --locked -- validate-manifest "$TAMPERED"; then
+            echo "ERROR: tampered manifest was unexpectedly accepted"
+            exit 1
+          fi
+          echo "PASS (tampered manifest rejected as expected)"
+
+          echo "=== CLI STEP 7: Python advisor -> Rust dact-cli bridge (offline AI-3) ==="
+          if command -v python3 >/dev/null 2>&1; then
+            PY=python3
+          else
+            PY=python
+          fi
+          "$PY" scripts/test_nvidia_advisor.py --output "${RUNNER_TEMP:-/tmp}/nvidia_advisor_ci_check.json"

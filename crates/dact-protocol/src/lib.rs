@@ -1,15 +1,17 @@
-//! DACT v0.5.1 bounded frame parsing primitives.
-//!
-//! This module implements framing and strict JSON syntax checks only. It does
-//! not implement networking, envelope authorization, or TLS.
+//! DACT v0.5/v0.6 bounded frame codec, strict JSON syntax checks, and typed envelopes.
 
+use base64::Engine;
+use dact_core::{CorrelationId, DactError, MessageId, SessionId, PROTOCOL_VERSION};
 use serde::de::{DeserializeSeed, MapAccess, SeqAccess, Visitor};
-use serde_json::Value;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
 use std::collections::HashSet;
 use std::fmt;
+use uuid::Uuid;
 
-pub const MAX_FRAME_BODY_BYTES: usize = 1_048_576;
+pub const MAX_FRAME_BODY_BYTES: usize = dact_core::MAX_FRAME_BYTES;
 pub const MAX_JSON_DEPTH: usize = 32;
+pub const MAX_PAYLOAD_PROPERTIES: usize = 128;
 
 const DUPLICATE_KEY_MARKER: &str = "__DACT_DUPLICATE_KEY_HEX__";
 const EXCESSIVE_DEPTH_MARKER: &str = "__DACT_EXCESSIVE_JSON_DEPTH__";
@@ -34,6 +36,12 @@ impl fmt::Display for FrameError {
 }
 
 impl std::error::Error for FrameError {}
+
+impl From<FrameError> for DactError {
+    fn from(value: FrameError) -> Self {
+        Self::InvalidProtocol(value.to_string())
+    }
+}
 
 struct StrictValueSeed {
     depth: usize,
@@ -118,7 +126,7 @@ impl<'de> Visitor<'de> for StrictValueVisitor {
             return Err(serde::de::Error::custom(EXCESSIVE_DEPTH_MARKER));
         }
 
-        let mut values = serde_json::Map::new();
+        let mut values = Map::new();
         let mut seen = HashSet::new();
         while let Some(key) = map.next_key::<String>()? {
             if !seen.insert(key.clone()) {
@@ -147,12 +155,14 @@ fn encode_hex(bytes: &[u8]) -> String {
 }
 
 fn decode_hex(value: &str) -> Option<Vec<u8>> {
-    if value.len() % 2 != 0 {
+    if !value.len().is_multiple_of(2) {
         return None;
     }
     value
         .as_bytes()
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|pair| {
             let high = (pair[0] as char).to_digit(16)? as u8;
             let low = (pair[1] as char).to_digit(16)? as u8;
@@ -184,7 +194,8 @@ fn classify_json_error(error: serde_json::Error) -> FrameError {
     FrameError::InvalidJson(message)
 }
 
-fn parse_json_strict(body: &[u8]) -> Result<Value, FrameError> {
+/// Validate UTF-8, nesting depth, duplicate keys, and trailing JSON tokens.
+pub fn parse_json_strict(body: &[u8]) -> Result<Value, FrameError> {
     std::str::from_utf8(body).map_err(|_| FrameError::InvalidUtf8)?;
     let mut deserializer = serde_json::Deserializer::from_slice(body);
     let value = StrictValueSeed { depth: 0 }
@@ -196,13 +207,9 @@ fn parse_json_strict(body: &[u8]) -> Result<Value, FrameError> {
     Ok(value)
 }
 
-/// Decode exactly one uint32-big-endian-length-prefixed JSON body.
-pub fn decode_frame(frame: &[u8]) -> Result<Value, FrameError> {
-    if frame.len() < 4 {
-        return Err(FrameError::MissingPrefix);
-    }
-
-    let declared = u32::from_be_bytes([frame[0], frame[1], frame[2], frame[3]]) as usize;
+/// Decode and bound-check a 4-byte unsigned big-endian frame prefix prior to body allocation.
+pub fn decode_length(prefix: [u8; 4]) -> Result<usize, FrameError> {
+    let declared = u32::from_be_bytes(prefix) as usize;
     if declared == 0 {
         return Err(FrameError::ZeroLength);
     }
@@ -212,7 +219,15 @@ pub fn decode_frame(frame: &[u8]) -> Result<Value, FrameError> {
             maximum: MAX_FRAME_BODY_BYTES,
         });
     }
+    Ok(declared)
+}
 
+/// Decode one uint32-big-endian-length-prefixed JSON body.
+pub fn decode_frame(frame: &[u8]) -> Result<Value, FrameError> {
+    if frame.len() < 4 {
+        return Err(FrameError::MissingPrefix);
+    }
+    let declared = decode_length([frame[0], frame[1], frame[2], frame[3]])?;
     let expected = 4usize.checked_add(declared).ok_or(FrameError::Oversized {
         declared,
         maximum: MAX_FRAME_BODY_BYTES,
@@ -254,6 +269,233 @@ pub fn encode_frame(body: &[u8]) -> Result<Vec<u8>, FrameError> {
     output.extend_from_slice(&length.to_be_bytes());
     output.extend_from_slice(body);
     Ok(output)
+}
+
+/// Registered DACT v0.6 protocol message types matching `dact-envelope-v0.6.schema.json`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum MessageType {
+    Hello,
+    AuthResult,
+    CapabilityExchange,
+    SessionEstablished,
+    Ping,
+    Pong,
+    Close,
+    Error,
+    Data,
+    TopologyPropose,
+    TopologyCounterPropose,
+    TopologyVote,
+    TopologyCommit,
+    TopologyAbort,
+    TopologyAdopted,
+    TopologyResync,
+    EmergencyLocalAction,
+    EmergencySharedPropose,
+}
+
+/// Canonical DACT protocol envelope matching `schemas/protocol/dact-envelope-v0.6.schema.json`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Envelope {
+    pub protocol_version: String,
+    pub message_id: Uuid,
+    pub message_type: MessageType,
+    pub sent_at_unix_ms: u64,
+    pub session_id: Option<Uuid>,
+    #[serde(default)]
+    pub correlation_id: Option<Uuid>,
+    pub payload: Map<String, Value>,
+}
+
+impl Envelope {
+    /// Construct a new envelope for protocol `0.5`.
+    pub fn new(
+        message_type: MessageType,
+        sent_at_unix_ms: u64,
+        session_id: Option<SessionId>,
+        correlation_id: Option<CorrelationId>,
+        payload: Map<String, Value>,
+    ) -> Self {
+        Self {
+            protocol_version: PROTOCOL_VERSION.to_owned(),
+            message_id: MessageId::new().0,
+            message_type,
+            sent_at_unix_ms,
+            session_id: session_id.map(|s| s.0),
+            correlation_id: correlation_id.map(|c| c.0),
+            payload,
+        }
+    }
+
+    /// Construct an envelope from a serializable payload struct.
+    pub fn from_payload<T: Serialize>(
+        message_type: MessageType,
+        sent_at_unix_ms: u64,
+        session_id: Option<SessionId>,
+        correlation_id: Option<CorrelationId>,
+        payload: &T,
+    ) -> Result<Self, DactError> {
+        let value =
+            serde_json::to_value(payload).map_err(|e| DactError::InvalidProtocol(e.to_string()))?;
+        let map = value.as_object().cloned().ok_or_else(|| {
+            DactError::InvalidProtocol("payload must serialize to JSON object".into())
+        })?;
+        let env = Self::new(
+            message_type,
+            sent_at_unix_ms,
+            session_id,
+            correlation_id,
+            map,
+        );
+        env.validate()?;
+        Ok(env)
+    }
+
+    /// Parse typed payload from `self.payload`.
+    pub fn parse_payload<T: for<'de> Deserialize<'de>>(&self) -> Result<T, DactError> {
+        serde_json::from_value(Value::Object(self.payload.clone()))
+            .map_err(|e| DactError::InvalidProtocol(format!("invalid payload shape: {e}")))
+    }
+
+    /// Validate schema constraints (protocol version and payload property count cap).
+    pub fn validate(&self) -> Result<(), DactError> {
+        if self.protocol_version != PROTOCOL_VERSION {
+            return Err(DactError::Unsupported(format!(
+                "unsupported protocol_version {}",
+                self.protocol_version
+            )));
+        }
+        if self.payload.len() > MAX_PAYLOAD_PROPERTIES {
+            return Err(DactError::InvalidProtocol(format!(
+                "payload properties {} exceed maximum {}",
+                self.payload.len(),
+                MAX_PAYLOAD_PROPERTIES
+            )));
+        }
+        Ok(())
+    }
+}
+
+/// Strictly parse and validate a complete length-prefixed JSON body as a canonical DACT `Envelope`.
+pub fn parse_envelope_body(body: &[u8]) -> Result<Envelope, DactError> {
+    if body.is_empty() || body.len() > MAX_FRAME_BODY_BYTES {
+        return Err(DactError::InvalidProtocol(
+            "frame body outside bounds".into(),
+        ));
+    }
+    let val = parse_json_strict(body)?;
+    if !val.is_object() {
+        return Err(DactError::InvalidProtocol(
+            "top-level envelope JSON must be an object".into(),
+        ));
+    }
+    let envelope: Envelope = serde_json::from_value(val)
+        .map_err(|e| DactError::InvalidProtocol(format!("envelope schema error: {e}")))?;
+    envelope.validate()?;
+    Ok(envelope)
+}
+
+/// Decode a complete length-prefixed frame into a validated `Envelope`.
+pub fn decode_envelope_frame(frame: &[u8]) -> Result<Envelope, DactError> {
+    if frame.len() < 4 {
+        return Err(FrameError::MissingPrefix.into());
+    }
+    let declared = decode_length([frame[0], frame[1], frame[2], frame[3]])?;
+    let expected = 4usize
+        .checked_add(declared)
+        .ok_or_else(|| DactError::InvalidProtocol("frame length overflow".into()))?;
+    if frame.len() < expected {
+        return Err(FrameError::Truncated {
+            declared,
+            available: frame.len().saturating_sub(4),
+        }
+        .into());
+    }
+    if frame.len() > expected {
+        return Err(FrameError::TrailingBytes {
+            expected,
+            actual: frame.len(),
+        }
+        .into());
+    }
+    parse_envelope_body(&frame[4..])
+}
+
+/// Encode a validated `Envelope` into JSON bytes (without the 4-byte length prefix).
+pub fn encode_envelope_body(envelope: &Envelope) -> Result<Vec<u8>, DactError> {
+    envelope.validate()?;
+    let bytes =
+        serde_json::to_vec(envelope).map_err(|e| DactError::InvalidProtocol(e.to_string()))?;
+    if bytes.len() > MAX_FRAME_BODY_BYTES {
+        return Err(DactError::InvalidProtocol(
+            "encoded envelope exceeds 1 MiB".into(),
+        ));
+    }
+    Ok(bytes)
+}
+
+/// Encode a validated `Envelope` with the 4-byte unsigned big-endian prefix.
+pub fn encode_envelope_frame(envelope: &Envelope) -> Result<Vec<u8>, DactError> {
+    let body = encode_envelope_body(envelope)?;
+    Ok(encode_frame(&body)?)
+}
+
+/// Bounded application DATA payload encoded strictly with standard base64 (`encoding: "base64"`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DataPayload {
+    pub encoding: String,
+    pub content_type: String,
+    pub data_b64: String,
+}
+
+/// Conservative raw payload cap leaving envelope JSON overhead inside 1 MiB.
+pub const MAX_RAW_DATA_BYTES: usize = 700_000;
+
+impl DataPayload {
+    pub fn from_bytes(content_type: impl Into<String>, raw: &[u8]) -> Result<Self, DactError> {
+        if raw.len() > MAX_RAW_DATA_BYTES {
+            return Err(DactError::CapacityExceeded(format!(
+                "DATA raw payload {} exceeds cap {}",
+                raw.len(),
+                MAX_RAW_DATA_BYTES
+            )));
+        }
+        let encoded = base64::engine::general_purpose::STANDARD.encode(raw);
+        Ok(Self {
+            encoding: "base64".to_owned(),
+            content_type: content_type.into(),
+            data_b64: encoded,
+        })
+    }
+
+    pub fn decode_bytes(&self) -> Result<Vec<u8>, DactError> {
+        if self.encoding != "base64" {
+            return Err(DactError::Unsupported(format!(
+                "unsupported DATA encoding {}",
+                self.encoding
+            )));
+        }
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(self.data_b64.as_bytes())
+            .map_err(|_| DactError::InvalidProtocol("invalid base64 DATA payload".into()))?;
+        if bytes.len() > MAX_RAW_DATA_BYTES {
+            return Err(DactError::CapacityExceeded(
+                "decoded DATA payload exceeds cap".into(),
+            ));
+        }
+        Ok(bytes)
+    }
+}
+
+/// Structured peer-facing protocol ERROR payload (never includes secrets or key material).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ErrorPayload {
+    pub code: String,
+    pub detail: String,
 }
 
 #[cfg(test)]
@@ -345,6 +587,17 @@ mod tests {
     }
 
     #[test]
+    fn rejects_empty_containers_at_33_nesting() {
+        let body = nested_arrays(MAX_JSON_DEPTH + 1, "");
+        assert!(matches!(
+            decode_frame(&frame(&body)),
+            Err(FrameError::ExcessiveDepth {
+                maximum: MAX_JSON_DEPTH
+            })
+        ));
+    }
+
+    #[test]
     fn accepts_nesting_at_exactly_32_containers() {
         let body = nested_arrays(MAX_JSON_DEPTH, "0");
         assert!(decode_frame(&frame(&body)).is_ok());
@@ -356,7 +609,6 @@ mod tests {
         let padding_len = MAX_FRAME_BODY_BYTES - prefix.len();
         let mut body = Vec::with_capacity(MAX_FRAME_BODY_BYTES);
         body.extend_from_slice(br#"{"x":""}"#);
-        // Insert padding inside the string value without changing JSON validity.
         body.splice(6..6, std::iter::repeat_n(b'a', padding_len));
         assert_eq!(body.len(), MAX_FRAME_BODY_BYTES);
         assert!(decode_frame(&frame(&body)).is_ok());
@@ -375,5 +627,53 @@ mod tests {
             encode_frame(b"{"),
             Err(FrameError::InvalidJson(_))
         ));
+    }
+
+    #[test]
+    fn envelope_round_trip_and_schema_rejection() {
+        let sid = SessionId::new();
+        let data = DataPayload::from_bytes("application/octet-stream", b"hello-dact").unwrap();
+        let env =
+            Envelope::from_payload(MessageType::Data, 1_700_000_000_000, Some(sid), None, &data)
+                .unwrap();
+        let wire = encode_envelope_frame(&env).unwrap();
+        let decoded = decode_envelope_frame(&wire).unwrap();
+        assert_eq!(decoded, env);
+        let recovered: DataPayload = decoded.parse_payload().unwrap();
+        assert_eq!(recovered.decode_bytes().unwrap(), b"hello-dact");
+
+        // Reject top-level non-object JSON
+        assert!(parse_envelope_body(b"[1,2,3]").is_err());
+
+        // Reject unknown fields
+        let unknown_field = serde_json::json!({
+            "protocol_version": "0.5",
+            "message_id": Uuid::new_v4(),
+            "message_type": "PING",
+            "sent_at_unix_ms": 10,
+            "session_id": null,
+            "extra_forbidden": true,
+            "payload": {}
+        });
+        assert!(parse_envelope_body(unknown_field.to_string().as_bytes()).is_err());
+
+        // Reject unknown message_type
+        let bad_type = serde_json::json!({
+            "protocol_version": "0.5",
+            "message_id": Uuid::new_v4(),
+            "message_type": "ARBITRARY_EXEC",
+            "sent_at_unix_ms": 10,
+            "session_id": null,
+            "payload": {}
+        });
+        assert!(parse_envelope_body(bad_type.to_string().as_bytes()).is_err());
+
+        // Reject payload > 128 properties
+        let mut big_map = Map::new();
+        for i in 0..=MAX_PAYLOAD_PROPERTIES {
+            big_map.insert(format!("k{i}"), Value::Bool(true));
+        }
+        let big_env = Envelope::new(MessageType::Ping, 1, None, None, big_map);
+        assert!(big_env.validate().is_err());
     }
 }

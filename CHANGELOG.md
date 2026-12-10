@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0-poc (Pass 1 & Pass 2 Remediation — 2026-12-10)
+- Implemented 15 active v0.6.0 PoC crates (`dact-core`, `dact-protocol`, `dact-policy`, `dact-security`, `dact-network`, `dact-handshake`, `dact-peer-directory`, `dact-session-manager`, `dact-topology-model`, `dact-topology-consensus`, `dact-topology-runtime`, `dact-intelligence`, `dact-intelligence-rule`, `dact-harness`, `dact-cli`) with `Cargo.lock` committed (`135` dependencies).
+- Pass 1 verified on cross-platform GitHub Actions CI (`ubuntu-latest` + `windows-latest`: `rustfmt`, `clippy -- -D warnings`, 36/36 tests including 3-peer E2E and `mtls_security.rs`, `dact-cli` checks, and `cargo audit` 0 vulnerabilities).
+- Pass 2 security & isolation remediation:
+  - Fixed 4 fail-closed authorization/verification gaps in `dact-harness` (`EmergencySharedPropose` local/inbound policy checks, strict coordinator/hash/epoch/quorum verification on `TopologyCommit`, and symmetric `SessionEstablished` contract verification in `accept()`).
+  - Isolated `ConsensusEngine` and `TopologyRuntime` per session/group in `dact-harness` and added `SessionManager::baseline_contract_hash`.
+  - Added 5 negative security, isolation, and wire counter-proposal tests in `crates/dact-harness/tests/security_remediation.rs` (including `MessageType::TopologyCounterPropose` wire handling in `dact-harness`).
+  - Integrated real Rust `dact-cli validate-manifest` checks into `scripts/test_nvidia_advisor.py` and `.github/workflows/ci.yml`.
+- White Paper v0.6.0 & governance normalization:
+  - Registered `reference/DACT_White_Paper_v0.6.0_English_Edition.pdf` (10 December 2026) and created `docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`.
+  - Formally approved `ADR-028`, `ADR-029`, and `ADR-030` (2026-12-10).
+  - Normalized root `LICENSE` to Apache License 2.0 matching `Cargo.toml`.
+  - Synchronized `README.md`, `AGENTS.md`, `PROJECT_STATUS.md`, `CARGO_LOCK_STATUS.md`, `docs/ADR/README.md`, and `docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv`.
+
 ## 0.5.0
 - Accepted ADR-020: Feature-Provided Runtime Adapter with Shared Runtime Governance.
 - Established shared Adapter Lifecycle Contract.

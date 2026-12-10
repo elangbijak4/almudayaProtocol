@@ -1,8 +1,8 @@
 # Almudaya Protocol — DACT (Dynamic Agent Communication Transport)
 
-> **White Paper v0.5 · Waterfall Architecture Scaffolds (`v0.4.0` & `v0.5.0`) · Phase 1 Requirements Audit Bundle**
+> **White Paper v0.6.0 · Active Workspace `v0.6.0-poc` (`feat/dact-v0.6-oneshot`) · Pass 1 CI Verified & Pass 2 Remediated**
 >
-> **Status:** `Waterfall Phase 1 (Requirements Analysis) — NOT YET APPROVED` (`Phases 2–7` blocked)
+> **Status:** `Phases 1–3 Approved · ADR-001..030 Approved · 15 Active PoC Crates Implemented (Pass 2 Awaiting CI) · 13 Scaffold Crates Deferred`
 
 ---
 
@@ -18,7 +18,7 @@ Rather than relying solely on static network configuration or routing every pack
 - **Control Plane / Data Plane Separation:** Agentic planning, intent interpretation, and allowlisted Model Context Protocol (MCP) tools live strictly in the control plane. Packet-level data-plane execution runs natively in Rust with zero LLM inference on packet hot paths.
 - **Scoped Discovery, Agent Peer Directory & Deterministic Handshake:** Scoped UDP multicast/broadcast, mDNS/DNS-SD, or trusted registries record candidate peers as *unverified* in an application-level **Agent Peer Directory** (distinct from OS IP routing tables). Mutual authentication and transcript-bound profile negotiation over TLS 1.3 / QUIC must reach `READY` / `ESTABLISHED` before protected payload transfer.
 - **Consensus-Driven Dynamic Agentic Network Topology:** Logical overlay topologies ($G = (V, E, A)$) are coordinated through explicit separation of **Topology Selection (`DACT-TSE`)**, **Topology Consensus (`DACT-TCE`)**, deterministic policy/graph safety validation, and staged **Topology Morphing (`DACT-TMR`)** with rollback.
-- **AOCS, `FITUR.md` Feature Packs & DACT Service Runtime (DSR):** The **Agent Operational & Capability System (AOCS)** indexes [`OPERASI.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/operational/OPERASI.md) and progressively loads Feature Packs whose human-readable entrypoint is [`FITUR.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/FEATURE_PACK_AND_FITUR_SPEC.md). Strict **Knowledge–Execution–Governance Separation** ensures Markdown knowledge never executes code or grants permissions. Under accepted [`ADR-020`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md), Feature Packs may declare runtime adapter bindings governed by AOCS resolution, DSR's shared [`ADAPTER_LIFECYCLE_CONTRACT.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADAPTER_LIFECYCLE_CONTRACT.md), and authoritative Harness policy, supporting **Dynamic Feature Composition (DFC)** without hard-coding a closed service catalogue into DACT Core.
+- **AOCS, `FITUR.md` Feature Packs & DACT Service Runtime (DSR):** The **Agent Operational & Capability System (AOCS)** indexes [`OPERASI.md`](operational/OPERASI.md) and progressively loads Feature Packs whose human-readable entrypoint is [`FITUR.md`](docs/FEATURE_PACK_AND_FITUR_SPEC.md). Strict **Knowledge–Execution–Governance Separation** ensures Markdown knowledge never executes code or grants permissions. Under accepted [`ADR-020`](docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md), Feature Packs may declare runtime adapter bindings governed by AOCS resolution, DSR's shared [`ADAPTER_LIFECYCLE_CONTRACT.md`](docs/ADAPTER_LIFECYCLE_CONTRACT.md), and authoritative Harness policy, supporting **Dynamic Feature Composition (DFC)** without hard-coding a closed service catalogue into DACT Core.
 - **Role Symmetry & Many-to-Many Session Isolation:** Every conforming Harness exposes both connector and listener capabilities, keeping `Initiator/Responder`, `Client/Service Provider`, and `Sender/Receiver` as distinct contextual roles across independent concurrent inbound ($N$) and outbound ($M$) sessions with admission control, quotas, and backpressure.
 - **Ephemeral Communication Runtime (ECR) & Safe Fingerprints (`CF` / `DTF`):** Session-specific profile compositions run in a bounded lifecycle and are sanitized on close, retaining secret-free **Communication Fingerprints (CF)** and **Dynamic Topology Fingerprints (DTF)** for audit and revalidated reconstruction.
 
@@ -36,7 +36,7 @@ Modern computer networking is often caught between two extremes:
 - **Operate Symmetrically and Many-to-Many:** Every conforming Harness can initiate outbound sessions ($M$) and accept inbound sessions ($N$) concurrently without locking nodes into permanent client-only or server-only roles, while maintaining strict per-session isolation.
 - **Negotiate Communication Profiles from Intent & Context:** Instead of relying solely on fixed parameters, endpoints perform scoped discovery, authenticate over established secure channels, exchange capability contracts and intent, and deterministically compose session profiles executed on a native Rust data plane with zero LLM inference in packet hot paths.
 - **Shape and Morph Overlay Topologies Collectively:** Participating Harnesses can evaluate network observations and message criticality to select, coordinate, and incrementally morph logical overlay structures ($G = (V, E, A)$) with pre-verification and rollback safety—without mutating underlying physical routers or host firewalls in the baseline.
-- **Acquire and Compose Capabilities Without Modifying Core:** Rather than hard-coding web, mail, proxy, or load-balancing servers inside DACT Core, the Harness progressively loads declarative operational knowledge ([`OPERASI.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/operational/OPERASI.md) and `FITUR.md` Feature Packs), resolves validated runtime bindings through the generic **DACT Service Runtime (DSR)**, and composes multi-feature workflows (**DFC**).
+- **Acquire and Compose Capabilities Without Modifying Core:** Rather than hard-coding web, mail, proxy, or load-balancing servers inside DACT Core, the Harness progressively loads declarative operational knowledge ([`OPERASI.md`](operational/OPERASI.md) and `FITUR.md` Feature Packs), resolves validated runtime bindings through the generic **DACT Service Runtime (DSR)**, and composes multi-feature workflows (**DFC**).
 - **Treat AI as an Optional, Constrained Advisor:** Intelligence backends (cloud APIs, model routers, local small models, multimodal models, or deterministic rule engines) are pluggable co-pilots. Core communication continues deterministically if AI services are unavailable, and every security-sensitive decision remains enforced by an authoritative deterministic **Policy Engine**.
 - **Remain Ephemeral Yet Reproducible:** Temporary session modules and sensitive runtime states are cleaned up after session termination, while non-secret **Communication Fingerprints (`CF`)** and **Dynamic Topology Fingerprints (`DTF`)** preserve provenance and configuration recipes for audited, revalidation-gated reconstruction.
 
@@ -82,11 +82,11 @@ To keep implementation tractable and empirically testable across DACT's broad de
 
 ## Ringkasan Proyek (Bahasa Indonesia)
 
-Repositori ini berisi makalah konseptual **DACT (Dynamic Agent Communication Transport) v0.5** beserta kerangka kerja (*scaffold*) implementasi PoC berbasis **Rust** yang disusun menggunakan metodologi **Waterfall** secara bertahap dan teraudit.
+Repositori ini berisi makalah konseptual & **White Paper DACT (Dynamic Agent Communication Transport) v0.6.0** (`reference/DACT_White_Paper_v0.6.0_English_Edition.pdf`, 10 Desember 2026; beserta edisi historis v0.5) dan workspace **Rust `v0.6.0-poc`** yang dikembangkan dengan metode **One-Shot Complete Scaffold + Evidence-Based Refinement**.
 
-Proyek ini merancang **Agent Harness** yang simetris secara peran, mendukung komunikasi *many-to-many* terisolasi, orkestrasi topologi *overlay* berbasis konsensus, pemuatan pengetahuan operasional secara progresif melalui **AOCS** dan **`FITUR.md`**, serta runtime layanan generik (**DSR**) dengan pemisahan tegas antara **Pengetahuan (*Knowledge*)**, **Eksekusi (*Execution*)**, dan **Tata Kelola Kebijakan (*Governance*)**.
+Proyek ini membangun **Agent Harness** yang simetris secara peran, mendukung komunikasi *many-to-many* terisolasi melalui TLS 1.3 mTLS, orkestrasi topologi *overlay* berbasis konsensus koordinator deterministik (*crash/omission model*, non-BFT), pemuatan pengetahuan operasional secara progresif melalui **AOCS** dan **`FITUR.md`**, serta runtime layanan generik (**DSR**) dengan pemisahan tegas antara **Pengetahuan (*Knowledge*)**, **Eksekusi (*Execution*)**, dan **Tata Kelola Kebijakan (*Governance*)**.
 
-Saat ini proyek masih berada pada **Fase 1 (*Requirements Analysis — NOT YET APPROVED*)**: seluruh komponen Rust masih berupa *crate skeleton* dan kontrak arsitektural sebelum memasuki fase desain rinci dan implementasi.
+Status saat ini pada branch `feat/dact-v0.6-oneshot`: **Fase 1–3 dan ADR-001..030 telah disetujui**; **15 crate inti PoC v0.6.0** telah diimplementasikan dan terverifikasi pada **Pass 1** di GitHub Actions CI (`ubuntu-latest` & `windows-latest`, 36/36 test + `cargo audit`), serta telah diperkuat dengan **remediasi Pass 2** (perbaikan *fail-closed* otorisasi, isolasi grup sesi, jembatan validasi `dact-cli` pada skrip penasihat, penyelarasan lisensi `Apache-2.0`, dan sinkronisasi dokumen yang menunggu verifikasi CI Pass 2). Sementara itu, **13 crate scaffold** lainnya (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, dll.) tetap ditangguhkan (*deferred*) di luar lingkup PoC awal.
 
 ---
 
@@ -94,48 +94,55 @@ Saat ini proyek masih berada pada **Fase 1 (*Requirements Analysis — NOT YET A
 
 ```text
 almudayaProtocol/
-├── DACT_White_Paper_English_Publication_Edition_v0.5.pdf        # Authoritative consolidated v0.5 baseline (29 pp., EN)
+├── Cargo.toml / Cargo.lock                                         # 28-crate Rust workspace (v0.6.0-poc, Rust 1.100.1)
+├── crates/                                                         # 15 active v0.6.0 PoC crates + 13 deferred scaffold crates
+├── docs/                                                           # SRS v0.5.1, SAD v0.5.1, ADR-001..030, Phase 3/4 & verification
+├── operational/                                                    # OPERASI.md + 10 non-executable illustrative Feature Packs
+├── schemas/                                                        # Envelope, topology manifest, config, & Feature Pack JSON schemas
+├── scripts/                                                        # Advisor evaluation & helper scripts
+├── .github/workflows/                                              # Cross-platform CI (lint, test, CLI, cargo audit)
+├── reference/                                                      # White Paper v0.6.0 (active) & prior v0.3–v0.5 baselines
+├── DACT_White_Paper_English_Publication_Edition_v0.5.pdf           # Prior consolidated v0.5 baseline (29 pp., EN)
 ├── DACT_White_Paper_Conceptual_and_Technical_Architecture_v0.5.pdf # Evolutionary edition v0.1–v0.5 (47 pp., ID + EN)
-├── AUDIT/                                                         # Latest active baseline (v0.5.0) & Phase 1 audit bundle
-│   ├── DACT_PoC_Waterfall_Scaffold_v0.5.0/                        # Active 28-crate Rust workspace & Waterfall spec scaffold
-│   ├── DACT_Requirements_Audit_WhitePaper_v0.5_Scaffold_v0.5.0.md # 38-area requirements traceability audit
-│   └── DACT_Audit_Findings_Register_v0.5.0.md                     # 15 open audit findings (AUD-01..AUD-15)
-├── DACT_PoC_Waterfall_Scaffold_v0.4.0/                            # Prior Waterfall scaffold snapshot (evolutionary reference)
-├── LICENSE                                                        # MIT License (root repository)
-└── README.md                                                      # Repository overview and navigation guide
+├── IMPLEMENTATION_REPORT.md                                        # Verified Pass 1 implementation & traceability report
+├── PROJECT_STATUS.md                                               # Authoritative phase, gate & remediation status
+├── AGENTS.md                                                       # Coding agent rules & architectural invariants
+└── LICENSE                                                         # Apache License 2.0
 ```
 
 | Artifact | Purpose & Scope |
 |---|---|
-| [`DACT_White_Paper_English_Publication_Edition_v0.5.pdf`](DACT_White_Paper_English_Publication_Edition_v0.5.pdf) | Authoritative English publication edition consolidating DACT v0.1–v0.5 (Chapters 1–29). |
-| [`DACT_White_Paper_Conceptual_and_Technical_Architecture_v0.5.pdf`](DACT_White_Paper_Conceptual_and_Technical_Architecture_v0.5.pdf) | Full evolutionary edition preserving v0.1–v0.4 Indonesian chapters alongside v0.5 English supplementary chapters (Chapters 25–29). |
-| [`AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/README.md) | **Active working scaffold** updating the 28-crate Rust workspace to `0.5.0`, incorporating accepted [`ADR-020`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md), [`ADAPTER_LIFECYCLE_CONTRACT.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADAPTER_LIFECYCLE_CONTRACT.md), AOCS/DSR module boundaries, and [`PHASE_01_GATE_REVIEW.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/PHASE_01_GATE_REVIEW.md). |
-| [`AUDIT/DACT_Requirements_Audit_WhitePaper_v0.5_Scaffold_v0.5.0.md`](AUDIT/DACT_Requirements_Audit_WhitePaper_v0.5_Scaffold_v0.5.0.md) | Comprehensive requirements traceability audit across 38 requirement areas (`BASE-01`–`PERF-01`) and White Paper v0.5 Chapters 25–29 (`RSA`, `M2M`, `FEAT`, `SRV`, `DFC`). |
-| [`AUDIT/DACT_Audit_Findings_Register_v0.5.0.md`](AUDIT/DACT_Audit_Findings_Register_v0.5.0.md) | Register of 15 open Phase 1 findings (`AUD-01`–`AUD-15`) covering SRS baseline drift, traceability gaps, identity provisioning, wire/stream contracts, ECR/JIT isolation, and schema alignment. |
-| [`DACT_PoC_Waterfall_Scaffold_v0.4.0/`](DACT_PoC_Waterfall_Scaffold_v0.4.0/README.md) | Prior `0.4.0` scaffold snapshot retained for audit comparison and traceability. |
+| [`reference/DACT_White_Paper_v0.6.0_English_Edition.pdf`](reference/DACT_White_Paper_v0.6.0_English_Edition.pdf) | **Active White Paper v0.6.0** (10 December 2026) — Revised Conceptual & Technical Architecture aligned with One-Shot v0.6.0. |
+| [`docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`](docs/WP_v0.6.0_TO_CODE_CROSSWALK.md) | Authoritative mapping between White Paper v0.6.0 / conceptual paper terminology and canonical `v0.6.0-poc` wire schemas & crates. |
+| [`DACT_White_Paper_English_Publication_Edition_v0.5.pdf`](DACT_White_Paper_English_Publication_Edition_v0.5.pdf) | Prior consolidated English publication edition (v0.1–v0.5). |
+| [`Cargo.toml`](Cargo.toml) & [`Cargo.lock`](Cargo.lock) | Active 28-crate Rust workspace (`0.6.0-poc`, 15 active PoC crates + 13 deferred scaffold crates). |
+| [`IMPLEMENTATION_REPORT.md`](IMPLEMENTATION_REPORT.md) | Pass 1 bounded vertical-slice implementation report mapped to `DACT-001`–`DACT-026` and `AC-01`–`AC-24`. |
+| [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) | Step-by-step Pass 1 cross-platform CI, `dact-cli`, E2E, `cargo audit`, and NVIDIA advisor evidence. |
+| [`docs/SRS_v0.5.1.md`](docs/SRS_v0.5.1.md) & [`docs/SAD_v0.5.1.md`](docs/SAD_v0.5.1.md) | Active requirements baseline and software architecture description. |
+| [`docs/ADR/README.md`](docs/ADR/README.md) | Index of approved Architectural Decision Records (`ADR-021`–`ADR-030`). |
 
 ---
 
-## Project Status, Waterfall Gate & Claim Boundaries
+## Project Status, Phase Gates & Claim Boundaries
 
-- **Current Phase Gate:** **Phase 1 — Requirements Analysis (`NOT YET APPROVED`)**. Phases 2–7 (*System Architecture*, *Detailed Design*, *Implementation*, *Integration Testing*, *System Testing & Audit*, and *Release*) remain blocked pending closure of `AUD-01`–`AUD-15` (including an `SRS v0.5.1` baseline and complete traceability matrix) and explicit project-owner sign-off. See [`AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/PROJECT_STATUS.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/PROJECT_STATUS.md) and [`PHASE_01_GATE_REVIEW.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/PHASE_01_GATE_REVIEW.md).
-- **Non-Implementation Boundary:** Both scaffolds contain documentation, schemas, operational examples, and minimal Rust crate skeletons/placeholders (`28` workspace crates in [`Cargo.toml`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/Cargo.toml))—**not** a functioning DACT protocol implementation.
-- **Verification Limits:** Cargo compilation, unit/integration tests, load tests, security tests, and interoperability checks are **NOT VERIFIED** in these scaffolds.
-- **Security & Non-Execution Limits:** Sample Feature Packs (`FITUR.md` / `feature.json`) are unsigned, documentation-only examples. No remote pack installation, arbitrary native code execution, custom cryptography, or autonomous firewall/router mutation is implemented.
+- **Active Baseline & Phase Status:** **`v0.6.0-poc`** (`feat/dact-v0.6-oneshot`). Phases 1–3 and `ADR-001`–`ADR-030` are **Approved**. Pass 1 (15 active crates, 36/36 tests, `cargo audit` 0 vulnerabilities) passed cross-platform GitHub Actions CI; Pass 2 security, per-group isolation, CLI bridge, license, and governance remediations are applied locally and pending Pass 2 CI verification. See [`PROJECT_STATUS.md`](PROJECT_STATUS.md) and [`docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv`](docs/phase4/PHASE_4_GATE_REGISTER_v0.5.1.csv).
+- **Deferred Scope Boundary:** `13` of the `28` workspace crates (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, `dact-ecr`, `dact-fingerprint`, `dact-jit`, `dact-mcp`, `dact-negotiation`, `dact-overlay`, `dact-storage`, `dact-daemon`, `dact-topology-fingerprint`, `dact-topology-selection`) remain explicitly deferred architecture scaffolds with zero runtime claims.
+- **Fault Model & Security Limits:** The PoC implements a **crash/omission fault model** with a deterministic session coordinator (`ADR-030`). It **does NOT claim** Byzantine Fault Tolerance (BFT), production readiness, anonymity/Tor routing, continuous fuzzing completion (`G4-05` remains `PARTIAL`), or physical OS firewall/routing-table mutation.
+- **Non-Execution Limits for Feature Packs:** Sample Feature Packs (`FITUR.md` / `feature.json`) under [`operational/`](operational/OPERASI.md) remain unsigned, documentation-only examples. No remote pack installation or arbitrary native code execution is implemented.
 
 ---
 
 ## Recommended Reading Order
 
-1. [`DACT_White_Paper_English_Publication_Edition_v0.5.pdf`](DACT_White_Paper_English_Publication_Edition_v0.5.pdf) — Understand the consolidated conceptual and technical architecture.
-2. [`AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/AGENTS.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/AGENTS.md) & [`PROJECT_STATUS.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/PROJECT_STATUS.md) — Review development constraints, security invariants, and phase gates.
-3. [`AUDIT/DACT_Requirements_Audit_WhitePaper_v0.5_Scaffold_v0.5.0.md`](AUDIT/DACT_Requirements_Audit_WhitePaper_v0.5_Scaffold_v0.5.0.md) & [`AUDIT/DACT_Audit_Findings_Register_v0.5.0.md`](AUDIT/DACT_Audit_Findings_Register_v0.5.0.md) — Review open gaps (`AUD-01`–`AUD-15`) and Phase 1 exit criteria (`SRS v0.5.1`).
-4. [`AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md) & [`ADAPTER_LIFECYCLE_CONTRACT.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/ADAPTER_LIFECYCLE_CONTRACT.md) — Understand the latest accepted adapter governance boundary.
-5. [`AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/PHASE_01_GATE_REVIEW.md`](AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/docs/PHASE_01_GATE_REVIEW.md) — Check the exact closure checklist required before Phase 1 approval.
+1. [`reference/DACT_White_Paper_v0.6.0_English_Edition.pdf`](reference/DACT_White_Paper_v0.6.0_English_Edition.pdf) & [`docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`](docs/WP_v0.6.0_TO_CODE_CROSSWALK.md) — Understand the active v0.6.0 conceptual/technical architecture and its exact mapping to PoC wire schemas and crates.
+2. [`AGENTS.md`](AGENTS.md) & [`PROJECT_STATUS.md`](PROJECT_STATUS.md) — Review development constraints, security invariants, and current phase/gate status.
+3. [`docs/SRS_v0.5.1.md`](docs/SRS_v0.5.1.md), [`docs/SAD_v0.5.1.md`](docs/SAD_v0.5.1.md) & [`docs/ADR/README.md`](docs/ADR/README.md) — Review active requirements, crate architecture, and approved ADRs (`ADR-021`–`ADR-030`).
+4. [`IMPLEMENTATION_REPORT.md`](IMPLEMENTATION_REPORT.md) & [`docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`](docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md) — Review Pass 1 implementation coverage and verified CI evidence.
+5. [`docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md`](docs/ADR/ADR-020-Feature-Provided-Runtime-Adapter.md) & [`docs/ADAPTER_LIFECYCLE_CONTRACT.md`](docs/ADAPTER_LIFECYCLE_CONTRACT.md) — Understand the deferred adapter governance boundary.
 
 ---
 
 ## Authors, Affiliations & License
 
 - **Collective Author / Contributors:** DACT Research and Development Team; Aslan Alwi and collaborating researchers and developers (*Almudaya Research Institute · Almudaya Quantum Labs · Universitas Muhammadiyah Ponorogo*). Institutional affiliations denote project affiliations and do not, by themselves, imply formal institutional endorsement.
-- **License:** The root repository is licensed under the **MIT License** ([`LICENSE`](LICENSE)). Note that the inner Cargo workspace scaffolds (`DACT_PoC_Waterfall_Scaffold_v0.4.0/Cargo.toml` and `AUDIT/DACT_PoC_Waterfall_Scaffold_v0.5.0/Cargo.toml`) currently declare `Apache-2.0` pending Phase 1 configuration normalization.
+- **License:** Uniformly licensed under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE) and [`Cargo.toml`](Cargo.toml)).

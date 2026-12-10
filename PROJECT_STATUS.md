@@ -1,10 +1,10 @@
 # DACT PoC Project Status
 
-- Active baseline: v0.5.1
+- Active baseline: v0.6.0-poc (aligned with `reference/DACT_White_Paper_v0.6.0_English_Edition.pdf`, `docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`, v0.5.1 Waterfall baseline, and `ADR-028..030`)
 - Phase 1: **APPROVED BY PROJECT OWNER — 2026-11-29** (scope deferrals AUD-05 and AUD-06 accepted)
 - Phase 2: **APPROVED BY PROJECT OWNER — 2026-11-29** (ADR-021, ADR-022, ADR-023)
 - Phase 3: **APPROVED BY PROJECT OWNER — 2026-11-30** (ADR-024, ADR-025, Technical Gates accepted)
-- Phase 4: **ADR-026 AND ADR-027 APPROVED BY PROJECT OWNER — 2026-11-30; IMPLEMENTATION READINESS IN PROGRESS**; no network implementation until mandatory technical gates are closed.
+- Phase 4: **ADR-026..030 APPROVED BY PROJECT OWNER (2026-11-30 / 2026-12-10); Pass 1 CI VERIFIED, Pass 2 REMEDIATED (awaiting Pass 2 CI)**; 13 out-of-scope scaffold crates remain deferred.
 
 ## Binding Phase 2 decisions
 1. UDP multicast discovery on configured LAN only; TCP/TLS 1.3 for sessions.
@@ -73,3 +73,19 @@ Documentation/schema structural checks and archive integrity are performed for t
 ## Phase 4 — Manifest Remediation and Executable Test Candidate
 
 Owner authorized remediation and test-suite preparation. Manifest cleanup and executable test sources have been added. Hosted Windows/Linux CI, cargo audit, PKI behavior tests, and fuzzing remain pending. Phase 4 is OPEN; Phase 5 remains BLOCKED.
+
+## v0.6.0-poc Pass 1 Verification & Pass 2 Remediation Update (2026-12-10)
+
+- **Toolchain & Lockfile:** Rust `1.100.1` (`rust-toolchain.toml`, workspace MSRV `1.88`) and committed `Cargo.lock` (`135` crate dependencies) verified via `cargo metadata --locked` and `cargo audit` (0 vulnerabilities in Pass 1 CI).
+- **Formal Approvals & License Normalization:** Project Owner formally approved `ADR-028`, `ADR-029`, and `ADR-030` on `2026-12-10`, and normalized the root `LICENSE` to **Apache License 2.0** matching `Cargo.toml`.
+- **Pass 1 Cross-Platform Verification:** 15 active PoC crates implemented and verified on GitHub Actions CI (`ubuntu-latest` + `windows-latest`: `cargo fmt --check`, `clippy -- -D warnings`, 36/36 tests passing, `dact-cli` positive/negative checks, 3-peer E2E scenario, and `cargo audit`). See `IMPLEMENTATION_REPORT.md` and `docs/verification/TEST_EXECUTION_REPORT_v0.6.0.md`.
+- **Pass 2 Remediation Applied (2026-12-10):**
+  - Fixed 4 fail-closed authorization and verification gaps in `crates/dact-harness/src/lib.rs` (propagate `EmergencySharedPropose` policy denial, separate `EmergencySharedPropose` inbound check, strict coordinator/hash/epoch/quorum validation on `TopologyCommit`, and symmetric `SessionEstablished` contract verification in `accept()`).
+  - Replaced single global `ConsensusEngine` / `TopologyRuntime` state in `Harness` with isolated per-group maps (`consensus_groups` / `topology_runtimes`) and added `SessionManager::baseline_contract_hash`.
+  - Added `MessageType::TopologyCounterPropose` wire handling (`send_counter_proposal` + TLS identity/deadline checks) and 5 negative security, isolation, and counter-proposal integration tests in `crates/dact-harness/tests/security_remediation.rs`.
+  - Registered `reference/DACT_White_Paper_v0.6.0_English_Edition.pdf` (10 December 2026) as active white-paper baseline with `docs/WP_v0.6.0_TO_CODE_CROSSWALK.md`.
+  - Integrated real Rust `dact-cli validate-manifest` checks into `scripts/test_nvidia_advisor.py` and `.github/workflows/ci.yml`.
+- **Pending / Explicitly Deferred:**
+  - **Pass 2 CI execution** (`cargo clippy`, `cargo test` including `security_remediation.rs`, and `CLI STEP 7`) on `ubuntu-latest` and `windows-latest` after push (local Windows Application Control `os error 4551` blocks local compiled `.exe` execution).
+  - **Gate `G4-05` continuous fuzzing** (`cargo-fuzz` harness) and **Gate `G4-04` full CSR enrollment/rotation tooling** remain `PARTIAL` / deferred.
+  - **13 deferred scaffold crates** (`dact-aocs`, `dact-service-runtime`, `dact-discovery`, `dact-ecr`, `dact-fingerprint`, `dact-jit`, `dact-mcp`, `dact-negotiation`, `dact-overlay`, `dact-storage`, `dact-daemon`, `dact-topology-fingerprint`, `dact-topology-selection`) remain unimplemented by scope freeze.
