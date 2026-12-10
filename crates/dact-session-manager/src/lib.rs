@@ -148,6 +148,12 @@ impl SessionManager {
             .map(|r| (r.session_id, r.peer_id, r.role, r.state))
             .collect()
     }
+
+    pub fn baseline_contract_hash(&self, session_id: SessionId) -> Option<&str> {
+        self.sessions
+            .get(&session_id)
+            .map(|r| r.baseline_contract_hash.as_str())
+    }
 }
 
 #[cfg(test)]
@@ -162,9 +168,9 @@ mod tests {
 
         // Fill 3 inbound sessions
         let mut in_ids = Vec::new();
-        for _ in 0..3 {
+        for idx in 0..3 {
             let sid = SessionId::new();
-            mgr.admit_session(sid, peer_a, HandshakeRole::Responder, "c".into())
+            mgr.admit_session(sid, peer_a, HandshakeRole::Responder, format!("c-in-{idx}"))
                 .unwrap();
             in_ids.push(sid);
         }
@@ -180,10 +186,14 @@ mod tests {
         // Outbound quota M=2 remains independent
         let out1 = SessionId::new();
         let out2 = SessionId::new();
-        mgr.admit_session(out1, peer_b, HandshakeRole::Initiator, "c".into())
+        mgr.admit_session(out1, peer_b, HandshakeRole::Initiator, "c-out-1".into())
             .unwrap();
-        mgr.admit_session(out2, peer_b, HandshakeRole::Initiator, "c".into())
+        mgr.admit_session(out2, peer_b, HandshakeRole::Initiator, "c-out-2".into())
             .unwrap();
+        assert_eq!(mgr.baseline_contract_hash(in_ids[0]), Some("c-in-0"));
+        assert_eq!(mgr.baseline_contract_hash(out1), Some("c-out-1"));
+        assert_eq!(mgr.baseline_contract_hash(out2), Some("c-out-2"));
+        assert_eq!(mgr.baseline_contract_hash(SessionId::new()), None);
         assert!(mgr
             .admit_session(
                 SessionId::new(),

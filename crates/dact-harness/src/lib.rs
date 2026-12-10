@@ -23,8 +23,8 @@ use dact_protocol::{DataPayload, Envelope, MessageType};
 use dact_security::TrustBundle;
 use dact_session_manager::SessionManager;
 use dact_topology_consensus::{
-    AdoptionState, ConsensusEngine, CounterProposal, ProposalUrgency, TopologyCommit,
-    TopologyProposal, TopologyVote,
+    select_coordinator, strict_majority, AdoptionState, ConsensusEngine, CounterProposal,
+    ProposalUrgency, TopologyCommit, TopologyProposal, TopologyVote,
 };
 use dact_topology_model::TopologyManifest;
 use dact_topology_runtime::{RuntimeHealth, TopologyRuntime};
@@ -78,8 +78,9 @@ pub struct Harness {
     peer_directory: Arc<Mutex<PeerDirectory>>,
     session_manager: Arc<Mutex<SessionManager>>,
     policy: Arc<Mutex<PolicyEngine>>,
-    consensus: Arc<Mutex<Option<ConsensusEngine>>>,
-    topology_runtime: Arc<Mutex<TopologyRuntime>>,
+    consensus_groups: Arc<Mutex<BTreeMap<SessionId, ConsensusEngine>>>,
+    topology_runtimes: Arc<Mutex<BTreeMap<SessionId, TopologyRuntime>>>,
+    default_topology_group: Arc<Mutex<Option<SessionId>>>,
     planner: DeterministicTopologyPlanner,
     audit: AuditLog,
     tls_handshakes: Arc<AtomicU64>,
@@ -171,8 +172,9 @@ impl Harness {
             peer_directory: Arc::new(Mutex::new(PeerDirectory::new(256))),
             session_manager: Arc::new(Mutex::new(session_manager)),
             policy: Arc::new(Mutex::new(policy)),
-            consensus: Arc::new(Mutex::new(None)),
-            topology_runtime: Arc::new(Mutex::new(TopologyRuntime::new("uninitialized"))),
+            consensus_groups: Arc::new(Mutex::new(BTreeMap::new())),
+            topology_runtimes: Arc::new(Mutex::new(BTreeMap::new())),
+            default_topology_group: Arc::new(Mutex::new(None)),
             planner: DeterministicTopologyPlanner::new(),
             audit,
             tls_handshakes,
@@ -207,28 +209,74 @@ impl Harness {
         self.peer_directory.lock().await.snapshot()
     }
 
+    pub async fn session_baseline_contract_hash(&self, session_id: SessionId) -> Option<String> {
+        self.session_manager
+            .lock()
+            .await
+            .baseline_contract_hash(session_id)
+            .map(str::to_owned)
+    }
+
+    pub async fn active_topology_epoch_for(&self, group_id: SessionId) -> u64 {
+        self.topology_runtimes
+            .lock()
+            .await
+            .get(&group_id)
+            .map(|rt| rt.active_epoch())
+            .unwrap_or(0)
+    }
+
+    pub async fn active_topology_for(&self, group_id: SessionId) -> Option<TopologyManifest> {
+        self.topology_runtimes
+            .lock()
+            .await
+            .get(&group_id)
+            .and_then(|rt| rt.active_topology().cloned())
+    }
+
+    pub async fn topology_health_for(&self, group_id: SessionId) -> RuntimeHealth {
+        self.topology_runtimes
+            .lock()
+            .await
+            .get(&group_id)
+            .map(|rt| rt.health())
+            .unwrap_or(RuntimeHealth::Healthy)
+    }
+
+    pub async fn baseline_contract_hash_for(&self, group_id: SessionId) -> Option<String> {
+        self.topology_runtimes
+            .lock()
+            .await
+            .get(&group_id)
+            .map(|rt| rt.baseline_contract_hash().to_owned())
+    }
+
     pub async fn active_topology_epoch(&self) -> u64 {
-        self.topology_runtime.lock().await.active_epoch()
+        let Some(group_id) = *self.default_topology_group.lock().await else {
+            return 0;
+        };
+        self.active_topology_epoch_for(group_id).await
     }
 
     pub async fn active_topology(&self) -> Option<TopologyManifest> {
-        self.topology_runtime
-            .lock()
-            .await
-            .active_topology()
-            .cloned()
+        let group_id = (*self.default_topology_group.lock().await)?;
+        self.active_topology_for(group_id).await
     }
 
     pub async fn topology_health(&self) -> RuntimeHealth {
-        self.topology_runtime.lock().await.health()
+        let Some(group_id) = *self.default_topology_group.lock().await else {
+            return RuntimeHealth::Healthy;
+        };
+        self.topology_health_for(group_id).await
     }
 
     pub async fn baseline_contract_hash(&self) -> String {
-        self.topology_runtime
-            .lock()
+        let Some(group_id) = *self.default_topology_group.lock().await else {
+            return "uninitialized".to_owned();
+        };
+        self.baseline_contract_hash_for(group_id)
             .await
-            .baseline_contract_hash()
-            .to_owned()
+            .unwrap_or_else(|| "uninitialized".to_owned())
     }
 
     /// Connect outbound to an authenticated peer and run the one-time initial session handshake.
@@ -314,10 +362,11 @@ impl Harness {
             ));
         }
         let est: SessionEstablishedPayload = est_env.parse_payload()?;
-        if est.baseline_contract_hash != contract.contract_hash {
-            return Err(DactError::Validation(
-                "baseline contract hash mismatch".into(),
-            ));
+        if est.session_id != session_id.0
+            || est.baseline_contract_hash != contract.contract_hash
+            || est.negotiated_capabilities != contract.negotiated_capabilities
+        {
+            return Err(DactError::Validation("baseline contract mismatch".into()));
         }
         conn.write_envelope(&build_session_established(&contract)?)
             .await?;
@@ -340,11 +389,15 @@ impl Harness {
             .await
             .insert(session_id, Arc::new(Mutex::new(conn)));
         *self.state.lock().await = HarnessState::SessionActive;
-        // Set baseline contract hash on runtime if first session
+        self.topology_runtimes
+            .lock()
+            .await
+            .entry(session_id)
+            .or_insert_with(|| TopologyRuntime::new(contract.contract_hash.clone()));
         {
-            let mut rt = self.topology_runtime.lock().await;
-            if rt.baseline_contract_hash() == "uninitialized" {
-                *rt = TopologyRuntime::new(contract.contract_hash.clone());
+            let mut def = self.default_topology_group.lock().await;
+            if def.is_none() {
+                *def = Some(session_id);
             }
         }
 
@@ -431,6 +484,15 @@ impl Harness {
                 "expected peer SESSION_ESTABLISHED".into(),
             ));
         }
+        let peer_est_payload: SessionEstablishedPayload = peer_est.parse_payload()?;
+        if peer_est_payload.session_id != session_id.0
+            || peer_est_payload.baseline_contract_hash != contract.contract_hash
+            || peer_est_payload.negotiated_capabilities != contract.negotiated_capabilities
+        {
+            return Err(DactError::Validation(
+                "peer SESSION_ESTABLISHED contract mismatch".into(),
+            ));
+        }
 
         self.protocol_handshakes.fetch_add(1, Ordering::SeqCst);
         self.session_manager.lock().await.admit_session(
@@ -450,10 +512,15 @@ impl Harness {
             .await
             .insert(session_id, Arc::new(Mutex::new(conn)));
         *self.state.lock().await = HarnessState::SessionActive;
+        self.topology_runtimes
+            .lock()
+            .await
+            .entry(session_id)
+            .or_insert_with(|| TopologyRuntime::new(contract.contract_hash.clone()));
         {
-            let mut rt = self.topology_runtime.lock().await;
-            if rt.baseline_contract_hash() == "uninitialized" {
-                *rt = TopologyRuntime::new(contract.contract_hash.clone());
+            let mut def = self.default_topology_group.lock().await;
+            if def.is_none() {
+                *def = Some(session_id);
             }
         }
 
@@ -523,11 +590,54 @@ impl Harness {
                 );
                 self.write_to_session(session_id, &pong).await?;
             }
-            MessageType::TopologyPropose | MessageType::EmergencySharedPropose => {
+            MessageType::TopologyPropose => {
                 self.policy
                     .lock()
                     .await
                     .authorize_peer(peer_id, PolicyOperation::ProposeTopology)?;
+            }
+            MessageType::EmergencySharedPropose => {
+                self.policy
+                    .lock()
+                    .await
+                    .authorize_peer(peer_id, PolicyOperation::EmergencySharedPropose)?;
+            }
+            MessageType::TopologyCounterPropose => {
+                self.policy
+                    .lock()
+                    .await
+                    .authorize_peer(peer_id, PolicyOperation::VoteTopology)?;
+                let cp: CounterProposal = env.parse_payload()?;
+                if cp.proposer_id != peer_id {
+                    return Err(DactError::Unauthorized(
+                        "counter-proposal proposer_id does not match authenticated TLS peer".into(),
+                    ));
+                }
+                let mut groups = self.consensus_groups.lock().await;
+                let engine = groups
+                    .values_mut()
+                    .find(|e| {
+                        e.active_proposal()
+                            .is_some_and(|p| p.proposal_id == cp.parent_proposal_id)
+                    })
+                    .ok_or_else(|| {
+                        DactError::Validation(
+                            "no active proposal matching counter-proposal parent_proposal_id"
+                                .into(),
+                        )
+                    })?;
+                engine.submit_counter_proposal(cp.clone())?;
+                drop(groups);
+                self.record_audit(
+                    AuditSeverity::Info,
+                    "TOPOLOGY_COUNTER_PROPOSAL_RECEIVED",
+                    Some(session_id),
+                    Some(cp.parent_proposal_id),
+                    None,
+                    env.correlation_id.map(CorrelationId),
+                    "OK",
+                    serde_json::Map::new(),
+                );
             }
             MessageType::TopologyVote => {
                 self.policy
@@ -540,9 +650,18 @@ impl Harness {
                         "vote voter_id does not match authenticated TLS peer".into(),
                     ));
                 }
-                if let Some(engine) = self.consensus.lock().await.as_mut() {
-                    engine.record_vote(vote.clone())?;
-                }
+                let mut groups = self.consensus_groups.lock().await;
+                let engine = groups
+                    .values_mut()
+                    .find(|e| {
+                        e.active_proposal()
+                            .is_some_and(|p| p.proposal_id == vote.proposal_id)
+                    })
+                    .ok_or_else(|| {
+                        DactError::Validation("no active proposal matching vote.proposal_id".into())
+                    })?;
+                engine.record_vote(vote.clone())?;
+                drop(groups);
                 self.record_audit(
                     AuditSeverity::Info,
                     "TOPOLOGY_VOTE_RECEIVED",
@@ -556,9 +675,109 @@ impl Harness {
             }
             MessageType::TopologyCommit => {
                 let wire: ConsensusCommitWire = env.parse_payload()?;
+                let group_id = SessionId(wire.manifest.session_id);
+                let session_contract_hash = self
+                    .session_manager
+                    .lock()
+                    .await
+                    .baseline_contract_hash(session_id)
+                    .unwrap_or("uninitialized")
+                    .to_owned();
+                let expected_group_coordinator = self
+                    .consensus_groups
+                    .lock()
+                    .await
+                    .get(&group_id)
+                    .map(|e| e.coordinator_id());
+
                 let policy_guard = self.policy.lock().await;
-                let mut rt = self.topology_runtime.lock().await;
+                policy_guard.authorize_peer(peer_id, PolicyOperation::ProposeTopology)?;
+                wire.manifest.validate(None, None)?;
+
+                if wire.commit.manifest_hash != wire.manifest.manifest_hash {
+                    return Err(DactError::Validation(
+                        "commit manifest_hash does not match manifest".into(),
+                    ));
+                }
+                if wire.commit.new_epoch != wire.manifest.epoch {
+                    return Err(DactError::Validation(
+                        "commit new_epoch does not match manifest epoch".into(),
+                    ));
+                }
+                if wire.commit.previous_epoch.checked_add(1) != Some(wire.commit.new_epoch) {
+                    return Err(DactError::StaleEpoch(
+                        "commit epoch transition must increment by 1".into(),
+                    ));
+                }
+
+                let members = wire.manifest.member_ids();
+                if !members.contains(&self.id()) {
+                    return Err(DactError::Unauthorized(
+                        "local harness is not a member of committed topology".into(),
+                    ));
+                }
+                let expected_coordinator = select_coordinator(&members)
+                    .ok_or_else(|| DactError::Validation("empty manifest member set".into()))?;
+                if peer_id != expected_coordinator {
+                    return Err(DactError::Unauthorized(
+                        "only deterministic coordinator may issue TOPOLOGY_COMMIT".into(),
+                    ));
+                }
+                if let Some(group_coord) = expected_group_coordinator {
+                    if peer_id != group_coord {
+                        return Err(DactError::Unauthorized(
+                            "commit sender does not match group coordinator".into(),
+                        ));
+                    }
+                }
+
+                let expected_quorum = strict_majority(members.len());
+                if wire.commit.quorum_required != expected_quorum {
+                    return Err(DactError::QuorumNotReached(
+                        "commit quorum_required mismatch".into(),
+                    ));
+                }
+                if wire.commit.approval_set.len() < expected_quorum {
+                    return Err(DactError::QuorumNotReached(
+                        "commit approval_set below strict majority".into(),
+                    ));
+                }
+                for voter in &wire.commit.approval_set {
+                    if !members.contains(voter) {
+                        return Err(DactError::Unauthorized(
+                            "commit approval_set contains non-member voter".into(),
+                        ));
+                    }
+                    if policy_guard.is_revoked(*voter) {
+                        return Err(DactError::Unauthorized(
+                            "commit approval_set contains revoked peer".into(),
+                        ));
+                    }
+                }
+
+                let mut runtimes = self.topology_runtimes.lock().await;
+                let rt = runtimes
+                    .entry(group_id)
+                    .or_insert_with(|| TopologyRuntime::new(session_contract_hash));
+                if rt.active_epoch() != wire.commit.previous_epoch {
+                    return Err(DactError::StaleEpoch(format!(
+                        "commit previous_epoch {} != runtime active_epoch {}",
+                        wire.commit.previous_epoch,
+                        rt.active_epoch()
+                    )));
+                }
                 rt.apply_committed_topology(wire.manifest, &policy_guard, |_| Ok(()))?;
+                {
+                    let mut def = self.default_topology_group.lock().await;
+                    let should_switch = match *def {
+                        None => true,
+                        Some(curr) if curr == group_id => false,
+                        Some(curr) => runtimes.get(&curr).is_some_and(|r| r.active_epoch() == 0),
+                    };
+                    if should_switch {
+                        *def = Some(group_id);
+                    }
+                }
                 let adopted = TopologyAdoptionWire {
                     peer_id: self.id().0,
                     epoch: wire.commit.new_epoch,
@@ -572,7 +791,7 @@ impl Harness {
                     Some(CorrelationId(wire.commit.proposal_id.0)),
                     &adopted,
                 )?;
-                drop(rt);
+                drop(runtimes);
                 drop(policy_guard);
                 self.write_to_session(session_id, &ack).await?;
             }
@@ -602,29 +821,53 @@ impl Harness {
     ) -> Result<HarnessId, DactError> {
         let engine = ConsensusEngine::new(coordinator_session, eligible_members)?;
         let coord = engine.coordinator_id();
-        *self.consensus.lock().await = Some(engine);
+        self.consensus_groups
+            .lock()
+            .await
+            .insert(coordinator_session, engine);
+
+        let contract_hash = self
+            .session_manager
+            .lock()
+            .await
+            .baseline_contract_hash(coordinator_session)
+            .unwrap_or("uninitialized")
+            .to_owned();
+        self.topology_runtimes
+            .lock()
+            .await
+            .entry(coordinator_session)
+            .or_insert_with(|| TopologyRuntime::new(contract_hash));
+        *self.default_topology_group.lock().await = Some(coordinator_session);
         Ok(coord)
     }
 
-    /// Synthesize a deterministic topology proposal using the local zero-LLM rule planner
-    /// and open a serialized consensus proposal round.
-    pub async fn plan_and_open_proposal(
+    async fn resolve_default_group(&self) -> Result<SessionId, DactError> {
+        self.default_topology_group
+            .lock()
+            .await
+            .ok_or_else(|| DactError::Validation("consensus not initialized".into()))
+    }
+
+    /// Synthesize a deterministic topology proposal for `group_id` using the local zero-LLM rule
+    /// planner and open a serialized consensus proposal round.
+    pub async fn plan_and_open_proposal_for(
         &self,
+        group_id: SessionId,
         urgency: ProposalUrgency,
         created_at_ms: u64,
         deadline_ms: u64,
         counter_deadline_ms: u64,
     ) -> Result<(TopologyPlanAdvice, TopologyProposal), DactError> {
-        if urgency == ProposalUrgency::EmergencyShared {
-            self.policy
-                .lock()
-                .await
-                .authorize_peer(self.id(), PolicyOperation::EmergencySharedPropose)
-                .ok();
-        }
-        let mut guard = self.consensus.lock().await;
+        let op = match urgency {
+            ProposalUrgency::Normal => PolicyOperation::ProposeTopology,
+            ProposalUrgency::EmergencyShared => PolicyOperation::EmergencySharedPropose,
+        };
+        self.policy.lock().await.authorize_peer(self.id(), op)?;
+
+        let mut guard = self.consensus_groups.lock().await;
         let engine = guard
-            .as_mut()
+            .get_mut(&group_id)
             .ok_or_else(|| DactError::Validation("consensus engine not initialized".into()))?;
         let ctx = PlanningContext {
             session_id: engine.session_id(),
@@ -656,6 +899,26 @@ impl Harness {
             serde_json::Map::new(),
         );
         Ok((advice, proposal))
+    }
+
+    /// Synthesize a deterministic topology proposal using the local zero-LLM rule planner
+    /// and open a serialized consensus proposal round on the default topology group.
+    pub async fn plan_and_open_proposal(
+        &self,
+        urgency: ProposalUrgency,
+        created_at_ms: u64,
+        deadline_ms: u64,
+        counter_deadline_ms: u64,
+    ) -> Result<(TopologyPlanAdvice, TopologyProposal), DactError> {
+        let group_id = self.resolve_default_group().await?;
+        self.plan_and_open_proposal_for(
+            group_id,
+            urgency,
+            created_at_ms,
+            deadline_ms,
+            counter_deadline_ms,
+        )
+        .await
     }
 
     /// Send an active proposal over a session to an authenticated peer.
@@ -696,30 +959,88 @@ impl Harness {
         self.write_to_session(session_id, &env).await
     }
 
-    pub async fn record_local_vote(&self, vote: TopologyVote) -> Result<usize, DactError> {
-        let mut guard = self.consensus.lock().await;
+    /// Send a time-bounded counter-proposal over an established session.
+    pub async fn send_counter_proposal(
+        &self,
+        session_id: SessionId,
+        cp: &CounterProposal,
+    ) -> Result<(), DactError> {
+        let env = Envelope::from_payload(
+            MessageType::TopologyCounterPropose,
+            now_unix_ms(),
+            Some(session_id),
+            Some(CorrelationId(cp.parent_proposal_id.0)),
+            cp,
+        )?;
+        self.write_to_session(session_id, &env).await
+    }
+
+    pub async fn record_local_vote_for(
+        &self,
+        group_id: SessionId,
+        vote: TopologyVote,
+    ) -> Result<usize, DactError> {
+        let mut guard = self.consensus_groups.lock().await;
         let engine = guard
-            .as_mut()
+            .get_mut(&group_id)
             .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
         engine.record_vote(vote)
     }
 
-    pub async fn submit_counter_proposal(&self, cp: CounterProposal) -> Result<(), DactError> {
-        let mut guard = self.consensus.lock().await;
+    pub async fn record_local_vote(&self, vote: TopologyVote) -> Result<usize, DactError> {
+        {
+            let mut guard = self.consensus_groups.lock().await;
+            if let Some(engine) = guard.values_mut().find(|e| {
+                e.active_proposal()
+                    .is_some_and(|p| p.proposal_id == vote.proposal_id)
+            }) {
+                return engine.record_vote(vote);
+            }
+        }
+        let group_id = self.resolve_default_group().await?;
+        self.record_local_vote_for(group_id, vote).await
+    }
+
+    pub async fn submit_counter_proposal_for(
+        &self,
+        group_id: SessionId,
+        cp: CounterProposal,
+    ) -> Result<(), DactError> {
+        let mut guard = self.consensus_groups.lock().await;
         let engine = guard
-            .as_mut()
+            .get_mut(&group_id)
             .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
         engine.submit_counter_proposal(cp)
     }
 
-    pub async fn abort_if_timed_out(&self, now_ms: u64) -> Option<ProposalId> {
-        let mut guard = self.consensus.lock().await;
-        let aborted = guard.as_mut().and_then(|e| e.abort_if_timed_out(now_ms));
+    pub async fn submit_counter_proposal(&self, cp: CounterProposal) -> Result<(), DactError> {
+        {
+            let mut guard = self.consensus_groups.lock().await;
+            if let Some(engine) = guard.values_mut().find(|e| {
+                e.active_proposal()
+                    .is_some_and(|p| p.proposal_id == cp.parent_proposal_id)
+            }) {
+                return engine.submit_counter_proposal(cp);
+            }
+        }
+        let group_id = self.resolve_default_group().await?;
+        self.submit_counter_proposal_for(group_id, cp).await
+    }
+
+    pub async fn abort_if_timed_out_for(
+        &self,
+        group_id: SessionId,
+        now_ms: u64,
+    ) -> Option<ProposalId> {
+        let mut guard = self.consensus_groups.lock().await;
+        let aborted = guard
+            .get_mut(&group_id)
+            .and_then(|e| e.abort_if_timed_out(now_ms));
         if let Some(pid) = aborted {
             self.record_audit(
                 AuditSeverity::Warn,
                 "TOPOLOGY_ABORTED_TIMEOUT",
-                None,
+                Some(group_id),
                 Some(pid),
                 None,
                 Some(CorrelationId(pid.0)),
@@ -730,15 +1051,21 @@ impl Harness {
         aborted
     }
 
-    /// Commit active proposal when quorum is reached, validate & stage locally, and return commit.
-    pub async fn commit_consensus_and_activate(
+    pub async fn abort_if_timed_out(&self, now_ms: u64) -> Option<ProposalId> {
+        let group_id = (*self.default_topology_group.lock().await)?;
+        self.abort_if_timed_out_for(group_id, now_ms).await
+    }
+
+    /// Commit active proposal for `group_id` when quorum is reached, validate & stage locally, and return commit.
+    pub async fn commit_consensus_and_activate_for(
         &self,
+        group_id: SessionId,
         committed_at_ms: u64,
     ) -> Result<(TopologyCommit, TopologyManifest), DactError> {
         let candidate = {
-            let guard = self.consensus.lock().await;
+            let guard = self.consensus_groups.lock().await;
             let engine = guard
-                .as_ref()
+                .get(&group_id)
                 .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
             if !engine.quorum_met() {
                 return Err(DactError::QuorumNotReached(
@@ -752,16 +1079,27 @@ impl Harness {
                 .clone()
         };
 
+        let contract_hash = self
+            .session_manager
+            .lock()
+            .await
+            .baseline_contract_hash(group_id)
+            .unwrap_or("uninitialized")
+            .to_owned();
+
         // Pre-validate & activate overlay runtime before finalizing commit
         let policy = self.policy.lock().await;
-        let mut rt = self.topology_runtime.lock().await;
+        let mut runtimes = self.topology_runtimes.lock().await;
+        let rt = runtimes
+            .entry(group_id)
+            .or_insert_with(|| TopologyRuntime::new(contract_hash));
         rt.apply_committed_topology(candidate.clone(), &policy, |_| Ok(()))?;
-        drop(rt);
+        drop(runtimes);
         drop(policy);
 
-        let mut guard = self.consensus.lock().await;
+        let mut guard = self.consensus_groups.lock().await;
         let engine = guard
-            .as_mut()
+            .get_mut(&group_id)
             .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
         let commit = engine.commit_if_quorum(committed_at_ms)?;
 
@@ -776,6 +1114,16 @@ impl Harness {
             serde_json::Map::new(),
         );
         Ok((commit, candidate))
+    }
+
+    /// Commit active proposal on default group when quorum is reached, validate & stage locally, and return commit.
+    pub async fn commit_consensus_and_activate(
+        &self,
+        committed_at_ms: u64,
+    ) -> Result<(TopologyCommit, TopologyManifest), DactError> {
+        let group_id = self.resolve_default_group().await?;
+        self.commit_consensus_and_activate_for(group_id, committed_at_ms)
+            .await
     }
 
     pub async fn send_commit(
@@ -797,15 +1145,16 @@ impl Harness {
         self.write_to_session(session_id, &env).await
     }
 
-    pub async fn record_peer_adoption(
+    pub async fn record_peer_adoption_for(
         &self,
+        group_id: SessionId,
         peer: HarnessId,
         epoch: u64,
         adopted: bool,
     ) -> Result<AdoptionState, DactError> {
-        let mut guard = self.consensus.lock().await;
+        let mut guard = self.consensus_groups.lock().await;
         let engine = guard
-            .as_mut()
+            .get_mut(&group_id)
             .ok_or_else(|| DactError::Validation("consensus not initialized".into()))?;
         let state = engine.record_adoption(peer, epoch, adopted)?;
         self.record_audit(
@@ -825,23 +1174,38 @@ impl Harness {
         Ok(state)
     }
 
-    /// Apply a pre-authorized Emergency Local Action without altering shared epoch or session contract.
-    pub async fn apply_local_action(
+    pub async fn record_peer_adoption(
         &self,
+        peer: HarnessId,
+        epoch: u64,
+        adopted: bool,
+    ) -> Result<AdoptionState, DactError> {
+        let group_id = self.resolve_default_group().await?;
+        self.record_peer_adoption_for(group_id, peer, epoch, adopted)
+            .await
+    }
+
+    /// Apply a pre-authorized Emergency Local Action on `group_id` without altering shared epoch or session contract.
+    pub async fn apply_local_action_for(
+        &self,
+        group_id: SessionId,
         kind: LocalActionKind,
         target: &str,
     ) -> Result<(), DactError> {
         let policy = self.policy.lock().await;
-        let mut rt = self.topology_runtime.lock().await;
+        let mut runtimes = self.topology_runtimes.lock().await;
+        let rt = runtimes.get_mut(&group_id).ok_or_else(|| {
+            DactError::Validation("no topology runtime initialized for group".into())
+        })?;
         rt.apply_local_action(kind.clone(), target, &policy)?;
         let epoch = rt.active_epoch();
-        drop(rt);
+        drop(runtimes);
         drop(policy);
 
         self.record_audit(
             AuditSeverity::SecurityCritical,
             "EMERGENCY_LOCAL_ACTION",
-            None,
+            Some(group_id),
             None,
             Some(epoch),
             None,
@@ -849,6 +1213,16 @@ impl Harness {
             serde_json::Map::new(),
         );
         Ok(())
+    }
+
+    /// Apply a pre-authorized Emergency Local Action without altering shared epoch or session contract.
+    pub async fn apply_local_action(
+        &self,
+        kind: LocalActionKind,
+        target: &str,
+    ) -> Result<(), DactError> {
+        let group_id = self.resolve_default_group().await?;
+        self.apply_local_action_for(group_id, kind, target).await
     }
 
     /// Emergency peer revocation: marks trust/CRL state, policy, directory, and terminates active sessions.

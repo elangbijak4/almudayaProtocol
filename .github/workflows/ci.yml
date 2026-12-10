@@ -79,3 +79,11 @@ jobs:
             exit 1
           fi
           echo "PASS (tampered manifest rejected as expected)"
+
+          echo "=== CLI STEP 7: Python advisor -> Rust dact-cli bridge (offline AI-3) ==="
+          if command -v python3 >/dev/null 2>&1; then
+            PY=python3
+          else
+            PY=python
+          fi
+          "$PY" scripts/test_nvidia_advisor.py --output "${RUNNER_TEMP:-/tmp}/nvidia_advisor_ci_check.json"

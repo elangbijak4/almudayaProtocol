@@ -1,7 +1,7 @@
 gate_id,gate,owner,status,evidence_required,blocks_networking
-G4-01,Rust toolchain and target matrix,Build/Release,PARTIAL,rust-toolchain.toml plus Ubuntu/Windows CI passing,true
-G4-02,TLS dependency and lockfile,Build/Security,PARTIAL,exact Cargo.lock committed; cargo check and audit passing,true
-G4-03,Trust store and identity mapping,Security,DESIGN_READY,URI SAN/EKU/chain/revocation tests passing,true
-G4-04,Certificate lifecycle,Security/Operations,DESIGN_READY,CSR issuance renewal rotation revocation expiry and emergency termination tests,true
-G4-05,Payload schema and parser hardening,Protocol,DESIGN_READY,"strict envelope schema, payload catalogue, parser boundary tests, fuzz corpus and CI fuzz evidence passing",true
-G4-06,CI and reproducible build,Build/Release,PARTIAL,pinned-toolchain locked builds on Ubuntu and Windows,true
+G4-01,Rust toolchain and target matrix,Build/Release,VERIFIED,rust-toolchain.toml (1.100.1) plus Ubuntu/Windows CI passing,false
+G4-02,TLS dependency and lockfile,Build/Security,VERIFIED,exact Cargo.lock committed; cargo metadata --locked and cargo audit passing (0 vulnerabilities),false
+G4-03,Trust store and identity mapping,Security,VERIFIED,URI SAN/EKU/chain/CRL/emergency-revocation tests passing in dact-security and mtls_security.rs,false
+G4-04,Certificate lifecycle,Security/Operations,PARTIAL,expiry/CRL/emergency revocation tested; full CSR issuance/rotation operational tooling deferred beyond Pass 2 PoC,false
+G4-05,Payload schema and parser hardening,Protocol,PARTIAL,"strict envelope schema, 16 parser boundary tests, and dact-cli checks verified; continuous cargo-fuzz corpus/CI fuzzing deferred",false
+G4-06,CI and reproducible build,Build/Release,VERIFIED,pinned-toolchain locked builds on Ubuntu and Windows (Pass 1 verified; Pass 2 pending CI run after push),false

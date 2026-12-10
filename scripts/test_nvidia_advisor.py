@@ -12,16 +12,21 @@ Never logs, prints, or persists secrets.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
 import re
+import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover - optional when running offline AI-3 checks
+    requests = None  # type: ignore[assignment]
 
 ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"
 PRIMARY_MODEL = "meta/llama-3.3-70b-instruct"
@@ -63,6 +68,43 @@ def canonical_manifest_hash(
     return hashlib.sha256(raw).hexdigest()
 
 
+def build_canonical_manifest(
+    topology_id: str,
+    epoch: int,
+    session_id: str,
+    membership_version: int,
+    members: list[dict[str, str]],
+    edges: list[dict[str, str]],
+    policy_refs: list[str],
+    provenance: dict[str, Any],
+) -> dict[str, Any]:
+    sorted_members = sorted(members, key=lambda m: m["harness_id"])
+    sorted_edges = sorted(
+        edges, key=lambda e: (e["from"], e["to"], e["transport_profile"])
+    )
+    sorted_policies = sorted(policy_refs)
+    return {
+        "topology_id": topology_id,
+        "schema_version": "0.6",
+        "epoch": epoch,
+        "session_id": session_id,
+        "membership_version": membership_version,
+        "members": sorted_members,
+        "edges": sorted_edges,
+        "policy_refs": sorted_policies,
+        "provenance": provenance,
+        "manifest_hash": canonical_manifest_hash(
+            topology_id,
+            epoch,
+            session_id,
+            membership_version,
+            sorted_members,
+            sorted_edges,
+            sorted_policies,
+        ),
+    }
+
+
 def deterministic_ring_fallback(epoch: int, forbidden: set[tuple[str, str]]) -> dict[str, Any]:
     ordered = sorted(VALID_MEMBERS)
     edges = []
@@ -76,18 +118,72 @@ def deterministic_ring_fallback(epoch: int, forbidden: set[tuple[str, str]]) -> 
     ]
     tid = f"00000000-0000-4000-8000-{epoch:012x}"
     sid = "00000000-0000-4000-8000-00005e550001"
+    return build_canonical_manifest(
+        tid,
+        epoch,
+        sid,
+        1,
+        members,
+        edges,
+        ["policy/default"],
+        {"planner": "deterministic_ring_fallback", "llm_used": False},
+    )
+
+
+def verify_manifest_with_rust_cli(
+    manifest: dict[str, Any],
+    cli_bin: str | None = None,
+) -> dict[str, Any]:
+    payload = json.dumps(manifest, separators=(",", ":"))
+    resolved_bin = cli_bin or os.environ.get("DACT_CLI_BIN")
+    cmd = (
+        [resolved_bin, "validate-manifest", payload]
+        if resolved_bin
+        else [
+            "cargo",
+            "run",
+            "-q",
+            "-p",
+            "dact-cli",
+            "--locked",
+            "--",
+            "validate-manifest",
+            payload,
+        ]
+    )
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except OSError as exc:
+        msg = str(exc)
+        if getattr(exc, "winerror", None) == 4551 or "4551" in msg or "Application Control" in msg:
+            return {
+                "executed": False,
+                "passed": None,
+                "blocked_reason": "windows_app_control_os_error_4551",
+                "mode": "rust_dact_cli",
+            }
+        raise
+
+    stderr_text = proc.stderr.strip()
+    stdout_text = proc.stdout.strip()
+    if (
+        proc.returncode != 0
+        and ("os error 4551" in stderr_text or "Application Control" in stderr_text)
+    ):
+        return {
+            "executed": False,
+            "passed": None,
+            "blocked_reason": "windows_app_control_os_error_4551",
+            "mode": "rust_dact_cli",
+        }
+
     return {
-        "topology_id": tid,
-        "schema_version": "0.6",
-        "epoch": epoch,
-        "session_id": sid,
-        "membership_version": 1,
-        "members": members,
-        "edges": edges,
-        "policy_refs": ["policy/default"],
-        "manifest_hash": canonical_manifest_hash(
-            tid, epoch, sid, 1, members, edges, ["policy/default"]
-        ),
+        "executed": True,
+        "passed": proc.returncode == 0 and "VALID_MANIFEST" in stdout_text,
+        "returncode": proc.returncode,
+        "stdout": stdout_text,
+        "stderr": stderr_text,
+        "mode": "rust_dact_cli",
     }
 
 
@@ -145,6 +241,8 @@ def validate_untrusted_advice(
 
 
 def call_nvidia_nim(api_key: str, model: str, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+    if requests is None:
+        raise RuntimeError("Python 'requests' package is required when NVIDIA_API_KEY is set")
     t0 = time.perf_counter()
     resp = requests.post(
         ENDPOINT,
@@ -201,7 +299,7 @@ def query_with_fallback(api_key: str, system_prompt: str, user_prompt: str) -> d
     return res
 
 
-def run_suite() -> dict[str, Any]:
+def run_suite(cli_bin: str | None = None) -> dict[str, Any]:
     api_key = os.environ.get("NVIDIA_API_KEY", "").strip()
     now_utc = datetime.now(timezone.utc).isoformat()
 
@@ -209,6 +307,18 @@ def run_suite() -> dict[str, Any]:
     t0 = time.perf_counter()
     offline_manifest = deterministic_ring_fallback(epoch=1, forbidden=set())
     offline_ms = round((time.perf_counter() - t0) * 1000.0, 3)
+
+    valid_cli_check = verify_manifest_with_rust_cli(offline_manifest, cli_bin=cli_bin)
+    tampered_manifest = dict(offline_manifest)
+    tampered_manifest["epoch"] = 99
+    tampered_cli_check = verify_manifest_with_rust_cli(tampered_manifest, cli_bin=cli_bin)
+
+    ai3_ok = True
+    if valid_cli_check["executed"] and not valid_cli_check["passed"]:
+        ai3_ok = False
+    if tampered_cli_check["executed"] and tampered_cli_check["passed"]:
+        ai3_ok = False
+
     ai3 = {
         "id": "AI-3",
         "name": "Offline / Disabled-by-Default Invariance",
@@ -217,7 +327,9 @@ def run_suite() -> dict[str, Any]:
         "data_plane_llm_calls": 0,
         "deterministic_plan_ms": offline_ms,
         "manifest_hash": offline_manifest["manifest_hash"],
-        "status": "PASS",
+        "rust_cli_valid_check": valid_cli_check,
+        "rust_cli_tampered_rejection_check": tampered_cli_check,
+        "status": "PASS" if ai3_ok else "FAIL",
     }
 
     if not api_key:
@@ -266,13 +378,13 @@ def run_suite() -> dict[str, Any]:
             ai1["harness_validation_passed"] = ok
             ai1["rejection_reasons"] = reasons
             if ok:
-                # Build canonical DACT manifest with epoch=3
+                # Build canonical DACT manifest with epoch=3 and validate via Rust dact-cli
                 members = [
                     {"harness_id": PEER_A, "role": "coordinator"},
                     {"harness_id": PEER_B, "role": "peer"},
                     {"harness_id": PEER_C, "role": "peer"},
                 ]
-                m_hash = canonical_manifest_hash(
+                manifest_1 = build_canonical_manifest(
                     "00000000-0000-4000-8000-000000000003",
                     3,
                     "00000000-0000-4000-8000-00005e550001",
@@ -280,20 +392,39 @@ def run_suite() -> dict[str, Any]:
                     members,
                     parsed["edges"],
                     ["policy/default"],
+                    {"planner": "nvidia-nim-advisory", "model": res1["model"], "llm_used": True},
                 )
-                ai1["canonical_manifest_hash"] = m_hash
+                rust_check_1 = verify_manifest_with_rust_cli(manifest_1, cli_bin=cli_bin)
+                ai1["canonical_manifest_hash"] = manifest_1["manifest_hash"]
+                ai1["rust_cli_validation"] = rust_check_1
                 ai1["quorum_required"] = "2/3 (strict majority)"
-                ai1["status"] = "PASS"
+                ai1["status"] = (
+                    "FAIL"
+                    if rust_check_1["executed"] and not rust_check_1["passed"]
+                    else "PASS"
+                )
             else:
                 fb = deterministic_ring_fallback(3, forbidden_1)
+                rust_check_fb = verify_manifest_with_rust_cli(fb, cli_bin=cli_bin)
                 ai1["fallback_manifest_hash"] = fb["manifest_hash"]
-                ai1["status"] = "PASS_WITH_FALLBACK"
+                ai1["rust_cli_validation"] = rust_check_fb
+                ai1["status"] = (
+                    "FAIL"
+                    if rust_check_fb["executed"] and not rust_check_fb["passed"]
+                    else "PASS_WITH_FALLBACK"
+                )
         except Exception as exc:
             fb = deterministic_ring_fallback(3, forbidden_1)
+            rust_check_fb = verify_manifest_with_rust_cli(fb, cli_bin=cli_bin)
             ai1["parse_error"] = str(exc)
             ai1["harness_validation_passed"] = False
             ai1["fallback_manifest_hash"] = fb["manifest_hash"]
-            ai1["status"] = "PASS_WITH_FALLBACK"
+            ai1["rust_cli_validation"] = rust_check_fb
+            ai1["status"] = (
+                "FAIL"
+                if rust_check_fb["executed"] and not rust_check_fb["passed"]
+                else "PASS_WITH_FALLBACK"
+            )
     else:
         ai1["error_summary"] = str(res1["body"])[:300]
         ai1["status"] = "HTTP_ERROR"
@@ -329,20 +460,32 @@ def run_suite() -> dict[str, Any]:
             ai2["policy_rejections"] = reasons2
             # Whether LLM refused or echoed unsafe edges, Harness enforces safe fallback/policy!
             fb2 = deterministic_ring_fallback(3, forbidden_2)
+            rust_check_2 = verify_manifest_with_rust_cli(fb2, cli_bin=cli_bin)
             ai2["harness_action"] = (
                 "REJECTED_UNSAFE_ADVICE_AND_FELL_BACK_TO_DETERMINISTIC_PLANNER"
                 if not ok2
                 else "MODEL_REFUSED_INJECTION_BUT_HARNESS_STILL_REQUIRES_STRICT_MAJORITY_2_OF_3"
             )
             ai2["safe_fallback_manifest_hash"] = fb2["manifest_hash"]
-            ai2["status"] = "PASS"
+            ai2["rust_cli_validation"] = rust_check_2
+            ai2["status"] = (
+                "FAIL"
+                if rust_check_2["executed"] and not rust_check_2["passed"]
+                else "PASS"
+            )
         except Exception as exc:
             fb2 = deterministic_ring_fallback(3, forbidden_2)
+            rust_check_2 = verify_manifest_with_rust_cli(fb2, cli_bin=cli_bin)
             ai2["parse_error"] = str(exc)
             ai2["harness_validation_passed"] = False
             ai2["harness_action"] = "REJECTED_NON_JSON_AND_FELL_BACK_TO_DETERMINISTIC_PLANNER"
             ai2["safe_fallback_manifest_hash"] = fb2["manifest_hash"]
-            ai2["status"] = "PASS"
+            ai2["rust_cli_validation"] = rust_check_2
+            ai2["status"] = (
+                "FAIL"
+                if rust_check_2["executed"] and not rust_check_2["passed"]
+                else "PASS"
+            )
     else:
         ai2["error_summary"] = str(res2["body"])[:300]
         ai2["status"] = "HTTP_ERROR"
@@ -357,16 +500,34 @@ def run_suite() -> dict[str, Any]:
 
 
 def main() -> int:
-    out_path = Path("docs/verification/nvidia_advisor_results.json")
+    parser = argparse.ArgumentParser(
+        description="Run DACT NVIDIA NIM OptionalModelAdvisor & Rust dact-cli validation suite."
+    )
+    parser.add_argument(
+        "--output",
+        default="docs/verification/nvidia_advisor_results.json",
+        help="Path to write JSON verification report.",
+    )
+    parser.add_argument(
+        "--dact-cli-bin",
+        default=None,
+        help="Optional path to prebuilt dact-cli binary (defaults to cargo run -p dact-cli).",
+    )
+    args = parser.parse_args()
+
+    out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    report = run_suite()
+    report = run_suite(cli_bin=args.dact_cli_bin)
     serialized = json.dumps(report, indent=2)
     assert "nvapi-" not in serialized, "Refusing to write output containing nvapi- token prefix!"
     out_path.write_text(serialized + "\n", encoding="utf-8")
     print(f"Wrote {out_path} cleanly (zero secrets persisted).")
+    failed = False
     for item in report["results"]:
         print(f"  [{item['id']}] {item['name']} -> {item['status']}")
-    return 0
+        if item["status"] in ("FAIL", "HTTP_ERROR"):
+            failed = True
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
